@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>ATTACK of LEAGUER</title>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --bg:#101318; --panel:#1b212b; --panel2:#232c39; --steel:#2e3949; --line:#3d4a5e;
+  --ink:#eef2f7; --dim:#9fb0c3; --orange:#ff8c1a; --orange2:#ffb347; --red:#ff4d4d;
+  --blue:#39c2ff; --green:#51e07a; --gold:#ffd23e; --poison:#b45cff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;
+  overscroll-behavior:none;}
+button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
+#app{max-width:1100px;margin:0 auto;padding:0 6px calc(6px + env(safe-area-inset-bottom));}
+/* ---------- top bar ---------- */
+#topbar{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch;margin:6px 0 4px;}
+.castle-chip{flex:1 1 150px;background:linear-gradient(180deg,#262f3f,#1a212d);border:1px solid var(--line);
+  border-radius:8px;padding:4px 8px;min-width:140px;}
+.castle-chip .nm{font-size:.72rem;font-weight:800;letter-spacing:.04em;display:flex;justify-content:space-between;}
+.castle-chip.mine .nm{color:var(--blue);} .castle-chip.foe .nm{color:var(--red);}
+.hpbar{height:10px;background:#0b0e13;border-radius:5px;overflow:hidden;margin-top:3px;border:1px solid #000;}
+.hpbar>i{display:block;height:100%;background:linear-gradient(90deg,#37d67a,#a6f26d);transition:width .25s;}
+.castle-chip.foe .hpbar>i{background:linear-gradient(90deg,#ff5f4d,#ffb03a);}
+.hpnum{font-size:.68rem;color:var(--dim);}
+#resbar{display:flex;flex-wrap:wrap;gap:4px;width:100%;}
+.res{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:3px 8px;font-weight:800;font-size:.86rem;min-height:2rem;}
+.res small{color:var(--dim);font-weight:700;font-size:.66rem;}
+.res.gold{border-color:#8a6a1d;color:var(--gold);}
+.res .plus{color:var(--green);font-size:.66rem;font-weight:700;}
+/* ---------- battlefield ---------- */
+#stageWrap{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;
+  background:#0b0e13;box-shadow:0 6px 24px rgba(0,0,0,.55), inset 0 0 0 1px #000;}
+#cv{display:block;width:100%;touch-action:none;}
+#stageMsg{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(10,12,16,.82);
+  border:1px solid var(--orange);color:var(--orange2);font-weight:800;font-size:.8rem;
+  padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;}
+#camBtns{position:absolute;right:6px;bottom:6px;display:flex;gap:6px;}
+#camBtns button{background:rgba(20,26,36,.85);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;font-size:1rem;padding:2px 12px;min-height:2.4rem;}
+#speedBtn{position:absolute;left:6px;bottom:6px;background:rgba(20,26,36,.85);color:var(--ink);
+  border:1px solid var(--line);border-radius:8px;font-weight:800;padding:2px 10px;min-height:2.4rem;}
+/* ---------- deck ---------- */
+#tabs{display:flex;gap:4px;margin-top:6px;}
+#tabs button{flex:1;background:var(--panel);color:var(--dim);border:1px solid var(--line);border-bottom:none;
+  border-radius:9px 9px 0 0;font-weight:800;font-size:.85rem;padding:6px 2px;min-height:2.5rem;}
+#tabs button.on{background:var(--panel2);color:var(--orange2);box-shadow:inset 0 2px 0 var(--orange);}
+#deck{display:flex;gap:6px;overflow-x:auto;padding:8px 6px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:0 0 10px 10px;scrollbar-width:thin;}
+.card{flex:0 0 auto;width:86px;background:linear-gradient(180deg,#2b3547,#1c232f);border:2px solid var(--line);
+  border-radius:10px;padding:5px 4px 4px;text-align:center;color:var(--ink);position:relative;min-height:6.2rem;}
+.card .ic{font-size:1.55rem;line-height:1.15;display:block;}
+.card .cn{font-size:.68rem;font-weight:800;line-height:1.15;display:block;min-height:1.7em;}
+.card .cost{font-size:.62rem;color:var(--gold);font-weight:700;line-height:1.25;display:block;}
+.card .cost .m{color:#cfe3ff;}
+.card.sel{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,140,26,.45),0 0 14px rgba(255,140,26,.35);}
+.card.off{opacity:.45;filter:grayscale(.6);}
+.card .cd{position:absolute;inset:0;background:rgba(5,8,12,.72);border-radius:8px;display:flex;
+  align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;}
+.card .why{position:absolute;left:0;right:0;bottom:0;background:rgba(120,20,20,.92);color:#fff;
+  font-size:.56rem;font-weight:800;border-radius:0 0 8px 8px;padding:1px 2px;}
+#hintBar{margin-top:5px;font-size:.78rem;color:var(--dim);min-height:1.3em;font-weight:700;}
+#hintBar b{color:var(--orange2);}
+/* ---------- overlays / screens ---------- */
+.screen{position:fixed;inset:0;background:rgba(6,8,11,.9);z-index:40;display:flex;align-items:flex-start;
+  justify-content:center;overflow-y:auto;padding:14px 10px calc(14px + env(safe-area-inset-bottom));}
+.panel{width:100%;max-width:560px;background:linear-gradient(180deg,#232c3b,#161c26);border:2px solid var(--line);
+  border-radius:14px;padding:18px 16px;box-shadow:0 14px 44px rgba(0,0,0,.6);}
+.logo{text-align:center;margin:2px 0 2px;}
+.logo .en{font-size:clamp(1.9rem,8.5vw,3.1rem);font-weight:900;letter-spacing:.02em;line-height:1.02;
+  color:#f5f8fc;text-shadow:0 2px 0 #7a4a12,0 4px 0 #54330a,0 7px 18px rgba(0,0,0,.7);}
+.logo .en span{color:var(--orange);}
+.logo .sub{color:var(--dim);font-weight:800;font-size:.82rem;margin-top:6px;letter-spacing:.14em;}
+#verBanner{margin:12px auto 4px;max-width:340px;text-align:center;font-weight:900;font-size:1.5rem;color:#14100a;
+  background:repeating-linear-gradient(45deg,var(--orange) 0 18px,#f5a623 18px 36px);
+  border:3px solid #0c0e12;border-radius:10px;padding:8px 6px;letter-spacing:.22em;
+  box-shadow:0 4px 0 #000,0 8px 22px rgba(255,140,26,.35);}
+.modeBtn{display:block;width:100%;text-align:left;background:var(--panel2);border:2px solid var(--line);
+  border-radius:12px;color:var(--ink);padding:12px 14px;margin-top:10px;}
+.modeBtn b{font-size:1.05rem;display:block;}
+.modeBtn small{color:var(--dim);font-weight:700;}
+.modeBtn:active{border-color:var(--orange);}
+.diffRow{display:flex;gap:6px;margin-top:8px;}
+.diffRow button{flex:1;background:var(--panel);border:2px solid var(--line);color:var(--ink);
+  border-radius:10px;font-weight:800;padding:8px 2px;min-height:2.8rem;}
+.diffRow button.on{border-color:var(--orange);color:var(--orange2);background:#2c2417;}
+input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-radius:10px;color:var(--ink);
+  font-size:1.5rem;font-weight:900;letter-spacing:.4em;text-align:center;padding:8px;text-transform:uppercase;}
+.bigBtn{display:block;width:100%;background:linear-gradient(180deg,#ffa53a,#f07f0e);color:#1c1206;border:none;
+  border-radius:12px;font-weight:900;font-size:1.05rem;padding:12px;margin-top:10px;box-shadow:0 4px 0 #8a4d05;}
+.bigBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a4d05;}
+.ghostBtn{display:block;width:100%;background:var(--panel);color:var(--ink);border:2px solid var(--line);
+  border-radius:12px;font-weight:800;padding:10px;margin-top:8px;}
+#roomCode{font-size:2.2rem;font-weight:900;letter-spacing:.35em;text-align:center;color:var(--gold);margin:8px 0;}
+#netLog{background:#0b0e13;border:1px solid var(--line);border-radius:8px;font-size:.66rem;color:var(--dim);
+  height:86px;overflow-y:auto;padding:6px 8px;margin-top:8px;font-family:ui-monospace,monospace;white-space:pre-wrap;}
+.howto{font-size:.82rem;line-height:1.65;color:#d7e0ec;}
+.howto b{color:var(--orange2);}
+#resultTitle{font-size:2.4rem;font-weight:900;text-align:center;letter-spacing:.06em;}
+.hidden{display:none !important;}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(30px);background:#222b38;
+  border:1px solid var(--orange);color:var(--ink);font-weight:800;font-size:.85rem;padding:9px 16px;border-radius:999px;
+  opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:92vw;text-align:center;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#quitBtn{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--dim);
+  border-radius:8px;font-weight:800;padding:3px 10px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div class="castle-chip mine"><div class="nm"><span>🏯 自軍の城</span><span class="hpnum" id="myHpNum"></span></div>
+      <div class="hpbar"><i id="myHpBar" style="width:100%"></i></div></div>
+    <div class="castle-chip foe"><div class="nm"><span>敵の城 🏯</span><span class="hpnum" id="foeHpNum"></span></div>
+      <div class="hpbar"><i id="foeHpBar" style="width:100%"></i></div></div>
+    <button id="quitBtn" class="hidden">✕ やめる</button>
+    <div id="resbar"></div>
+  </div>
+  <div id="stageWrap">
+    <canvas id="cv"></canvas>
+    <div id="stageMsg" class="hidden"></div>
+    <button id="speedBtn">⏩ ×1</button>
+    <div id="camBtns"><button id="camL" aria-label="左へ">◀</button><button id="camHome" aria-label="自陣">🏯</button><button id="camR" aria-label="右へ">▶</button></div>
+  </div>
+  <div id="tabs">
+    <button data-tab="unit" class="on">⚔️ ユニット</button>
+    <button data-tab="build">🔨 トラップ・建物</button>
+    <button data-tab="skill">💥 スキル</button>
+  </div>
+  <div id="deck"></div>
+  <div id="hintBar">カードをタップして選んでから、戦場をタップ！</div>
+</div>
+
+<!-- TITLE -->
+<div class="screen" id="titleScr">
+  <div class="panel">
+    <div class="logo"><div class="en">ATTACK <span>of</span> LEAGUER</div>
+      <div class="sub">タップだけ！ 新感覚タワーディフェンス</div></div>
+    <div id="verBanner">バージョン 1</div>
+    <button class="modeBtn" id="mBot"><b>🤖 vs BOT 戦</b><small>コンピュータと対戦。難易度を選んで出撃！</small></button>
+    <div class="diffRow" id="diffRow">
+      <button data-d="0">🌱 よわい</button><button data-d="1" class="on">⚔️ ふつう</button><button data-d="2">🔥 つよい</button>
+    </div>
+    <button class="modeBtn" id="mHost"><b>🌐 オンライン：部屋を作る</b><small>4文字コードを相手に教えてね</small></button>
+    <button class="modeBtn" id="mJoin"><b>🔑 オンライン：部屋に入る</b><small>教えてもらった4文字コードを入力</small></button>
+    <div id="joinBox" class="hidden">
+      <input class="codeIn" id="codeIn" maxlength="4" placeholder="ABCD" autocomplete="off" />
+      <button class="bigBtn" id="joinGo">部屋に入る</button>
+    </div>
+    <div id="waitBox" class="hidden">
+      <div style="text-align:center;color:var(--dim);font-weight:800">あなたのルームコード</div>
+      <div id="roomCode">----</div>
+      <div id="waitMsg" style="text-align:center;font-weight:800;color:var(--orange2)">相手の接続を待っています…</div>
+      <button class="ghostBtn" id="resendBtn">📨 接続情報を再送する</button>
+      <button class="ghostBtn" id="cancelNet">やめる</button>
+      <div id="netLog"></div>
+    </div>
+    <button class="ghostBtn" id="mHow">📖 あそびかた</button>
+    <div id="howBox" class="hidden howto">
+      <p><b>目的：</b>相手の城のHPを0にすれば勝ち！ 自分の城が落ちたら負け。</p>
+      <p><b>操作はタップだけ：</b>下のカードを選ぶ → 戦場をタップで出撃・設置・発動。戦場は<b>ドラッグで左右スクロール</b>できるよ。</p>
+      <p><b>ユニット</b>はゴールドで出撃し、自動で進軍・攻撃。<b>トラップと建物</b>は建材（泥・藁・木・石・鉄）で自陣側のマスに設置。</p>
+      <p><b>資源</b>は時間で少しずつ増え、敵を倒すとボーナス。足りないカードはグレーになって理由が出るよ。</p>
+      <p><b>スキル</b>は強力な固有技！ ゴールドとクールダウンに注意。レーン指定のスキルは、使いたいレーンをタップ。</p>
+      <p><b>建物の効果：</b>見晴台=射程↑／高台=攻撃↑／櫓=自動で攻撃／砦=壁／鼠返し=敵を遅くする。</p>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen hidden" id="resultScr">
+  <div class="panel">
+    <div id="resultTitle">勝利！</div>
+    <p id="resultSub" style="text-align:center;color:var(--dim);font-weight:700"></p>
+    <button class="bigBtn" id="againBtn">もう一回たたかう</button>
+    <button class="ghostBtn" id="backTitle">タイトルにもどる</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   ATTACK of LEAGUER  version 1
+   Lane tower-defense. Host-authoritative sim shared by
+   BOT mode (local) and online mode (PeerJS).
+   ============================================================ */
+var VERSION = "1";
+var NETVER = "aol-v1";
+
+/* ---------------- DATA ---------------- */
+var LANES = 5, WORLD_W = 2600, CASTLE_W = 170;
+var FIELD_L = CASTLE_W, FIELD_R = WORLD_W - CASTLE_W;
+var CELL_W = 118, CELL_X0 = 200, CELLS = 8; /* own-side build cells per lane (per side, mirrored) */
+
+var UNITS = {
+  soldier:{name:"兵士", icon:"🪖", gold:30, hp:70, atk:11, range:58, spd:30, rate:0.8, r:15, bounty:8},
+  hohei:{name:"歩兵", icon:"🥾", gold:45, hp:120, atk:13, range:52, spd:24, rate:0.9, r:16, bounty:11},
+  itto:{name:"一等兵", icon:"🎖️", gold:60, hp:95, atk:18, range:64, spd:32, rate:0.75, r:15, bounty:14},
+  rifle:{name:"ライフル兵", icon:"🔫", gold:70, hp:60, atk:15, range:150, spd:22, rate:1.1, r:15, bounty:16},
+  sniper:{name:"スナイパー兵", icon:"🎯", gold:110, hp:50, atk:52, range:250, spd:17, rate:2.6, r:15, bounty:24},
+  cavalry:{name:"騎士兵", icon:"🐴", gold:100, hp:130, atk:20, range:50, spd:62, rate:0.9, r:17, bounty:22, charge:2.2},
+  tankS:{name:"小戦車", icon:"🚙", gold:160, hp:300, atk:24, range:120, spd:20, rate:1.2, r:21, bounty:34},
+  car:{name:"戦闘車", icon:"🏎️", gold:140, hp:200, atk:17, range:110, spd:44, rate:0.7, r:19, bounty:30},
+  tankM:{name:"中戦車", icon:"🛡️", gold:240, hp:480, atk:36, range:130, spd:16, rate:1.4, r:24, bounty:48},
+  tankL:{name:"戦車", icon:"💥", gold:340, hp:720, atk:55, range:140, spd:13, rate:1.6, r:27, bounty:66},
+  turret:{name:"タレット", icon:"🔆", gold:90, hp:180, atk:16, range:170, spd:0, rate:0.9, r:18, bounty:20, fixed:true},
+  tank1:{name:"戦車1号", icon:"👑", gold:0, hp:1100, atk:80, range:150, spd:15, rate:1.5, r:30, bounty:0, skillOnly:true},
+  spy:{name:"スパイ", icon:"🕵️", gold:0, hp:90, atk:0, range:0, spd:70, rate:1, r:14, bounty:15, skillOnly:true, spy:true}
+};
+var UNIT_ORDER = ["soldier","hohei","itto","rifle","sniper","cavalry","tankS","car","tankM","tankL"];
+
+var BUILDS = {
+  needle:{name:"針トラップ", icon:"📌", cost:{mud:2,straw:1}, hp:40, kind:"trap", dmg:70, hits:3, desc:"踏んだ敵に70ダメージ（3回）"},
+  poison:{name:"毒トラップ", icon:"☠️", cost:{straw:2,wood:1}, hp:40, kind:"trap", dps:9, dur:6, desc:"踏んだ敵を毒に（6秒継続ダメ）"},
+  iron:{name:"鉄トラップ", icon:"⛓️", cost:{iron:2,stone:1}, hp:60, kind:"trap", stun:2.6, desc:"踏んだ敵を2.6秒足止め"},
+  watch:{name:"見晴台", icon:"🔭", cost:{wood:3,stone:1}, hp:160, kind:"build", desc:"周りの味方の射程+45%"},
+  high:{name:"高台", icon:"⛰️", cost:{mud:2,stone:2}, hp:180, kind:"build", desc:"同じレーンの味方の攻撃+30%"},
+  yagura:{name:"櫓", icon:"🏹", cost:{wood:4}, hp:200, kind:"build", atk:13, range:185, rate:1.1, desc:"自動で矢を撃つ簡易砲台"},
+  fort:{name:"砦", icon:"🧱", cost:{stone:4,iron:1}, hp:560, kind:"build", blocker:true, desc:"敵の進軍を止める壁"},
+  nezumi:{name:"鼠返し", icon:"🌀", cost:{wood:2,iron:1}, hp:150, kind:"build", desc:"周りの敵を40%遅くする"}
+};
+var BUILD_ORDER = ["needle","poison","iron","watch","high","yagura","fort","nezumi"];
+
+var SKILLS = {
+  flame:{name:"火炎放射 4連射出", icon:"🔥", gold:120, cd:25, target:"lane", desc:"指定レーンに4連の炎（各55ダメ）"},
+  bomb:{name:"爆撃砲", icon:"💣", gold:150, cd:30, target:"lane", desc:"指定レーンの敵の密集地に大爆発（130ダメ）"},
+  jets:{name:"戦闘機隊3列", icon:"✈️", gold:200, cd:42, target:"lane", desc:"指定レーン＋上下の3レーンを同時空爆（90ダメ）"},
+  tank1s:{name:"戦車1号", icon:"👑", gold:250, cd:48, target:"lane", desc:"最強の援軍戦車を召喚"},
+  haste:{name:"急がば回れ", icon:"🌀", gold:80, cd:30, target:"none", desc:"味方全体の速度+50%（8秒）＋敵を4秒スロー"},
+  dark:{name:"暗闇の果て", icon:"🌑", gold:130, cd:36, target:"none", desc:"敵全体を4秒間、暗闇で停止させる"},
+  spys:{name:"スパイ潜入", icon:"🕵️", gold:100, cd:30, target:"none", desc:"スパイが敵城に潜入し内側から削る（毎秒16）"}
+};
+var SKILL_ORDER = ["flame","bomb","jets","tank1s","haste","dark","spys"];
+
+var MATS = [ ["gold","🪙","ゴールド"], ["mud","🟤","泥"], ["straw","🌾","藁材"], ["wood","🪵","木材"], ["stone","🪨","石材"], ["iron","⛓️","鉄素材"] ];
+var MATNAME = {gold:"ゴールド", mud:"泥", straw:"藁材", wood:"木材", stone:"石材", iron:"鉄素材"};
+
+/* ---------------- STATE ---------------- */
+var G = null;         /* game state (authoritative) */
+var view = {          /* local view state */
+  mode:"title",       /* title | bot | host | guest */
+  mySide:0, camX:0, tab:"unit", sel:null, selKind:null,
+  diff:1, speed:1, over:false, snapUnits:[], snapBuilds:[], fx:[],
+  drag:null, lastSnap:0, guestRes:null, guestCd:{}, guestCastle:[1500,1500],
+  darkT:0
+};
+var CASTLE_HP = 1500;
+
+function newSide(){ return { gold:130, mud:4, straw:4, wood:4, stone:3, iron:2, cds:{}, skillCds:{}, hasteT:0 }; }
+function newGame(){
+  return {
+    t:0, units:[], builds:[], projs:[], fx:[],
+    castle:[CASTLE_HP, CASTLE_HP],
+    sides:[newSide(), newSide()],
+    over:false, winner:-1, nextId:1,
+    flameQ:[], spyDmg:[0,0], darkT:0
+  };
+}
+function dirOf(side){ return side===0 ? 1 : -1; }
+function homeX(side){ return side===0 ? FIELD_L+26 : FIELD_R-26; }
+function foeCastleX(side){ return side===0 ? FIELD_R+CASTLE_W/2 : CASTLE_W/2; }
+function cellRect(side, lane, col){
+  var x = side===0 ? CELL_X0 + col*CELL_W : WORLD_W - CELL_X0 - (col+1)*CELL_W;
+  return { x:x, w:CELL_W };
+}
+function cellAt(side, wx, lane){
+  for(var c=0;c<CELLS;c++){ var r=cellRect(side,lane,c); if(wx>=r.x && wx<r.x+r.w) return c; }
+  return -1;
+}
+function buildAt(g, side, lane, col){
+  for(var i=0;i<g.builds.length;i++){ var b=g.builds[i]; if(b.side===side&&b.lane===lane&&b.col===col&&b.hp>0) return b; }
+  return null;
+}
+
+/* ---------------- SIM ---------------- */
+function payCost(side, cost){
+  for(var k in cost){ if(side[k] < cost[k]) return false; }
+  for(var k2 in cost){ side[k2]-=cost[k2]; }
+  return true;
+}
+function canAfford(side, cost){ for(var k in cost){ if(side[k] < cost[k]) return false; } return true; }
+
+function spawnUnit(g, side, type, lane, x){
+  var d = UNITS[type];
+  var u = { id:g.nextId++, type:type, side:side, lane:lane, x:(x!=null?x:homeX(side)),
+    hp:d.hp, maxHp:d.hp, atkT:Math.random()*0.3, poisonT:0, poisonDps:0, stunT:0, slowT:0,
+    charged:false, spyT:0, dead:false };
+  g.units.push(u); return u;
+}
+function deployUnit(g, side, type, lane){
+  var d = UNITS[type], s = g.sides[side];
+  if(d.fixed){ return false; }
+  if(s.gold < d.gold) return false;
+  if((s.cds[type]||0) > g.t) return false;
+  s.gold -= d.gold; s.cds[type] = g.t + 0.7;
+  spawnUnit(g, side, type, lane);
+  return true;
+}
+function placeBuild(g, side, key, lane, col){
+  var d = BUILDS[key], s = g.sides[side];
+  if(buildAt(g, side, lane, col)) return false;
+  if(!canAfford(s, d.cost)) return false;
+  payCost(s, d.cost);
+  var r = cellRect(side, lane, col);
+  g.builds.push({ id:g.nextId++, key:key, side:side, lane:lane, col:col,
+    x:r.x + r.w/2, hp:d.hp, maxHp:d.hp, atkT:0, trapHits:(d.hits||0), armT:0 });
+  return true;
+}
+function placeTurret(g, side, lane, col){
+  var d = UNITS.turret, s = g.sides[side];
+  if(buildAt(g, side, lane, col)) return false;
+  if(s.gold < d.gold) return false;
+  s.gold -= d.gold;
+  var r = cellRect(side, lane, col);
+  g.builds.push({ id:g.nextId++, key:"turret", side:side, lane:lane, col:col,
+    x:r.x + r.w/2, hp:d.hp, maxHp:d.hp, atkT:0, trapHits:0, armT:0 });
+  return true;
+}
+function useSkill(g, side, key, lane){
+  var d = SKILLS[key], s = g.sides[side];
+  if(s.gold < d.gold) return false;
+  if((s.skillCds[key]||0) > g.t) return false;
+  s.gold -= d.gold; s.skillCds[key] = g.t + d.cd;
+  var foe = 1-side;
+  if(key==="flame"){ for(var i=0;i<4;i++) g.flameQ.push({t:g.t+0.35*i, side:side, lane:lane}); }
+  if(key==="bomb"){ bombAt(g, side, lane, null, 130, 120); }
+  if(key==="jets"){ for(var L=Math.max(0,lane-1); L<=Math.min(LANES-1,lane+1); L++) bombAt(g, side, L, null, 90, 110); }
+  if(key==="tank1s"){ spawnUnit(g, side, "tank1", lane); }
+  if(key==="haste"){ s.hasteT = g.t+8; g.units.forEach(function(u){ if(u.side===foe) u.slowT = Math.max(u.slowT, 4); }); }
+  if(key==="dark"){ g.darkUntil = g.t+4; g.darkSide = foe; g.fx.push({k:"dark", t:g.t, ttl:0.8}); }
+  if(key==="spys"){ var sp = spawnUnit(g, side, "spy", 2, side===0? FIELD_R-70 : FIELD_L+70); sp.spyT = 12; }
+  return true;
+}
+function bombAt(g, side, lane, cx, dmg, radius){
+  var foe = 1-side, xs = [];
+  g.units.forEach(function(u){ if(u.side===foe && u.lane===lane && !u.dead) xs.push(u.x); });
+  var x;
+  if(cx!=null) x = cx;
+  else if(xs.length){ xs.sort(function(a,b){return a-b;}); x = xs[Math.floor(xs.length/2)]; }
+  else x = side===0 ? FIELD_L + (FIELD_R-FIELD_L)*0.6 : FIELD_R - (FIELD_R-FIELD_L)*0.6;
+  g.units.forEach(function(u){
+    if(u.side===foe && u.lane===lane && Math.abs(u.x-x)<=radius && !u.dead) hurt(g, u, dmg, side);
+  });
+  g.fx.push({k:"boom", x:x, lane:lane, r:radius, t:g.t, ttl:0.45});
+}
+function hurt(g, u, dmg, bySide){
+  if(u.dead) return;
+  u.hp -= dmg;
+  if(u.hp<=0 && !u.dead){
+    u.dead = true;
+    var d = UNITS[u.type];
+    if(bySide!=null && bySide!==u.side){
+      var s = g.sides[bySide];
+      s.gold += d.bounty||0;
+      var mk = ["mud","straw","wood","stone","iron"][Math.floor(Math.random()*5)];
+      s[mk] += 1;
+    }
+    g.fx.push({k:"die", x:u.x, lane:u.lane, t:g.t, ttl:0.4, side:u.side});
+  }
+}
+function laneAura(g, side, lane, x, kind){
+  /* returns multiplier from builds near x in lane */
+  var m = 1;
+  for(var i=0;i<g.builds.length;i++){
+    var b = g.builds[i]; if(b.hp<=0) continue;
+    if(kind==="range" && b.key==="watch" && b.side===side && Math.abs(b.x-x)<230 && Math.abs(b.lane-lane)<=1) m = Math.max(m, 1.45);
+    if(kind==="atk" && b.key==="high" && b.side===side && b.lane===lane) m = Math.max(m, 1.3);
+    if(kind==="slow" && b.key==="nezumi" && b.side!==side && Math.abs(b.x-x)<170 && Math.abs(b.lane-lane)<=1) m = Math.min(m, 0.6);
+  }
+  return m;
+}
+function nearestFoe(g, u, range){
+  var foe = 1-u.side, best=null, bd=1e9, dir = dirOf(u.side);
+  for(var i=0;i<g.units.length;i++){
+    var e = g.units[i];
+    if(e.side!==foe || e.lane!==u.lane || e.dead) continue;
+    var dx = (e.x - u.x)*dir;
+    if(dx >= -10 && dx <= range + e.r && dx < bd){ bd = dx; best = e; }
+  }
+  /* blocker builds */
+  for(var j=0;j<g.builds.length;j++){
+    var b = g.builds[j];
+    if(b.side!==foe || b.lane!==u.lane || b.hp<=0) continue;
+    if(!(BUILDS[b.key] && BUILDS[b.key].blocker) && b.key!=="turret") continue;
+    var dx2 = (b.x - u.x)*dir;
+    if(dx2 >= -10 && dx2 <= range + 20 && dx2 < bd){ bd = dx2; best = {build:b, x:b.x, r:20}; }
+  }
+  return best;
+}
+function stepGame(g, dt){
+  if(g.over) return;
+  g.t += dt;
+  /* income */
+  for(var si=0; si<2; si++){
+    var s = g.sides[si];
+    s.gold += dt*7;
+    s.mud += dt*0.34; s.straw += dt*0.34; s.wood += dt*0.30; s.stone += dt*0.24; s.iron += dt*0.17;
+  }
+  /* flame queue */
+  for(var qi=g.flameQ.length-1; qi>=0; qi--){
+    var q = g.flameQ[qi];
+    if(g.t >= q.t){
+      var foeS = 1-q.side, fx0 = q.side===0 ? FIELD_L+330 : FIELD_R-330;
+      g.units.forEach(function(u){
+        if(u.side===foeS && u.lane===q.lane && !u.dead){
+          var reach = q.side===0 ? (u.x < fx0+260) : (u.x > fx0-260);
+          if(reach) hurt(g, u, 55, q.side);
+        }
+      });
+      g.fx.push({k:"flame", x:fx0, lane:q.lane, side:q.side, t:g.t, ttl:0.35});
+      g.flameQ.splice(qi,1);
+    }
+  }
+  /* units */
+  for(var i=0;i<g.units.length;i++){
+    var u = g.units[i]; if(u.dead) continue;
+    var d = UNITS[u.type], dir = dirOf(u.side), s2 = g.sides[u.side];
+    if(u.poisonT>0){ u.poisonT-=dt; u.hp -= u.poisonDps*dt; if(u.hp<=0){ hurt(g,u,0,1-u.side); continue; } }
+    var frozen = (g.darkUntil && g.darkUntil > g.t && u.side === g.darkSide);
+    if(u.stunT>0){ u.stunT-=dt; continue; }
+    if(frozen) continue;
+    if(d.spy){
+      /* spy stays hidden by the foe castle and drains it from inside */
+      u.spyT -= dt;
+      g.castle[1-u.side] -= 16*dt;
+      if(Math.random()<dt*2) g.fx.push({k:"spy", x:u.x, lane:u.lane, t:g.t, ttl:0.3});
+      if(u.spyT<=0) u.dead = true;
+      continue;
+    }
+    var rangeMul = laneAura(g, u.side, u.lane, u.x, "range");
+    var atkMul = laneAura(g, u.side, u.lane, u.x, "atk");
+    var range = d.range * rangeMul;
+    var target = nearestFoe(g, u, range);
+    var castleDist = (foeCastleX(u.side) - u.x) * dir;
+    var canHitCastle = castleDist <= range + 60;
+    if(target || canHitCastle){
+      u.atkT -= dt;
+      if(u.atkT<=0){
+        u.atkT = d.rate;
+        var dmg = d.atk * atkMul;
+        if(d.charge && !u.charged){ dmg *= d.charge; u.charged = true; }
+        if(target && target.build){ target.build.hp -= dmg; if(target.build.hp<=0) g.fx.push({k:"boom", x:target.build.x, lane:u.lane, r:40, t:g.t, ttl:0.35}); }
+        else if(target){ g.projs.push({x:u.x, y:u.lane, tx:target, side:u.side, dmg:dmg, spd:720, lane:u.lane, t:g.t}); }
+        else { g.castle[1-u.side] -= dmg; g.fx.push({k:"hit", x:foeCastleX(u.side), lane:u.lane, t:g.t, ttl:0.25}); }
+      }
+    } else {
+      var slowMul = laneAura(g, u.side, u.lane, u.x, "slow");
+      if(u.slowT>0){ u.slowT-=dt; slowMul = Math.min(slowMul, 0.6); }
+      var hasteMul = (s2.hasteT > g.t) ? 1.5 : 1;
+      u.x += dir * d.spd * slowMul * hasteMul * dt;
+      /* traps */
+      for(var ti=0; ti<g.builds.length; ti++){
+        var b = g.builds[ti];
+        if(b.side===u.side || b.lane!==u.lane || b.hp<=0) continue;
+        var bd2 = BUILDS[b.key]; if(!bd2 || bd2.kind!=="trap") continue;
+        if(Math.abs(b.x - u.x) < 26 && b.armT <= g.t){
+          if(b.key==="needle" && b.trapHits>0){ hurt(g,u,bd2.dmg,b.side); b.trapHits--; b.armT = g.t+0.5; g.fx.push({k:"trap", x:b.x, lane:b.lane, t:g.t, ttl:0.3, c:"#ffd23e"}); if(b.trapHits<=0) b.hp=0; }
+          if(b.key==="poison"){ u.poisonT = bd2.dur; u.poisonDps = bd2.dps; b.armT = g.t+1.2; g.fx.push({k:"trap", x:b.x, lane:b.lane, t:g.t, ttl:0.3, c:"#b45cff"}); }
+          if(b.key==="iron"){ u.stunT = Math.max(u.stunT, bd2.stun); b.armT = g.t+2; g.fx.push({k:"trap", x:b.x, lane:b.lane, t:g.t, ttl:0.3, c:"#cfd8e3"}); }
+        }
+      }
+      /* blocker build body-block */
+      for(var bi=0; bi<g.builds.length; bi++){
+        var bb = g.builds[bi];
+        if(bb.side===u.side || bb.lane!==u.lane || bb.hp<=0) continue;
+        if(!((BUILDS[bb.key]&&BUILDS[bb.key].blocker) || bb.key==="turret")) continue;
+        if(Math.abs(bb.x-u.x) < 30) u.x = bb.x - dir*30;
+      }
+    }
+    if(u.x < 30) u.x = 30; if(u.x > WORLD_W-30) u.x = WORLD_W-30;
+  }
+  /* turrets & yagura fire */
+  for(var fi=0; fi<g.builds.length; fi++){
+    var fb = g.builds[fi]; if(fb.hp<=0) continue;
+    var fd = fb.key==="turret" ? UNITS.turret : (fb.key==="yagura" ? BUILDS.yagura : null);
+    if(!fd || !fd.atk) continue;
+    fb.atkT -= dt;
+    if(fb.atkT>0) continue;
+    var fakeU = {side:fb.side, lane:fb.lane, x:fb.x};
+    var tgt = nearestFoe(g, fakeU, fd.range * laneAura(g, fb.side, fb.lane, fb.x, "range"));
+    if(tgt && !tgt.build){ fb.atkT = fd.rate; g.projs.push({x:fb.x, y:fb.lane, tx:tgt, side:fb.side, dmg:fd.atk * laneAura(g, fb.side, fb.lane, fb.x, "atk"), spd:760, lane:fb.lane, t:g.t}); }
+    else if(tgt && tgt.build){ fb.atkT = fd.rate; tgt.build.hp -= fd.atk; }
+  }
+  /* projectiles */
+  for(var pi=g.projs.length-1; pi>=0; pi--){
+    var p = g.projs[pi];
+    if(!p.tx || p.tx.dead || (p.tx.build && p.tx.build.hp<=0)){ g.projs.splice(pi,1); continue; }
+    var dx = p.tx.x - p.x, step = p.spd*dt;
+    if(Math.abs(dx) <= step+4){
+      if(p.tx.build) p.tx.build.hp -= p.dmg; else hurt(g, p.tx, p.dmg, p.side);
+      g.projs.splice(pi,1);
+    } else p.x += Math.sign(dx)*step;
+  }
+  /* cleanup */
+  g.units = g.units.filter(function(u){ return !u.dead; });
+  g.builds = g.builds.filter(function(b){ return b.hp>0; });
+  g.fx = g.fx.filter(function(f){ return g.t - f.t < f.ttl; });
+  if(g.castle[0]<=0 || g.castle[1]<=0){
+    g.over = true; g.winner = g.castle[0]<=0 ? 1 : 0;
+    if(g.castle[0]<=0 && g.castle[1]<=0) g.winner = -1;
+  }
+}
+
+/* ---------------- AUDIO (tiny synth) ---------------- */
+var AC = null, muted = false;
+function beep(f, dur, type, vol){
+  try{
+    if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended") AC.resume();
+    var o = AC.createOscillator(), gn = AC.createGain();
+    o.type = type||"square"; o.frequency.value = f;
+    gn.gain.setValueAtTime(vol||0.05, AC.currentTime);
+    gn.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + (dur||0.08));
+    o.connect(gn); gn.connect(AC.destination); o.start(); o.stop(AC.currentTime + (dur||0.08));
+  }catch(e){}
+}
+
+/* ---------------- RENDER ---------------- */
+var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+var VW = 0, VH = 0, LANE_H = 64, TOP_PAD = 26;
+function fitCanvas(){
+  var w = cv.parentElement.clientWidth;
+  var h = Math.max(240, Math.min(430, Math.round(w*0.52)));
+  var dpr = Math.min(2, window.devicePixelRatio||1);
+  cv.width = w*dpr; cv.height = h*dpr; cv.style.height = h+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  VW = w; VH = h; LANE_H = (VH - TOP_PAD - 8)/LANES;
+}
+window.addEventListener("resize", fitCanvas);
+
+function laneY(l){ return TOP_PAD + l*LANE_H + LANE_H/2; }
+function draw(){
+  ctx.clearRect(0,0,VW,VH);
+  var cam = view.camX;
+  /* sky */
+  var sky = ctx.createLinearGradient(0,0,0,VH);
+  sky.addColorStop(0,"#2a3242"); sky.addColorStop(0.55,"#4a4038"); sky.addColorStop(0.72,"#6b4a2e"); sky.addColorStop(1,"#3a2f24");
+  ctx.fillStyle = sky; ctx.fillRect(0,0,VW,VH);
+  /* sun */
+  ctx.fillStyle = "rgba(255,166,66,.85)";
+  ctx.beginPath(); ctx.arc(VW*0.72 - cam*0.02, 44, 20, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(255,166,66,.18)";
+  ctx.beginPath(); ctx.arc(VW*0.72 - cam*0.02, 44, 34, 0, 7); ctx.fill();
+  /* far mountains (parallax .25) */
+  ctx.fillStyle = "#232a38";
+  ctx.beginPath(); ctx.moveTo(0,VH);
+  for(var x=0;x<=VW;x+=40){ var wx = x + cam*0.25; var y = VH*0.52 - (Math.sin(wx*0.006)*26 + Math.sin(wx*0.017)*12 + 30); ctx.lineTo(x,y); }
+  ctx.lineTo(VW,VH); ctx.fill();
+  /* mid ruins (parallax .55) */
+  ctx.fillStyle = "#2f3542";
+  for(var i=0;i<14;i++){
+    var bx = ((i*337) - (cam*0.55 % (WORLD_W))) ;
+    var sx = ((i*337 - cam*0.55) % (WORLD_W+400) + WORLD_W+400) % (WORLD_W+400) - 200;
+    var bh = 26 + (i*53)%40, bw = 34 + (i*29)%36;
+    ctx.fillRect(sx, TOP_PAD + LANES*LANE_H - bh - 26, bw, bh);
+  }
+  /* ground */
+  var gy = TOP_PAD + LANES*LANE_H;
+  ctx.fillStyle = "#241d16"; ctx.fillRect(0, gy, VW, VH-gy);
+  /* lanes */
+  for(var l=0;l<LANES;l++){
+    var y0 = TOP_PAD + l*LANE_H;
+    ctx.fillStyle = l%2 ? "rgba(214,178,120,.10)" : "rgba(214,178,120,.16)";
+    ctx.fillRect(0, y0, VW, LANE_H);
+    ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.moveTo(0,y0+LANE_H); ctx.lineTo(VW,y0+LANE_H); ctx.stroke();
+    /* lane dashes in world space */
+    ctx.strokeStyle = "rgba(255,220,160,.14)"; ctx.setLineDash([16,22]); ctx.lineDashOffset = -cam;
+    ctx.beginPath(); ctx.moveTo(0, y0+LANE_H/2); ctx.lineTo(VW, y0+LANE_H/2); ctx.stroke(); ctx.setLineDash([]);
+  }
+  /* build cells highlight when placing */
+  var placing = view.sel && (view.selKind==="build" || view.sel==="turret");
+  if(placing && G){
+    for(var l2=0;l2<LANES;l2++) for(var c=0;c<CELLS;c++){
+      var r = cellRect(view.mySide, l2, c);
+      var sx2 = r.x - cam; if(sx2+r.w<0 || sx2>VW) continue;
+      var occ = buildAt(G, view.mySide, l2, c);
+      ctx.fillStyle = occ ? "rgba(255,60,60,.20)" : "rgba(80,255,140,.16)";
+      ctx.fillRect(sx2+2, TOP_PAD + l2*LANE_H + 3, r.w-4, LANE_H-6);
+      ctx.strokeStyle = occ ? "rgba(255,80,80,.6)" : "rgba(120,255,170,.55)";
+      ctx.strokeRect(sx2+2, TOP_PAD + l2*LANE_H + 3, r.w-4, LANE_H-6);
+    }
+  }
+  /* lane target highlight for skills/units */
+  if(view.sel && !placing && view.hoverLane>=0){
+    ctx.fillStyle = "rgba(255,160,50,.16)";
+    ctx.fillRect(0, TOP_PAD + view.hoverLane*LANE_H, VW, LANE_H);
+  }
+  /* castles */
+  drawCastle(0 - cam, 0); drawCastle(WORLD_W - CASTLE_W - cam, 1);
+  /* builds */
+  var builds = (view.mode==="guest") ? view.snapBuilds : (G ? G.builds : []);
+  builds.forEach(function(b){ drawBuild(b, cam); });
+  /* units */
+  var units = (view.mode==="guest") ? view.snapUnits : (G ? G.units : []);
+  units.slice().sort(function(a,b){return a.lane-b.lane || a.x-b.x;}).forEach(function(u){ drawUnit(u, cam); });
+  /* projectiles (local sim only) */
+  if(G && view.mode!=="guest"){
+    ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2;
+    G.projs.forEach(function(p){
+      var sxp = p.x - cam; if(sxp<-20||sxp>VW+20) return;
+      ctx.beginPath(); ctx.moveTo(sxp - dirOf(p.side)*10, laneY(p.lane)); ctx.lineTo(sxp, laneY(p.lane)); ctx.stroke();
+    });
+    ctx.lineWidth = 1;
+  }
+  /* fx */
+  var fx = (view.mode==="guest") ? view.fx : (G ? G.fx : []);
+  var now = (view.mode==="guest") ? performance.now()/1000 : (G?G.t:0);
+  fx.forEach(function(f){
+    var age = (view.mode==="guest") ? (now - f.rt) : (G.t - f.t);
+    var k = 1 - age/f.ttl; if(k<=0) return;
+    var sxf = (f.x||0) - cam, y = laneY(f.lane||0);
+    if(f.k==="boom"){
+      ctx.fillStyle = "rgba(255,120,30,"+(0.55*k)+")";
+      ctx.beginPath(); ctx.arc(sxf, y, f.r*(1.2-k*0.2), 0, 7); ctx.fill();
+      ctx.fillStyle = "rgba(255,220,120,"+(0.8*k)+")";
+      ctx.beginPath(); ctx.arc(sxf, y, f.r*0.45*k+8, 0, 7); ctx.fill();
+    } else if(f.k==="flame"){
+      ctx.fillStyle = "rgba(255,90,20,"+(0.5*k)+")";
+      var len = 260, x0 = f.side===0 ? sxf : sxf-len;
+      ctx.fillRect(x0, y-16, len, 32);
+      ctx.fillStyle = "rgba(255,200,80,"+(0.7*k)+")";
+      ctx.fillRect(x0, y-8, len, 16);
+    } else if(f.k==="trap"){
+      ctx.strokeStyle = f.c||"#ffd23e"; ctx.globalAlpha = k;
+      ctx.beginPath(); ctx.arc(sxf, y, 20*(1-k)+6, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
+    } else if(f.k==="hit"){
+      ctx.fillStyle = "rgba(255,80,40,"+(0.7*k)+")";
+      ctx.beginPath(); ctx.arc(sxf, y, 16*k+4, 0, 7); ctx.fill();
+    } else if(f.k==="die"){
+      ctx.font = "15px sans-serif"; ctx.globalAlpha = k;
+      ctx.fillText("💥", sxf-8, y-6); ctx.globalAlpha = 1;
+    } else if(f.k==="spy"){
+      ctx.font = "13px sans-serif"; ctx.globalAlpha = 0.9;
+      ctx.fillText("🗡️", sxf-6, y-14);
+    }
+  });
+  /* darkness overlay */
+  var darkOn = (view.mode==="guest") ? (view.darkT > performance.now()/1000) : (G && G.darkUntil && G.darkUntil > G.t);
+  if(darkOn){ ctx.fillStyle = "rgba(4,2,12,.45)"; ctx.fillRect(0,0,VW,VH); }
+  /* scroll hint edges */
+  if(cam > 4){ ctx.fillStyle="rgba(255,170,60,.5)"; ctx.font="bold 18px sans-serif"; ctx.fillText("◀", 6, VH/2); }
+  if(cam < WORLD_W - VW - 4){ ctx.fillStyle="rgba(255,170,60,.5)"; ctx.font="bold 18px sans-serif"; ctx.fillText("▶", VW-24, VH/2); }
+}
+function drawCastle(sx, side){
+  if(sx > VW+10 || sx+CASTLE_W < -10) return;
+  var gy = TOP_PAD + LANES*LANE_H;
+  ctx.fillStyle = side===0 ? "#3d5a78" : "#783d3d";
+  ctx.fillRect(sx+18, gy-118, CASTLE_W-36, 118);
+  ctx.fillStyle = side===0 ? "#4d7396" : "#965050";
+  ctx.fillRect(sx+6, gy-132, 44, 132); ctx.fillRect(sx+CASTLE_W-50, gy-132, 44, 132);
+  ctx.fillStyle = "#20262f";
+  for(var i=0;i<3;i++){ ctx.fillRect(sx+10+i*16, gy-142, 9, 12); ctx.fillRect(sx+CASTLE_W-42+i*16, gy-142, 9, 12); }
+  ctx.fillRect(sx+CASTLE_W/2-13, gy-86, 26, 40); /* gate */
+  ctx.fillStyle = side===0 ? "#39c2ff" : "#ff4d4d";
+  ctx.beginPath(); /* flag */
+  var fx = sx + CASTLE_W/2;
+  ctx.moveTo(fx, gy-150); ctx.lineTo(fx+22, gy-142); ctx.lineTo(fx, gy-134); ctx.fill();
+  ctx.fillStyle = "#14181f"; ctx.fillRect(fx-1, gy-150, 3, 34);
+  ctx.font = "20px sans-serif"; ctx.fillText("🏯", fx-11, gy-96);
+  /* hp */
+  var hp = (view.mode==="guest") ? view.guestCastle[side] : (G ? G.castle[side] : CASTLE_HP);
+  var pct = Math.max(0, hp/CASTLE_HP);
+  ctx.fillStyle = "#0b0e13"; ctx.fillRect(sx+14, 6, CASTLE_W-28, 9);
+  ctx.fillStyle = side===0 ? "#51e07a" : "#ff7a4d"; ctx.fillRect(sx+15, 7, (CASTLE_W-30)*pct, 7);
+}
+function drawBuild(b, cam){
+  var sx = b.x - cam; if(sx<-50||sx>VW+50) return;
+  var y = laneY(b.lane), d = BUILDS[b.key] || UNITS.turret;
+  var isTrap = d && d.kind==="trap";
+  ctx.font = isTrap ? "17px sans-serif" : "24px sans-serif";
+  ctx.globalAlpha = isTrap ? 0.85 : 1;
+  ctx.fillText(d.icon, sx-12, y + (isTrap?6:9));
+  ctx.globalAlpha = 1;
+  if(!isTrap){
+    ctx.fillStyle = b.side===0 ? "rgba(57,194,255,.9)" : "rgba(255,77,77,.9)";
+    ctx.fillRect(sx-14, y+13, 28, 3);
+    var pct = Math.max(0, b.hp/b.maxHp);
+    ctx.fillStyle = "#0b0e13"; ctx.fillRect(sx-15, y-24, 30, 5);
+    ctx.fillStyle = pct>0.35 ? "#51e07a" : "#ff5f4d"; ctx.fillRect(sx-14, y-23, 28*pct, 3);
+  }
+}
+function drawUnit(u, cam){
+  var d = UNITS[u.type]; if(!d) return;
+  var sx = u.x - cam; if(sx<-50||sx>VW+50) return;
+  var y = laneY(u.lane);
+  var bob = Math.sin((u.x)*0.09 + u.id) * 2;
+  /* shadow */
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.beginPath(); ctx.ellipse(sx, y+16, d.r, 5, 0, 0, 7); ctx.fill();
+  /* team ring */
+  ctx.strokeStyle = u.side===0 ? "#39c2ff" : "#ff4d4d"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(sx, y+15, d.r+2, 6, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+  ctx.font = (d.r>=24 ? "30px" : d.r>=18 ? "25px" : "21px") + " sans-serif";
+  ctx.save();
+  if(u.side===1){ ctx.translate(sx,0); ctx.scale(-1,1); ctx.fillText(d.icon, -d.r, y+8+bob); }
+  else ctx.fillText(d.icon, sx-d.r, y+8+bob);
+  ctx.restore();
+  if(u.poisonT>0){ ctx.font="11px sans-serif"; ctx.fillText("☠️", sx+6, y-14); }
+  if(u.stunT>0){ ctx.font="11px sans-serif"; ctx.fillText("💫", sx-14, y-14); }
+  /* hp bar */
+  var pct = Math.max(0, u.hp/u.maxHp);
+  ctx.fillStyle = "#0b0e13"; ctx.fillRect(sx-16, y-d.r-13, 32, 5);
+  ctx.fillStyle = pct>0.35 ? "#51e07a" : "#ff5f4d"; ctx.fillRect(sx-15, y-d.r-12, 30*pct, 3);
+}
+
+/* ---------------- UI: resources / deck ---------------- */
+var $ = function(id){ return document.getElementById(id); };
+function myRes(){
+  if(view.mode==="guest") return view.guestRes || {gold:0,mud:0,straw:0,wood:0,stone:0,iron:0};
+  return G ? G.sides[view.mySide] : {gold:0,mud:0,straw:0,wood:0,stone:0,iron:0};
+}
+function myCds(){
+  if(view.mode==="guest") return view.guestCd;
+  return G ? G.sides[view.mySide].skillCds : {};
+}
+function costText(cost){
+  var parts = [];
+  for(var i=0;i<MATS.length;i++){ var k = MATS[i][0]; if(cost[k]) parts.push(MATS[i][1]+cost[k]); }
+  return parts.join(" ");
+}
+function refreshTop(){
+  var mine, foe;
+  if(view.mode==="guest"){ mine = view.guestCastle[view.mySide]; foe = view.guestCastle[1-view.mySide]; }
+  else if(G){ mine = G.castle[view.mySide]; foe = G.castle[1-view.mySide]; }
+  else { mine = foe = CASTLE_HP; }
+  $("myHpBar").style.width = Math.max(0,mine/CASTLE_HP*100)+"%";
+  $("foeHpBar").style.width = Math.max(0,foe/CASTLE_HP*100)+"%";
+  $("myHpNum").textContent = Math.max(0,Math.ceil(mine))+" / "+CASTLE_HP;
+  $("foeHpNum").textContent = Math.max(0,Math.ceil(foe))+" / "+CASTLE_HP;
+  var r = myRes(), html = "";
+  MATS.forEach(function(m){
+    html += '<div class="res'+(m[0]==="gold"?" gold":"")+'">'+m[1]+" "+Math.floor(r[m[0]])+"<small>"+m[2]+"</small></div>";
+  });
+  $("resbar").innerHTML = html;
+}
+function cardState(kind, key){
+  /* returns {off, why, cd} for the local player */
+  var r = myRes();
+  if(kind==="unit"){
+    var d = UNITS[key];
+    if(d.gold > r.gold) return {off:true, why:"ゴールド不足"};
+    return {off:false};
+  }
+  if(kind==="build"){
+    var b = BUILDS[key];
+    for(var k in b.cost) if(r[k] < b.cost[k]) return {off:true, why:MATNAME[k]+"不足"};
+    return {off:false};
+  }
+  if(kind==="skill"){
+    var s = SKILLS[key], cds = myCds();
+    var remain = (cds[key]||0) - nowT();
+    if(remain > 0) return {off:true, cd:Math.ceil(remain), why:""};
+    if(s.gold > r.gold) return {off:true, why:"ゴールド不足"};
+    return {off:false};
+  }
+  return {off:false};
+}
+function nowT(){
+  if(view.mode==="guest") return view.guestT||0;
+  return G ? G.t : 0;
+}
+function renderDeck(){
+  var deck = $("deck"); deck.innerHTML = "";
+  var list = view.tab==="unit" ? UNIT_ORDER.map(function(k){return ["unit",k];})
+    : view.tab==="build" ? BUILD_ORDER.map(function(k){return ["build",k];})
+    : SKILL_ORDER.map(function(k){return ["skill",k];});
+  if(view.tab==="unit") list.push(["turret","turret"]);
+  list.forEach(function(pair){
+    var kind = pair[0], key = pair[1];
+    var d = (kind==="unit"||kind==="turret") ? UNITS[key] : kind==="build" ? BUILDS[key] : SKILLS[key];
+    var btn = document.createElement("button");
+    btn.className = "card"; btn.dataset.kind = kind; btn.dataset.key = key;
+    var cost = (kind==="unit"||kind==="turret") ? "🪙"+d.gold : kind==="build" ? costText(d.cost) : "🪙"+d.gold+" ⏳"+d.cd+"s";
+    btn.innerHTML = '<span class="ic">'+d.icon+'</span><span class="cn">'+d.name+'</span><span class="cost">'+cost+'</span>';
+    var st = cardState(kind==="turret"?"unit":kind, key);
+    if(st.off) btn.classList.add("off");
+    if(st.why){ var w = document.createElement("span"); w.className="why"; w.textContent = st.why; btn.appendChild(w); }
+    if(st.cd){ var c = document.createElement("span"); c.className="cd"; c.textContent = st.cd; btn.appendChild(c); }
+    if(view.sel===key && view.selKind===kind) btn.classList.add("sel");
+    btn.addEventListener("click", function(){ selectCard(kind, key); });
+    deck.appendChild(btn);
+  });
+}
+function selectCard(kind, key){
+  if(view.sel===key && view.selKind===kind){ view.sel=null; view.selKind=null; }
+  else { view.sel = key; view.selKind = kind; beep(660, .05, "square", .03); }
+  updateHint(); renderDeck();
+}
+function updateHint(){
+  var h = $("hintBar");
+  if(!view.sel){ h.innerHTML = "カードをタップして選んでから、戦場をタップ！（ドラッグでスクロール）"; return; }
+  var kind = view.selKind, key = view.sel;
+  if(kind==="unit") h.innerHTML = "<b>"+UNITS[key].name+"</b>：出撃させたいレーンをタップ！";
+  else if(kind==="turret") h.innerHTML = "<b>タレット</b>：設置したい自陣のマスをタップ！";
+  else if(kind==="build") h.innerHTML = "<b>"+BUILDS[key].name+"</b>："+BUILDS[key].desc+"／設置したいマスをタップ！";
+  else if(kind==="skill"){
+    var s = SKILLS[key];
+    h.innerHTML = "<b>"+s.name+"</b>："+s.desc+(s.target==="lane" ? "／使いたいレーンをタップ！" : "／もう一度カードをタップで発動！");
+  }
+}
+document.querySelectorAll("#tabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#tabs button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); view.tab = b.dataset.tab; view.sel=null; view.selKind=null;
+    updateHint(); renderDeck();
+  });
+});
+
+/* ---------------- INPUT on canvas ---------------- */
+function canvasPos(e){
+  var r = cv.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function laneFromY(y){
+  var l = Math.floor((y - TOP_PAD)/LANE_H);
+  return (l>=0 && l<LANES) ? l : -1;
+}
+cv.addEventListener("pointerdown", function(e){
+  var p = canvasPos(e);
+  view.drag = {x:p.x, y:p.y, cam:view.camX, moved:false};
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener("pointermove", function(e){
+  var p = canvasPos(e);
+  view.hoverLane = laneFromY(p.y);
+  if(view.drag){
+    var dx = p.x - view.drag.x;
+    if(Math.abs(dx) > 9) view.drag.moved = true;
+    if(view.drag.moved){
+      view.camX = clampCam(view.drag.cam - dx);
+    }
+  }
+});
+cv.addEventListener("pointerup", function(e){
+  var p = canvasPos(e);
+  var wasDrag = view.drag && view.drag.moved;
+  view.drag = null;
+  if(wasDrag) return;
+  handleTap(p.x + view.camX, laneFromY(p.y));
+});
+function clampCam(x){ return Math.max(0, Math.min(WORLD_W - VW, x)); }
+function handleTap(wx, lane){
+  if(view.over || lane<0) return;
+  if(!view.sel){
+    /* tapping own castle area scrolls home; nothing else */
+    return;
+  }
+  var kind = view.selKind, key = view.sel;
+  if(kind==="unit"){ doDeploy(key, lane); }
+  else if(kind==="turret"){
+    var col = cellAt(view.mySide, wx, lane);
+    if(col<0){ toast("自陣のマスをタップしてね"); return; }
+    doPlace("turret", lane, col);
+  }
+  else if(kind==="build"){
+    var col2 = cellAt(view.mySide, wx, lane);
+    if(col2<0){ toast("自陣のマスをタップしてね"); return; }
+    doPlace(key, lane, col2);
+  }
+  else if(kind==="skill"){
+    var s = SKILLS[key];
+    if(s.target==="lane") doSkill(key, lane);
+  }
+}
+/* skill cards with no target fire on second tap of the card */
+var origSelect = selectCard;
+selectCard = function(kind, key){
+  if(kind==="skill" && SKILLS[key].target==="none" && view.sel===key && view.selKind==="skill"){
+    doSkill(key, -1); view.sel=null; view.selKind=null; updateHint(); renderDeck(); return;
+  }
+  origSelect(kind, key);
+};
+
+/* ---------------- ACTIONS (local or net) ---------------- */
+function doDeploy(key, lane){
+  if(view.mode==="guest"){ sendCmd({kind:"deploy", key:key, lane:lane}); return; }
+  if(deployUnit(G, view.mySide, key, lane)){ beep(440,.06,"square",.04); stageMsg(UNITS[key].name+" 出撃！"); }
+  else toast("ゴールドが足りない！");
+}
+function doPlace(key, lane, col){
+  if(view.mode==="guest"){ sendCmd({kind:"place", key:key, lane:lane, col:col}); return; }
+  var ok = key==="turret" ? placeTurret(G, view.mySide, lane, col) : placeBuild(G, view.mySide, key, lane, col);
+  if(ok){ beep(520,.06,"square",.04); stageMsg((key==="turret"?"タレット":BUILDS[key].name)+" 設置！"); }
+  else toast("設置できない（資源不足か、すでに何かある）");
+}
+function doSkill(key, lane){
+  if(view.mode==="guest"){ sendCmd({kind:"skill", key:key, lane:lane}); if(SKILLS[key].target==="none"){ view.guestCd[key] = (view.guestT||0) + SKILLS[key].cd; } return; }
+  if(useSkill(G, view.mySide, key, lane)){ beep(220,.15,"sawtooth",.06); stageMsg("スキル！ "+SKILLS[key].name); }
+  else toast("使えない（ゴールド不足かクールダウン中）");
+  renderDeck();
+}
+
+/* ---------------- BOT AI ---------------- */
+var bot = { next: 2.5, buildNext: 6 };
+var DIFF = [
+  {interval:3.4, goldMul:0.85, skillP:0.25, smart:0.3},
+  {interval:2.4, goldMul:1.0, skillP:0.5, smart:0.6},
+  {interval:1.6, goldMul:1.18, skillP:0.8, smart:0.9}
+];
+function botThink(dt){
+  var d = DIFF[view.diff], side = 1, s = G.sides[side];
+  bot.next -= dt; bot.buildNext -= dt;
+  if(bot.next <= 0){
+    bot.next = d.interval * (0.7 + Math.random()*0.7);
+    /* pick a lane: defend threatened lane or push weakest */
+    var laneScores = [0,0,0,0,0];
+    G.units.forEach(function(u){
+      if(u.side===0) laneScores[u.lane] += (u.x/FIELD_R)*2 + UNITS[u.type].hp/200;
+      else laneScores[u.lane] -= 0.4;
+    });
+    var lane = 0;
+    if(Math.random() < d.smart){ var mx=-1e9; laneScores.forEach(function(v,i){ if(v>mx){mx=v;lane=i;} }); }
+    else lane = Math.floor(Math.random()*LANES);
+    var pool = ["soldier","hohei","itto","rifle","soldier","hohei"];
+    if(s.gold>150) pool.push("cavalry","tankS","car");
+    if(s.gold>260) pool.push("tankM","sniper");
+    if(s.gold>360) pool.push("tankL");
+    var key = pool[Math.floor(Math.random()*pool.length)];
+    if(UNITS[key].gold <= s.gold) deployUnit(G, side, key, lane);
+    /* skills */
+    if(Math.random() < d.skillP){
+      var sk = SKILL_ORDER[Math.floor(Math.random()*SKILL_ORDER.length)];
+      var tl = Math.floor(Math.random()*LANES);
+      if(sk==="dark" || sk==="haste") tl = -1;
+      useSkill(G, side, sk, tl<0?2:tl);
+    }
+  }
+  if(bot.buildNext <= 0){
+    bot.buildNext = 7 + Math.random()*6;
+    var lane2 = Math.floor(Math.random()*LANES), col = Math.floor(Math.random()*CELLS);
+    if(!buildAt(G, side, lane2, col)){
+      var bk = ["needle","poison","iron","fort","yagura","watch","high","nezumi"][Math.floor(Math.random()*8)];
+      placeBuild(G, side, bk, lane2, col);
+    }
+    if(Math.random()<0.4){
+      var l3 = Math.floor(Math.random()*LANES), c3 = Math.floor(Math.random()*CELLS);
+      if(!buildAt(G, side, l3, c3)) placeTurret(G, side, l3, c3);
+    }
+  }
+}
+
+/* ---------------- FLOW ---------------- */
+var stageTimer = null;
+function stageMsg(txt){
+  var el = $("stageMsg"); el.textContent = txt; el.classList.remove("hidden");
+  clearTimeout(stageTimer); stageTimer = setTimeout(function(){ el.classList.add("hidden"); }, 1600);
+}
+var toastTimer = null;
+function toast(txt){
+  var el = $("toast"); el.textContent = txt; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1800);
+}
+function startBattle(mode){
+  G = newGame();
+  view.over = false; view.sel = null; view.selKind = null;
+  view.mySide = mode==="guest" ? 1 : 0;
+  view.camX = view.mySide===0 ? 0 : WORLD_W; /* clamp later */
+  view.guestCd = {}; view.snapUnits = []; view.snapBuilds = []; view.fx = [];
+  bot.next = 3; bot.buildNext = 8;
+  $("titleScr").classList.add("hidden");
+  $("resultScr").classList.add("hidden");
+  $("quitBtn").classList.remove("hidden");
+  view.camX = clampCam(view.mySide===0 ? 0 : WORLD_W);
+  stageMsg(mode==="bot" ? "バトル開始！ 敵の城をぶっ壊せ！" : "オンライン対戦開始！");
+  refreshTop(); renderDeck(); updateHint();
+}
+function endBattle(winnerSide){
+  if(view.over) return; view.over = true;
+  var win = winnerSide === view.mySide;
+  $("resultTitle").textContent = winnerSide<0 ? "引き分け" : win ? "🏆 勝利！" : "💥 敗北…";
+  $("resultTitle").style.color = win ? "var(--gold)" : "var(--red)";
+  $("resultSub").textContent = win ? "敵の城をぶっ壊した！ ナイス采配！" : "城が落とされた… 建物の配置とスキルの使いどころを見直そう。";
+  $("resultScr").classList.remove("hidden");
+  beep(win?880:160, .4, "triangle", .07);
+  if(view.mode==="host") netSend({t:"over", winner:winnerSide});
+}
+$("quitBtn").addEventListener("click", function(){
+  cleanupNet(); view.mode="title"; view.over=true; G=null;
+  $("titleScr").classList.remove("hidden"); $("resultScr").classList.add("hidden");
+  $("quitBtn").classList.add("hidden"); $("waitBox").classList.add("hidden");
+});
+$("backTitle").addEventListener("click", function(){
+  cleanupNet(); view.mode="title"; G=null;
+  $("titleScr").classList.remove("hidden"); $("resultScr").classList.add("hidden");
+  $("quitBtn").classList.add("hidden"); $("waitBox").classList.add("hidden");
+});
+$("againBtn").addEventListener("click", function(){
+  if(view.mode==="bot"){ view.mode="bot"; startBattle("bot"); }
+  else if(view.mode==="host"){ startBattle("host"); netSend({t:"start", v:NETVER}); }
+  else toast("ホストが「もう一回」を押すと再戦できるよ");
+});
+$("speedBtn").addEventListener("click", function(){
+  view.speed = view.speed===1 ? 2 : 1;
+  $("speedBtn").textContent = view.speed===2 ? "⏩ ×2" : "⏩ ×1";
+});
+$("camL").addEventListener("click", function(){ view.camX = clampCam(view.camX - VW*0.7); });
+$("camR").addEventListener("click", function(){ view.camX = clampCam(view.camX + VW*0.7); });
+$("camHome").addEventListener("click", function(){ view.camX = clampCam(view.mySide===0 ? 0 : WORLD_W); });
+
+/* title buttons */
+document.querySelectorAll("#diffRow button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("#diffRow button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); view.diff = parseInt(b.dataset.d,10);
+  });
+});
+$("mBot").addEventListener("click", function(){ view.mode="bot"; startBattle("bot"); });
+$("mHow").addEventListener("click", function(){ $("howBox").classList.toggle("hidden"); });
+
+/* ---------------- MAIN LOOP ---------------- */
+var lastTs = 0, uiTick = 0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  var dt = Math.min(0.05, (ts - lastTs)/1000 || 0); lastTs = ts;
+  if(G && !view.over && (view.mode==="bot" || view.mode==="host")){
+    var steps = view.speed;
+    for(var i=0;i<steps;i++) stepGame(G, dt);
+    if(view.mode==="bot") botThink(dt*steps);
+    if(view.mode==="host") hostTick(dt);
+    if(G.over) endBattle(G.winner);
+  }
+  if(view.mode==="guest"){
+    /* expire guest fx */
+    var now = performance.now()/1000;
+    view.fx = view.fx.filter(function(f){ return now - f.rt < f.ttl; });
+  }
+  draw();
+  uiTick += dt;
+  if(uiTick > 0.25){
+    uiTick = 0; refreshTop();
+    /* re-render deck only when something visible changed (avoid eating taps) */
+    var r = myRes(), cds = myCds(), sig = view.tab+"|"+view.sel+"|"+
+      Math.floor(r.gold)+","+Math.floor(r.mud)+","+Math.floor(r.straw)+","+Math.floor(r.wood)+","+Math.floor(r.stone)+","+Math.floor(r.iron);
+    SKILL_ORDER.forEach(function(k){ sig += "|"+Math.max(0, Math.ceil((cds[k]||0)-nowT())); });
+    if(sig !== view._deckSig){ view._deckSig = sig; renderDeck(); }
+  }
+}
+fitCanvas();
+G = newGame(); /* title backdrop shows a fresh field + starting resources */
+refreshTop(); renderDeck();
+requestAnimationFrame(loop);
+
+/* ============================================================
+   ONLINE (PeerJS, host-authoritative)
+   ============================================================ */
+var peer = null, conn = null, isHost = false, seq = 0, seenSeq = {};
+var ICE = { iceServers: [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+  { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+  { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+  { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
+]};
+function nlog(m){
+  var el = $("netLog"); if(!el) return;
+  var time = new Date().toTimeString().slice(0,8);
+  el.textContent += "["+time+"] "+m+"\n"; el.scrollTop = el.scrollHeight;
+}
+function randCode(){
+  var s = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
+  for(var i=0;i<4;i++) out += s[Math.floor(Math.random()*s.length)];
+  return out;
+}
+function netSend(obj){
+  if(conn && conn.open){ try{ conn.send(obj); }catch(e){} }
+}
+function sendCmd(cmd){
+  if(conn && conn.open){ cmd.t = "cmd"; cmd.seq = ++seq; try{ conn.send(cmd); }catch(e){} }
+  else toast("接続が切れているみたい…");
+}
+function cleanupNet(){
+  try{ if(conn) conn.close(); }catch(e){}
+  try{ if(peer) peer.destroy(); }catch(e){}
+  conn = null; peer = null;
+}
+function setupConn(c){
+  conn = c; seenSeq = {};
+  c.on("open", function(){
+    nlog("接続が開きました");
+    netSend({t:"hello", v:NETVER});
+  });
+  c.on("data", function(d){ onNetData(d); });
+  c.on("close", function(){
+    nlog("接続が閉じました");
+    if(!view.over && (view.mode==="host"||view.mode==="guest")){ toast("相手との接続が切れたよ"); }
+  });
+  if(c.peerConnection){
+    c.peerConnection.addEventListener("iceconnectionstatechange", function(){
+      var st = c.peerConnection.iceConnectionState;
+      nlog("ICE: "+st+"（disconnectedは一時的な揺れとして扱います）");
+    });
+  }
+}
+function onNetData(d){
+  if(!d || !d.t) return;
+  if(d.seq != null){
+    if(seenSeq[d.seq]) return; /* duplicate drop */
+    seenSeq[d.seq] = 1;
+  }
+  if(d.t==="hello"){
+    nlog("相手のバージョン: "+d.v);
+    if(d.v !== NETVER){ toast("バージョンが違うよ！ 両方とも最新版を開いてね"); nlog("⚠ バージョン不一致"); }
+    netSend({t:"helloAck", v:NETVER});
+    if(isHost){ startBattle("host"); netSend({t:"start", v:NETVER}); }
+  }
+  if(d.t==="helloAck"){ nlog("相手がバージョン確認OK"); }
+  if(d.t==="start"){
+    if(!isHost){ view.mode="guest"; startBattle("guest"); }
+  }
+  if(d.t==="cmd" && isHost && G){
+    var side = 1;
+    if(d.kind==="deploy") deployUnit(G, side, d.key, d.lane);
+    if(d.kind==="place"){ if(d.key==="turret") placeTurret(G, side, d.lane, d.col); else placeBuild(G, side, d.key, d.lane, d.col); }
+    if(d.kind==="skill") useSkill(G, side, d.key, d.lane<0?2:d.lane);
+  }
+  if(d.t==="snap" && !isHost){
+    view.guestCastle = d.castle;
+    view.guestRes = d.res;
+    view.guestT = d.t2;
+    view.snapUnits = d.units.map(function(a){
+      return {id:a[0], type:a[1], side:a[2], lane:a[3], x:a[4], hp:a[5], maxHp:a[6], poisonT:a[7]||0, stunT:a[8]||0, r:UNITS[a[1]].r};
+    });
+    view.snapBuilds = d.builds.map(function(a){
+      return {key:a[0], side:a[1], lane:a[2], col:a[3], x:a[4], hp:a[5], maxHp:a[6]};
+    });
+    if(d.dark) view.darkT = performance.now()/1000 + 0.4;
+  }
+  if(d.t==="fx" && !isHost){
+    d.f.rt = performance.now()/1000;
+    view.fx.push(d.f);
+    if(d.f.k==="boom") beep(120,.2,"sawtooth",.05);
+  }
+  if(d.t==="over" && !isHost){ endBattle(d.winner); }
+  if(d.t==="ping"){ netSend({t:"pong"}); }
+}
+var snapAcc = 0, fxSentIdx = 0;
+function hostTick(dt){
+  snapAcc += dt;
+  /* stream new fx to guest (each fx object is sent once) */
+  if(G){
+    for(var i=0;i<G.fx.length;i++){ if(!G.fx[i]._sent){ G.fx[i]._sent = 1; netSend({t:"fx", f:G.fx[i]}); } }
+  }
+  if(snapAcc >= 0.12){
+    snapAcc = 0;
+    if(!G) return;
+    netSend({ t:"snap", castle:G.castle, t2:G.t,
+      res: (function(s){ return {gold:Math.floor(s.gold),mud:Math.floor(s.mud),straw:Math.floor(s.straw),wood:Math.floor(s.wood),stone:Math.floor(s.stone),iron:Math.floor(s.iron)}; })(G.sides[1]),
+      dark: !!(G.darkUntil && G.darkUntil > G.t && G.darkSide===1),
+      units: G.units.map(function(u){ return [u.id, u.type, u.side, u.lane, Math.round(u.x), Math.round(u.hp), u.maxHp, u.poisonT>0?1:0, u.stunT>0?1:0]; }),
+      builds: G.builds.map(function(b){ return [b.key, b.side, b.lane, b.col, Math.round(b.x), Math.round(b.hp), b.maxHp]; })
+    });
+  }
+}
+$("mHost").addEventListener("click", function(){
+  if(typeof Peer === "undefined"){ toast("通信ライブラリを読み込み中… 少し待ってからもう一度"); return; }
+  cleanupNet(); isHost = true; view.mode="host";
+  var code = randCode();
+  $("waitBox").classList.remove("hidden"); $("joinBox").classList.add("hidden");
+  $("roomCode").textContent = code; $("netLog").textContent = "";
+  $("waitMsg").textContent = "相手の接続を待っています…";
+  nlog("部屋を作成中… コード: "+code);
+  peer = new Peer("aol-"+code, { config: ICE, debug: 0 });
+  peer.on("open", function(){ nlog("ルーム準備OK。コードを相手に教えてね"); });
+  peer.on("connection", function(c){
+    nlog("相手が接続してきました");
+    setupConn(c);
+  });
+  peer.on("error", function(e){ nlog("エラー: "+e.type); $("waitMsg").textContent = "通信エラー（"+e.type+"）。もう一度試してね"; });
+});
+$("mJoin").addEventListener("click", function(){
+  $("joinBox").classList.toggle("hidden"); $("waitBox").classList.add("hidden");
+});
+$("joinGo").addEventListener("click", function(){
+  var code = $("codeIn").value.trim().toUpperCase();
+  if(code.length!==4){ toast("4文字コードを入力してね"); return; }
+  if(typeof Peer === "undefined"){ toast("通信ライブラリを読み込み中… 少し待ってからもう一度"); return; }
+  cleanupNet(); isHost = false; view.mode="guest";
+  $("waitBox").classList.remove("hidden");
+  $("roomCode").textContent = code; $("netLog").textContent = "";
+  $("waitMsg").textContent = "接続中…";
+  nlog("部屋 "+code+" に接続中…");
+  peer = new Peer({ config: ICE, debug: 0 });
+  peer.on("open", function(){
+    var c = peer.connect("aol-"+code, { reliable: true });
+    setupConn(c);
+    nlog("接続リクエスト送信");
+  });
+  peer.on("error", function(e){
+    nlog("エラー: "+e.type);
+    $("waitMsg").textContent = e.type==="peer-unavailable" ? "そのコードの部屋が見つからないよ" : "通信エラー（"+e.type+"）";
+  });
+});
+$("resendBtn").addEventListener("click", function(){
+  if(conn && conn.open){ netSend({t:"hello", v:NETVER}); nlog("接続情報を再送しました"); }
+  else nlog("まだ接続が開いていません");
+});
+$("cancelNet").addEventListener("click", function(){
+  cleanupNet(); view.mode="title"; $("waitBox").classList.add("hidden");
+});
+
+</script>
+</body>
+</html>
