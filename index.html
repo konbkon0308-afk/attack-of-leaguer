@@ -138,6 +138,19 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 .pick .cost{font-size:.54rem;color:var(--gold);font-weight:700;display:block;}
 .pick.on{border-color:var(--orange);background:#2c2417;box-shadow:0 0 0 1px rgba(255,140,26,.5);}
 .pick.full{opacity:.4;}
+/* ---------- deck detail & bgm ---------- */
+#deckDetail{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:2px solid var(--orange);
+  border-radius:12px;padding:10px 12px;margin-top:12px;min-height:5.4rem;}
+#deckDetail .ddIc{font-size:2.4rem;line-height:1.15;}
+#deckDetail .ddEmpty{color:var(--dim);font-weight:700;font-size:.82rem;align-self:center;}
+.ddName{font-weight:900;font-size:1rem;}
+.ddIn{background:var(--orange);color:#1c1206;font-size:.62rem;font-weight:900;border-radius:999px;padding:1px 7px;vertical-align:2px;}
+.ddCost{color:var(--gold);font-weight:800;font-size:.78rem;margin-top:1px;}
+.ddStat{color:#cfe3ff;font-weight:700;font-size:.76rem;margin-top:1px;}
+.ddDesc{color:var(--ink);font-size:.84rem;line-height:1.55;margin-top:3px;}
+#bgmChip{gap:7px;}
+#bgmBtn{background:none;border:none;color:var(--ink);font-size:1.05rem;min-height:1.7rem;padding:0 2px;}
+#bgmVol{width:66px;accent-color:var(--orange);}
 </style>
 </head>
 <body>
@@ -154,6 +167,7 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
     <div class="pchip phase" id="phaseChip">🕊️ 待機中</div>
     <div class="pchip" id="weatherChip">☀️ 昼</div>
     <div class="pchip rank" id="rankChip">🎖️ 二等兵</div>
+    <div class="pchip" id="bgmChip"><button id="bgmBtn" aria-label="BGMミュート切替">🔊</button><input id="bgmVol" type="range" min="0" max="100" value="50" aria-label="BGM音量" /></div>
     <button id="readyBtn" class="hidden">✅ 準備完了（開戦！）</button>
   </div>
   <div id="stageWrap">
@@ -172,7 +186,7 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
   <div class="panel">
     <div class="logo"><div class="en">ATTACK <span>of</span> LEAGUER</div>
       <div class="sub">タップだけ！ 戦争型タワーディフェンス</div></div>
-    <div id="verBanner">バージョン 3</div>
+    <div id="verBanner">バージョン 4</div>
     <button class="modeBtn" id="mBot"><b>🤖 vs BOT 戦</b><small>コンピュータと対戦。難易度を選んで出撃！</small></button>
     <div class="diffRow" id="diffRow">
       <button data-d="0">🌱 よわい</button><button data-d="1" class="on">⚔️ ふつう</button><button data-d="2">🔥 つよい</button>
@@ -201,6 +215,8 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
       <p><b>状態異常：</b>🔥炎上 ☠️毒 💫足止め 🌀混乱 🌑視界不良。ユニットの上にアイコンが出る。</p>
       <p><b>階級：</b>戦功ポイントの累積で二等兵から将軍まで昇進（セッション内）。</p>
       <p><b>飛行ユニット</b>（ドローン・ヘリ・爆撃機・気球）は地上攻撃を受けない。対空戦車・対空機関砲で落とそう。</p>
+      <p><b>カード説明：</b>デッキ編成でカードをタップすると、説明とステータス（HP・攻撃・射程・速度など）が表示される。</p>
+      <p><b>BGM：</b>デッキ編成・準備中は落ち着いた曲、開戦すると戦闘BGMに切り替わる。画面上の🔊ボタンでミュート、横のスライダーで音量調整。</p>
     </div>
   </div>
 </div>
@@ -209,7 +225,8 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 <div class="screen hidden" id="deckScr">
   <div class="panel wide">
     <div style="font-size:1.3rem;font-weight:900;text-align:center">🃏 デッキ編成</div>
-    <p style="text-align:center;color:var(--dim);font-weight:700;font-size:.8rem;margin:6px 0 0">試合に持ち込む兵器を選ぼう。タップで入れる／外す。</p>
+    <p style="text-align:center;color:var(--dim);font-weight:700;font-size:.8rem;margin:6px 0 0">試合に持ち込む兵器を選ぼう。タップで入れる／外す、説明も下に出るよ。</p>
+    <div id="deckDetail"><div class="ddEmpty">カードをタップすると、ここに説明とステータスが出るよ</div></div>
     <div class="deckSec"><h3>⚔️ ユニット <small id="deckCntU"></small></h3><div class="pickGrid" id="pickUnits"></div></div>
     <div class="deckSec"><h3>🔨 砲台・トラップ・建物 <small id="deckCntB"></small></h3><div class="pickGrid" id="pickBuilds"></div></div>
     <div class="deckSec"><h3>💥 スキル・作戦 <small id="deckCntS"></small></h3><div class="pickGrid" id="pickSkills"></div></div>
@@ -235,12 +252,12 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 <script>
 "use strict";
 /* ============================================================
-   ATTACK of LEAGUER  version 3
+   ATTACK of LEAGUER  version 4
    War format: Deck -> Preparation phase (60s) -> Battle phase.
    One wide lane. Host-authoritative sim shared by BOT & online.
    ============================================================ */
-var VERSION = "3";
-var NETVER = "aol-v3";
+var VERSION = "4";
+var NETVER = "aol-v4";
 
 /* ---------------- WORLD ---------------- */
 var WORLD_W = 2600, CASTLE_W = 170;
@@ -302,6 +319,42 @@ var UNITS = {
 var UNIT_ORDER = ["soldier","hohei","itto","rifle","sniper","cavalry","engineer","shield","mortar","ninja",
   "flamer","medic","grenadier","mg","recon","heavyCav","tankS","car","tankM","tankL",
   "rocket","dozer","apc","aaTank","destroyer","superTank","drone","heli","bomber","balloon"];
+/* unit descriptions (deck builder detail panel) */
+var UNIT_DESC = {
+  soldier:"基本の歩兵。安くて数がそろう、軍の土台。",
+  hohei:"タフな歩兵。兵士より硬く、前線を支える。",
+  itto:"攻撃力の高い精鋭歩兵。バランスが良い万能型。",
+  rifle:"長射程の射手。後方から安全に敵を削る。",
+  sniper:"超長射程で一撃が重い。ただし打たれ弱く、連射は遅い。",
+  cavalry:"足が速い騎兵。最初の突撃は大ダメージ。",
+  engineer:"建物と城を修理する職人。攻撃はほぼしない。",
+  shield:"超硬い壁役。受けるダメージを30%カットして進む。",
+  mortar:"曲射で範囲爆撃。密集した敵に強い（火薬が必要）。",
+  ninja:"速くて見つかりにくい。遠くからは狙われず、懐に潜り込む。",
+  flamer:"近距離を速射で焼く。敵を炎上させる（火薬が必要）。",
+  medic:"味方を回復する衛生兵。攻撃はしないので護衛が必須。",
+  grenadier:"手榴弾の範囲攻撃。中射程の火力役（火薬が必要）。",
+  mg:"超連射の機関銃。1発は小さいが手数が圧倒的。",
+  recon:"周りの味方の射程を伸ばす目。足も速い。",
+  heavyCav:"重装の騎兵。突撃の一撃がさらに重い。",
+  tankS:"最初の車両。硬さと火力のバランス型。",
+  car:"速い戦闘車。連射でちょこまか削る。",
+  tankM:"錬鉄を使う本格戦車。前線の主力。",
+  tankL:"重戦車。高いHPと火力で押し切る。",
+  rocket:"超長射程の範囲ロケット。後方支援の王（燃料・火薬が必要）。",
+  dozer:"敵を押し戻しながら進む重装車両。",
+  apc:"倒されると中から兵士3人が飛び出してくる。",
+  aaTank:"飛行ユニットを撃ち落とせる対空車両。地上にも撃てる。",
+  destroyer:"車両キラー。装甲目標に大ダメージ。",
+  superTank:"最終兵器級。圧倒的HPと範囲攻撃（設計図が必要）。",
+  drone:"飛ぶ目。周りの味方の射程を伸ばす。攻撃はしない。",
+  heli:"空から連射する攻撃ヘリ。対空手段がない地上部隊を一方的に狩る。",
+  bomber:"上空を飛びながら爆弾を落とし、そのまま敵城まで直行する。",
+  balloon:"ゆっくり飛ぶ目。射程支援つきの安い飛行ユニット。",
+  tank1:"作戦で召喚される最強の援軍戦車。",
+  spy:"敵城に潜入して内側から削り続ける。",
+  decoy:"敵の攻撃を引きつける囮。"
+};
 
 /* ---------------- BUILDS (turrets / traps / buildings) ---------------- */
 var BUILDS = {
@@ -1160,10 +1213,16 @@ function moveUnit(g, u, d, dir, W, dt, confused){
 }
 /* ---------------- AUDIO (tiny synth) ---------------- */
 var AC = null;
-function beep(f, dur, type, vol){
+function ensureAC(){
   try{
     if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
     if(AC.state==="suspended") AC.resume();
+    return AC;
+  }catch(e){ return null; }
+}
+function beep(f, dur, type, vol){
+  if(!ensureAC()) return;
+  try{
     var o = AC.createOscillator(), gn = AC.createGain();
     o.type = type||"square"; o.frequency.value = f;
     gn.gain.setValueAtTime(vol||0.05, AC.currentTime);
@@ -1171,6 +1230,100 @@ function beep(f, dur, type, vol){
     o.connect(gn); gn.connect(AC.destination); o.start(); o.stop(AC.currentTime + (dur||0.08));
   }catch(e){}
 }
+
+/* ---------------- BGM (Web Audio synth loop) ----------------
+   prep: calm chord pads + soft arpeggio. battle: military march
+   (kick / snare / bass / lead). Started from user taps only. */
+var bgm = { mode:null, step:0, nextT:0, timer:null, vol:0.5, muted:false, master:null };
+function bgmEnsure(){
+  if(!ensureAC()) return false;
+  if(!bgm.master){ bgm.master = AC.createGain(); bgm.master.connect(AC.destination); }
+  bgmApplyVol();
+  return true;
+}
+function bgmApplyVol(){ if(bgm.master) bgm.master.gain.value = bgm.muted ? 0 : bgm.vol*0.9; }
+function bgmTone(freq, t, dur, type, vol, slideTo){
+  var o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(g); g.connect(bgm.master); o.start(t); o.stop(t+dur+0.05);
+}
+function bgmNoise(t, dur, vol, hpFreq){
+  var len = Math.max(1, Math.floor(AC.sampleRate*dur));
+  var buf = AC.createBuffer(1, len, AC.sampleRate);
+  var ch = buf.getChannelData(0);
+  for(var i=0;i<len;i++) ch[i] = Math.random()*2-1;
+  var src = AC.createBufferSource(); src.buffer = buf;
+  var f = AC.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hpFreq||1500;
+  var g = AC.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  src.connect(f); f.connect(g); g.connect(bgm.master); src.start(t);
+}
+var BGM_ROOTS = [110, 110, 87.31, 98]; /* Am Am F G */
+var BGM_BASS = [0,0,0,12, 0,0,7,0];
+var BGM_LEAD = [
+  [440,0,523,0, 659,0,523,440],
+  [440,0,0,392, 440,0,0,0],
+  [349,0,440,0, 523,0,440,0],
+  [392,0,494,0, 587,0,494,392]
+];
+var PREP_ROOTS = [110, 87.31, 130.81, 98]; /* Am F C G */
+var PREP_CHORDS = [
+  [220, 261.63, 329.63],
+  [174.61, 220, 261.63],
+  [261.63, 329.63, 392],
+  [196, 246.94, 293.66]
+];
+function bgmPlayStep(step, t, spb){
+  var bar = Math.floor(step/8), s8 = step%8;
+  if(bgm.mode==="battle"){
+    if(s8===0 || s8===4) bgmTone(120, t, 0.12, "sine", 0.5, 40);        /* kick */
+    if(s8===2 || s8===6) bgmNoise(t, 0.09, 0.20, 1600);                  /* snare */
+    if(s8%2===1) bgmNoise(t, 0.03, 0.05, 7000);                          /* hat */
+    var off = BGM_BASS[s8];
+    bgmTone(BGM_ROOTS[bar]*Math.pow(2, off/12), t, spb*0.92, "sawtooth", 0.12);
+    var lead = BGM_LEAD[bar][s8];
+    if(lead) bgmTone(lead, t, spb*1.8, "square", 0.045);
+  } else { /* prep */
+    var chord = PREP_CHORDS[bar];
+    if(s8===0){
+      for(var i=0;i<chord.length;i++) bgmTone(chord[i], t, spb*7.6, "triangle", 0.04);
+      bgmTone(PREP_ROOTS[bar], t, spb*4, "sine", 0.13);
+    }
+    var note = chord[step%3] * (s8%2===1 ? 2 : 1);
+    bgmTone(note, t, spb*1.5, "sine", 0.035);
+  }
+}
+function bgmSchedule(){
+  if(!bgm.mode || !AC || AC.state!=="running") return;
+  if(AC.currentTime - bgm.nextT > 0.3) bgm.nextT = AC.currentTime + 0.05;
+  var spb = 60/(bgm.mode==="battle" ? 132 : 76)/2; /* 8th notes */
+  while(bgm.nextT < AC.currentTime + 0.25){
+    bgmPlayStep(bgm.step, bgm.nextT, spb);
+    bgm.nextT += spb;
+    bgm.step = (bgm.step+1) % 32;
+  }
+}
+function bgmStart(mode){
+  if(!bgmEnsure()) return;
+  if(bgm.mode===mode && bgm.timer) return;
+  bgm.mode = mode; bgm.step = 0; bgm.nextT = AC.currentTime + 0.08;
+  if(!bgm.timer) bgm.timer = setInterval(bgmSchedule, 90);
+  updateBgmBtn();
+}
+function bgmStop(){
+  bgm.mode = null;
+  if(bgm.timer){ clearInterval(bgm.timer); bgm.timer = null; }
+}
+function updateBgmBtn(){
+  var b = document.getElementById("bgmBtn");
+  if(b) b.textContent = bgm.muted ? "🔇" : "🔊";
+}
+document.addEventListener("pointerdown", function(){ if(AC && AC.state==="suspended") AC.resume(); });
 
 /* ---------------- RENDER ---------------- */
 var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
@@ -1689,7 +1842,7 @@ function handleTap(wx, sy){
 function doDeploy(key){
   if(view.mode==="guest"){ sendCmd({kind:"deploy", key:key}); return; }
   if(!G) return;
-  if(deployUnit(G, view.mySide, key)){ beep(440,.06,"square",.04); stageMsg(UNITS[key].name+" 出撃！"); }
+  if(deployUnit(G, view.mySide, key)){ beep(440,.06,"square",.04); stageMsg(UNITS[key].name+" 出撃！"); $("hintBar").innerHTML = "<b>"+UNITS[key].name+"</b>："+(UNIT_DESC[key]||""); }
   else toast("資源が足りない！");
 }
 function doPlace(key, row, col){
@@ -1729,7 +1882,7 @@ function doCastleUp(which){
 }
 function doSquad(key){
   if(view.mode==="guest"){ sendCmd({kind:"squad", key:key}); return; }
-  if(applySquad(G, view.mySide, key)){ beep(500,.06,"square",.04); stageMsg(UNITS[key].name+" を初期部隊に追加"); }
+  if(applySquad(G, view.mySide, key)){ beep(500,.06,"square",.04); stageMsg(UNITS[key].name+" を初期部隊に追加"); $("hintBar").innerHTML = "<b>"+UNITS[key].name+"</b>："+(UNIT_DESC[key]||""); }
   else toast("追加できない（資源不足か上限6体）");
   renderDeck(); refreshTop();
 }
@@ -1748,8 +1901,40 @@ $("readyBtn").addEventListener("click", function(){
   }
 });
 /* ---------------- DECK BUILDER SCREEN ---------------- */
+function cardDesc(kind, key){
+  if(kind==="unit") return UNIT_DESC[key] || "";
+  if(kind==="build") return BUILDS[key].desc || "";
+  return skillDef(key).desc || "";
+}
+function statLine(kind, key){
+  if(kind==="unit"){
+    var d = UNITS[key];
+    var s = "HP "+d.hp+"／攻撃 "+d.atk+"／射程 "+(d.range ? d.range : "—")+"／速度 "+d.spd;
+    if(d.fly) s += "／飛行";
+    if(d.vehicle) s += "／車両";
+    return s;
+  }
+  if(kind==="build"){
+    var b = BUILDS[key], s2 = "耐久 "+b.hp;
+    if(b.atk) s2 += "／攻撃 "+b.atk+"／射程 "+b.range;
+    if(b.kind==="trap") s2 += "／トラップ（敵が踏むと発動）";
+    else if(b.kind==="turret") s2 += "／砲台";
+    return s2;
+  }
+  return "クールダウン "+skillDef(key).cd+"秒";
+}
+function showDeckDetail(kind, key){
+  var d = kind==="unit" ? UNITS[key] : kind==="build" ? BUILDS[key] : skillDef(key);
+  var arr = kind==="unit" ? view.deck.units : kind==="build" ? view.deck.builds : view.deck.skills;
+  var inDeck = arr.indexOf(key)>=0;
+  $("deckDetail").innerHTML = '<div class="ddIc">'+d.icon+'</div><div class="ddBody">'+
+    '<div class="ddName">'+d.name+(inDeck ? ' <span class="ddIn">編成中</span>' : '')+'</div>'+
+    '<div class="ddCost">コスト '+costText(d.cost)+'</div>'+
+    '<div class="ddStat">'+statLine(kind, key)+'</div>'+
+    '<div class="ddDesc">'+cardDesc(kind, key)+'</div></div>';
+}
 function renderDeckBuilder(){
-  function fill(elId, keys, deckArr, lim, cntId, defOf, costOf){
+  function fill(elId, keys, deckArr, lim, cntId, defOf, costOf, kind){
     var el = $(elId); el.innerHTML = "";
     keys.forEach(function(key){
       var d = defOf(key), on = deckArr.indexOf(key)>=0;
@@ -1760,23 +1945,25 @@ function renderDeckBuilder(){
         var i = deckArr.indexOf(key);
         if(i>=0) deckArr.splice(i,1);
         else if(deckArr.length < lim) deckArr.push(key);
-        else { toast("枠がいっぱい！ 先に何か外してね"); return; }
+        else { toast("枠がいっぱい！ 先に何か外してね"); showDeckDetail(kind, key); return; }
         beep(600,.04,"square",.03);
         renderDeckBuilder();
+        showDeckDetail(kind, key);
       });
       el.appendChild(b);
     });
     $(cntId).textContent = deckArr.length+" / "+lim+"枠";
   }
   fill("pickUnits", UNIT_ORDER, view.deck.units, DECK_LIM.unit, "deckCntU",
-    function(k){ return UNITS[k]; }, function(d){ return costText(d.cost); });
+    function(k){ return UNITS[k]; }, function(d){ return costText(d.cost); }, "unit");
   fill("pickBuilds", BUILD_ORDER, view.deck.builds, DECK_LIM.build, "deckCntB",
-    function(k){ return BUILDS[k]; }, function(d){ return costText(d.cost); });
+    function(k){ return BUILDS[k]; }, function(d){ return costText(d.cost); }, "build");
   fill("pickSkills", ALL_SKILL_ORDER, view.deck.skills, DECK_LIM.skill, "deckCntS",
-    function(k){ return skillDef(k); }, function(d){ return costText(d.cost); });
+    function(k){ return skillDef(k); }, function(d){ return costText(d.cost); }, "skill");
 }
 function openDeck(mode){
   view.mode = mode;
+  bgmStart("prep");
   $("titleScr").classList.add("hidden");
   $("resultScr").classList.add("hidden");
   $("deckScr").classList.remove("hidden");
@@ -1827,6 +2014,7 @@ function startPrep(mode){
   $("resultScr").classList.add("hidden");
   $("quitBtn").classList.remove("hidden");
   view.camX = clampCam(0);
+  bgmStart("prep");
   renderTabs();
   stageMsg("準備フェーズ！ 天候は「"+WEATHERS[weather].name+"」。60秒で軍備を整えよう");
   refreshTop(); renderDeck(); updateHint();
@@ -1844,6 +2032,7 @@ function startPrepView(){
   $("resultScr").classList.add("hidden");
   $("quitBtn").classList.remove("hidden");
   view.camX = clampCam(WORLD_W);
+  bgmStart("prep");
   renderTabs();
   stageMsg("準備フェーズ！ 60秒で軍備を整えよう");
   refreshTop(); renderDeck(); updateHint();
@@ -1853,9 +2042,11 @@ function onPhaseBattle(){
   renderTabs(); renderDeck(); updateHint();
   stageMsg("⚔️ 開戦！ 敵の城をぶっ壊せ！");
   beep(180,.3,"sawtooth",.07);
+  bgmStart("battle");
 }
 function endBattle(winnerSide){
   if(view.over) return; view.over = true; view.phase = "over";
+  bgmStop();
   var win = winnerSide === view.mySide;
   view.sessionMerit += view.battleMerit;
   $("resultTitle").textContent = winnerSide<0 ? "引き分け" : win ? "🏆 勝利！" : "💥 敗北…";
@@ -1867,6 +2058,7 @@ function endBattle(winnerSide){
   if(view.mode==="host") netSend({t:"over", winner:winnerSide});
 }
 function backToTitle(){
+  bgmStop();
   cleanupNet(); view.mode="title"; view.phase="title"; view.over=true; view.inGame=false; G=null;
   $("titleScr").classList.remove("hidden"); $("resultScr").classList.add("hidden");
   $("deckScr").classList.add("hidden");
@@ -1883,6 +2075,16 @@ $("againBtn").addEventListener("click", function(){
 $("speedBtn").addEventListener("click", function(){
   view.speed = view.speed===1 ? 2 : 1;
   $("speedBtn").textContent = view.speed===2 ? "⏩ ×2" : "⏩ ×1";
+});
+$("bgmBtn").addEventListener("click", function(){
+  bgm.muted = !bgm.muted;
+  if(!bgm.muted) bgmEnsure();
+  bgmApplyVol(); updateBgmBtn();
+  toast(bgm.muted ? "BGMをミュートした" : "BGM ON");
+});
+$("bgmVol").addEventListener("input", function(){
+  bgm.vol = parseInt($("bgmVol").value,10)/100;
+  bgmApplyVol();
 });
 $("camL").addEventListener("click", function(){ view.camX = clampCam(view.camX - VW*0.7); });
 $("camR").addEventListener("click", function(){ view.camX = clampCam(view.camX + VW*0.7); });
