@@ -31,11 +31,21 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 .castle-chip.foe .hpbar>i{background:linear-gradient(90deg,#ff5f4d,#ffb03a);}
 .hpnum{font-size:.68rem;color:var(--dim);}
 #resbar{display:flex;flex-wrap:wrap;gap:4px;width:100%;}
-.res{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);
-  border-radius:8px;padding:3px 8px;font-weight:800;font-size:.86rem;min-height:2rem;}
-.res small{color:var(--dim);font-weight:700;font-size:.66rem;}
+.res{display:flex;align-items:center;gap:3px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;padding:2px 7px;font-weight:800;font-size:.8rem;min-height:1.8rem;}
+.res small{color:var(--dim);font-weight:700;font-size:.6rem;}
 .res.gold{border-color:#8a6a1d;color:var(--gold);}
-.res .plus{color:var(--green);font-size:.66rem;font-weight:700;}
+.res.merit{border-color:#7a5a12;color:var(--gold);}
+/* ---------- phase bar ---------- */
+#phaseBar{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px;align-items:stretch;}
+.pchip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px 10px;
+  font-weight:800;font-size:.8rem;display:flex;align-items:center;gap:5px;min-height:2rem;}
+.pchip.phase{border-color:var(--orange);color:var(--orange2);}
+.pchip.rank{color:var(--gold);}
+#readyBtn{flex:1;background:linear-gradient(180deg,#ffa53a,#f07f0e);color:#1c1206;border:none;border-radius:8px;
+  font-weight:900;font-size:1rem;padding:6px 10px;box-shadow:0 3px 0 #8a4d05;}
+#readyBtn:disabled{background:var(--steel);color:var(--dim);box-shadow:none;}
+#readyBtn:active{transform:translateY(2px);}
 /* ---------- battlefield ---------- */
 #stageWrap{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;
   background:#0b0e13;box-shadow:0 6px 24px rgba(0,0,0,.55), inset 0 0 0 1px #000;}
@@ -51,22 +61,25 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 /* ---------- deck ---------- */
 #tabs{display:flex;gap:4px;margin-top:6px;}
 #tabs button{flex:1;background:var(--panel);color:var(--dim);border:1px solid var(--line);border-bottom:none;
-  border-radius:9px 9px 0 0;font-weight:800;font-size:.85rem;padding:6px 2px;min-height:2.5rem;}
+  border-radius:9px 9px 0 0;font-weight:800;font-size:.82rem;padding:6px 2px;min-height:2.5rem;}
 #tabs button.on{background:var(--panel2);color:var(--orange2);box-shadow:inset 0 2px 0 var(--orange);}
 #deck{display:flex;gap:6px;overflow-x:auto;padding:8px 6px;background:var(--panel2);
   border:1px solid var(--line);border-radius:0 0 10px 10px;scrollbar-width:thin;}
-.card{flex:0 0 auto;width:86px;background:linear-gradient(180deg,#2b3547,#1c232f);border:2px solid var(--line);
+.card{flex:0 0 auto;width:88px;background:linear-gradient(180deg,#2b3547,#1c232f);border:2px solid var(--line);
   border-radius:10px;padding:5px 4px 4px;text-align:center;color:var(--ink);position:relative;min-height:6.2rem;}
-.card .ic{font-size:1.55rem;line-height:1.15;display:block;}
-.card .cn{font-size:.68rem;font-weight:800;line-height:1.15;display:block;min-height:1.7em;}
-.card .cost{font-size:.62rem;color:var(--gold);font-weight:700;line-height:1.25;display:block;}
+.card .ic{font-size:1.5rem;line-height:1.15;display:block;}
+.card .cn{font-size:.66rem;font-weight:800;line-height:1.15;display:block;min-height:1.7em;}
+.card .cost{font-size:.6rem;color:var(--gold);font-weight:700;line-height:1.3;display:block;}
 .card .cost .m{color:#cfe3ff;}
+.card .lv{position:absolute;top:2px;left:4px;font-size:.62rem;color:var(--gold);font-weight:900;}
+.card .cnt{position:absolute;top:2px;right:4px;background:var(--orange);color:#1c1206;font-size:.66rem;font-weight:900;
+  border-radius:999px;padding:0 6px;}
 .card.sel{border-color:var(--orange);box-shadow:0 0 0 2px rgba(255,140,26,.45),0 0 14px rgba(255,140,26,.35);}
 .card.off{opacity:.45;filter:grayscale(.6);}
 .card .cd{position:absolute;inset:0;background:rgba(5,8,12,.72);border-radius:8px;display:flex;
   align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:#fff;}
 .card .why{position:absolute;left:0;right:0;bottom:0;background:rgba(120,20,20,.92);color:#fff;
-  font-size:.56rem;font-weight:800;border-radius:0 0 8px 8px;padding:1px 2px;}
+  font-size:.54rem;font-weight:800;border-radius:0 0 8px 8px;padding:1px 2px;}
 #hintBar{margin-top:5px;font-size:.78rem;color:var(--dim);min-height:1.3em;font-weight:700;}
 #hintBar b{color:var(--orange2);}
 /* ---------- overlays / screens ---------- */
@@ -74,6 +87,7 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
   justify-content:center;overflow-y:auto;padding:14px 10px calc(14px + env(safe-area-inset-bottom));}
 .panel{width:100%;max-width:560px;background:linear-gradient(180deg,#232c3b,#161c26);border:2px solid var(--line);
   border-radius:14px;padding:18px 16px;box-shadow:0 14px 44px rgba(0,0,0,.6);}
+.panel.wide{max-width:760px;}
 .logo{text-align:center;margin:2px 0 2px;}
 .logo .en{font-size:clamp(1.9rem,8.5vw,3.1rem);font-weight:900;letter-spacing:.02em;line-height:1.02;
   color:#f5f8fc;text-shadow:0 2px 0 #7a4a12,0 4px 0 #54330a,0 7px 18px rgba(0,0,0,.7);}
@@ -112,6 +126,18 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 #quitBtn{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--dim);
   border-radius:8px;font-weight:800;padding:3px 10px;}
+/* ---------- deck builder ---------- */
+.deckSec{margin-top:12px;}
+.deckSec h3{margin:0 0 6px;font-size:.92rem;color:var(--orange2);display:flex;justify-content:space-between;align-items:baseline;}
+.deckSec h3 small{color:var(--dim);font-weight:700;}
+.pickGrid{display:flex;flex-wrap:wrap;gap:5px;}
+.pick{flex:0 0 auto;width:76px;background:var(--panel);border:2px solid var(--line);border-radius:9px;color:var(--ink);
+  padding:5px 2px 4px;text-align:center;min-height:4.4rem;}
+.pick .ic{font-size:1.25rem;display:block;line-height:1.1;}
+.pick .cn{font-size:.58rem;font-weight:800;display:block;line-height:1.15;min-height:1.7em;}
+.pick .cost{font-size:.54rem;color:var(--gold);font-weight:700;display:block;}
+.pick.on{border-color:var(--orange);background:#2c2417;box-shadow:0 0 0 1px rgba(255,140,26,.5);}
+.pick.full{opacity:.4;}
 </style>
 </head>
 <body>
@@ -124,27 +150,29 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
     <button id="quitBtn" class="hidden">✕ やめる</button>
     <div id="resbar"></div>
   </div>
+  <div id="phaseBar">
+    <div class="pchip phase" id="phaseChip">🕊️ 待機中</div>
+    <div class="pchip" id="weatherChip">☀️ 昼</div>
+    <div class="pchip rank" id="rankChip">🎖️ 二等兵</div>
+    <button id="readyBtn" class="hidden">✅ 準備完了（開戦！）</button>
+  </div>
   <div id="stageWrap">
     <canvas id="cv"></canvas>
     <div id="stageMsg" class="hidden"></div>
     <button id="speedBtn">⏩ ×1</button>
     <div id="camBtns"><button id="camL" aria-label="左へ">◀</button><button id="camHome" aria-label="自陣">🏯</button><button id="camR" aria-label="右へ">▶</button></div>
   </div>
-  <div id="tabs">
-    <button data-tab="unit" class="on">⚔️ ユニット</button>
-    <button data-tab="build">🔨 トラップ・建物</button>
-    <button data-tab="skill">💥 スキル</button>
-  </div>
+  <div id="tabs"></div>
   <div id="deck"></div>
-  <div id="hintBar">ユニットはタップで即出撃！ 建物・トラップは選んでから自陣のマスをタップ</div>
+  <div id="hintBar"></div>
 </div>
 
 <!-- TITLE -->
 <div class="screen" id="titleScr">
   <div class="panel">
     <div class="logo"><div class="en">ATTACK <span>of</span> LEAGUER</div>
-      <div class="sub">タップだけ！ 新感覚タワーディフェンス</div></div>
-    <div id="verBanner">バージョン 2</div>
+      <div class="sub">タップだけ！ 戦争型タワーディフェンス</div></div>
+    <div id="verBanner">バージョン 3</div>
     <button class="modeBtn" id="mBot"><b>🤖 vs BOT 戦</b><small>コンピュータと対戦。難易度を選んで出撃！</small></button>
     <div class="diffRow" id="diffRow">
       <button data-d="0">🌱 よわい</button><button data-d="1" class="on">⚔️ ふつう</button><button data-d="2">🔥 つよい</button>
@@ -165,13 +193,29 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
     </div>
     <button class="ghostBtn" id="mHow">📖 あそびかた</button>
     <div id="howBox" class="hidden howto">
-      <p><b>目的：</b>相手の城のHPを0にすれば勝ち！ 自分の城が落ちたら負け。戦場は<b>広い1レーン</b>、ユニットは帯の中で上下に散らばって進軍するよ。</p>
-      <p><b>操作はタップだけ：</b>ユニットはカードをタップで<b>即出撃</b>。トラップ・建物はカードを選んでから自陣側のマスをタップで設置。戦場は<b>ドラッグで左右スクロール</b>できるよ。</p>
-      <p><b>ユニット</b>はゴールドで出撃し、自動で進軍・攻撃。<b>トラップと建物</b>は建材（泥・藁・木・石・鉄）で自陣側のマスに設置。</p>
-      <p><b>資源</b>は時間で少しずつ増え、敵を倒すとボーナス。足りないカードはグレーになって理由が出るよ。</p>
-      <p><b>スキル</b>は強力な固有技！ カードを2回タップで発動。ゴールドとクールダウンに注意。</p>
-      <p><b>建物の効果：</b>見晴台=周りの射程↑／高台=周りの攻撃↑／櫓=自動で攻撃／砦=壁／鼠返し=周りの敵を遅くする。</p>
+      <p><b>戦争の流れ：</b>①<b>デッキ編成</b>（持ち込む兵器を選ぶ）→ ②<b>準備フェーズ</b>（60秒：経済強化・陣地配置・進化・城の改造・初期部隊）→ ③<b>戦闘フェーズ</b>（制限時間5分）。ダラダラ続かず、準備で作った軍と陣地が勝敗を決める！</p>
+      <p><b>目的：</b>相手の城のHPを0にすれば勝ち。時間切れの場合は残り城HPの割合で判定。</p>
+      <p><b>操作はタップだけ：</b>ユニットはカードをタップで即出撃。トラップ・建物・砲台はカードを選んで自陣のマスをタップで設置。戦場はドラッグで左右スクロール。</p>
+      <p><b>資源：</b>ゴールド＋建材5種に加え、錬鉄（重装備）・火薬（砲爆系）・燃料（車両航空）・設計図（進化と上位兵器）・弾薬箱（作戦の発動）・戦功ポイント（敵を倒して貯まる、作戦と覚醒に使う）。</p>
+      <p><b>天候：</b>試合ごとに昼・夜・豪雨・濃霧・強風のどれか。視界（射程）・命中・速度に影響する。</p>
+      <p><b>状態異常：</b>🔥炎上 ☠️毒 💫足止め 🌀混乱 🌑視界不良。ユニットの上にアイコンが出る。</p>
+      <p><b>階級：</b>戦功ポイントの累積で二等兵から将軍まで昇進（セッション内）。</p>
+      <p><b>飛行ユニット</b>（ドローン・ヘリ・爆撃機・気球）は地上攻撃を受けない。対空戦車・対空機関砲で落とそう。</p>
     </div>
+  </div>
+</div>
+
+<!-- DECK BUILDER -->
+<div class="screen hidden" id="deckScr">
+  <div class="panel wide">
+    <div style="font-size:1.3rem;font-weight:900;text-align:center">🃏 デッキ編成</div>
+    <p style="text-align:center;color:var(--dim);font-weight:700;font-size:.8rem;margin:6px 0 0">試合に持ち込む兵器を選ぼう。タップで入れる／外す。</p>
+    <div class="deckSec"><h3>⚔️ ユニット <small id="deckCntU"></small></h3><div class="pickGrid" id="pickUnits"></div></div>
+    <div class="deckSec"><h3>🔨 砲台・トラップ・建物 <small id="deckCntB"></small></h3><div class="pickGrid" id="pickBuilds"></div></div>
+    <div class="deckSec"><h3>💥 スキル・作戦 <small id="deckCntS"></small></h3><div class="pickGrid" id="pickSkills"></div></div>
+    <button class="bigBtn" id="deckGo">⚔️ この編成で出撃（準備フェーズへ）</button>
+    <button class="ghostBtn" id="deckReset">↩️ おすすめ編成にもどす</button>
+    <button class="ghostBtn" id="deckBack">タイトルにもどる</button>
   </div>
 </div>
 
@@ -180,6 +224,7 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
   <div class="panel">
     <div id="resultTitle">勝利！</div>
     <p id="resultSub" style="text-align:center;color:var(--dim);font-weight:700"></p>
+    <p id="resultRank" style="text-align:center;color:var(--gold);font-weight:900"></p>
     <button class="bigBtn" id="againBtn">もう一回たたかう</button>
     <button class="ghostBtn" id="backTitle">タイトルにもどる</button>
   </div>
@@ -190,82 +235,203 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 <script>
 "use strict";
 /* ============================================================
-   ATTACK of LEAGUER  version 2
-   One wide lane (Battle-Cats style). Host-authoritative sim
-   shared by BOT mode (local) and online mode (PeerJS).
+   ATTACK of LEAGUER  version 3
+   War format: Deck -> Preparation phase (60s) -> Battle phase.
+   One wide lane. Host-authoritative sim shared by BOT & online.
    ============================================================ */
-var VERSION = "2";
-var NETVER = "aol-v2";
+var VERSION = "3";
+var NETVER = "aol-v3";
 
-/* ---------------- DATA ---------------- */
+/* ---------------- WORLD ---------------- */
 var WORLD_W = 2600, CASTLE_W = 170;
 var FIELD_L = CASTLE_W, FIELD_R = WORLD_W - CASTLE_W;
-var CELL_W = 118, CELL_X0 = 200, CELLS = 8; /* own-side build columns (per side, mirrored) */
-var ROWS = 3;   /* build grid rows inside the one wide lane */
-var WY = 100;   /* half-band height in world units: yn -1..1 maps to -WY..WY */
+var CELL_W = 118, CELL_X0 = 200, CELLS = 8;
+var ROWS = 3;
+var WY = 100;
+var CASTLE_HP = 1500;
+var PREP_TIME = 60, BATTLE_TIME = 300;
+var DECK_LIM = { unit:10, build:12, skill:8 };
 
-var UNITS = {
-  soldier:{name:"兵士", icon:"🪖", gold:30, hp:70, atk:11, range:58, spd:30, rate:0.8, r:15, bounty:8},
-  hohei:{name:"歩兵", icon:"🥾", gold:45, hp:120, atk:13, range:52, spd:24, rate:0.9, r:16, bounty:11},
-  itto:{name:"一等兵", icon:"🎖️", gold:60, hp:95, atk:18, range:64, spd:32, rate:0.75, r:15, bounty:14},
-  rifle:{name:"ライフル兵", icon:"🔫", gold:70, hp:60, atk:15, range:150, spd:22, rate:1.1, r:15, bounty:16},
-  sniper:{name:"スナイパー兵", icon:"🎯", gold:110, hp:50, atk:52, range:250, spd:17, rate:2.6, r:15, bounty:24},
-  cavalry:{name:"騎士兵", icon:"🐴", gold:100, hp:130, atk:20, range:50, spd:62, rate:0.9, r:17, bounty:22, charge:2.2},
-  tankS:{name:"小戦車", icon:"🚙", gold:160, hp:300, atk:24, range:120, spd:20, rate:1.2, r:21, bounty:34},
-  car:{name:"戦闘車", icon:"🏎️", gold:140, hp:200, atk:17, range:110, spd:44, rate:0.7, r:19, bounty:30},
-  tankM:{name:"中戦車", icon:"🛡️", gold:240, hp:480, atk:36, range:130, spd:16, rate:1.4, r:24, bounty:48},
-  tankL:{name:"戦車", icon:"💥", gold:340, hp:720, atk:55, range:140, spd:13, rate:1.6, r:27, bounty:66},
-  turret:{name:"タレット", icon:"🔆", gold:90, hp:180, atk:16, range:170, spd:0, rate:0.9, r:18, bounty:20, fixed:true},
-  tank1:{name:"戦車1号", icon:"👑", gold:0, hp:1100, atk:80, range:150, spd:15, rate:1.5, r:30, bounty:0, skillOnly:true},
-  spy:{name:"スパイ", icon:"🕵️", gold:0, hp:90, atk:0, range:0, spd:70, rate:1, r:14, bounty:15, skillOnly:true, spy:true}
+var WEATHERS = {
+  day:  {name:"昼",   icon:"☀️", range:1,   spd:1,   flySpd:1,   miss:0},
+  night:{name:"夜",   icon:"🌙", range:0.8, spd:1,   flySpd:1,   miss:0},
+  rain: {name:"豪雨", icon:"🌧️", range:0.92,spd:0.85,flySpd:0.9, miss:0, burnHalf:true},
+  fog:  {name:"濃霧", icon:"🌫️", range:0.6, spd:0.95,flySpd:1,   miss:0.22},
+  wind: {name:"強風", icon:"🌪️", range:0.92,spd:1,   flySpd:1.25,miss:0}
 };
-var UNIT_ORDER = ["soldier","hohei","itto","rifle","sniper","cavalry","tankS","car","tankM","tankL"];
+var WEATHER_KEYS = ["day","night","rain","fog","wind"];
 
+/* ---------------- UNITS ---------------- */
+/* cost: gold + optional steel/powder/fuel/bp. flags: fly, vehicle, aa, stealth,
+   sight (range aura), medic(heal), engineer(repair), aoe, burn, push, carry, charge */
+var UNITS = {
+  soldier:{name:"兵士", icon:"🪖", cost:{gold:30}, hp:70, atk:11, range:58, spd:30, rate:0.8, r:15, bounty:8},
+  hohei:{name:"歩兵", icon:"🥾", cost:{gold:45}, hp:120, atk:13, range:52, spd:24, rate:0.9, r:16, bounty:11},
+  itto:{name:"一等兵", icon:"🎖️", cost:{gold:60}, hp:95, atk:18, range:64, spd:32, rate:0.75, r:15, bounty:14},
+  rifle:{name:"ライフル兵", icon:"🔫", cost:{gold:70}, hp:60, atk:15, range:150, spd:22, rate:1.1, r:15, bounty:16},
+  sniper:{name:"スナイパー兵", icon:"🎯", cost:{gold:110}, hp:50, atk:52, range:250, spd:17, rate:2.6, r:15, bounty:24},
+  cavalry:{name:"騎士兵", icon:"🐴", cost:{gold:100}, hp:130, atk:20, range:50, spd:62, rate:0.9, r:17, bounty:22, charge:2.2},
+  tankS:{name:"小戦車", icon:"🚙", cost:{gold:160}, hp:300, atk:24, range:120, spd:20, rate:1.2, r:21, bounty:34, vehicle:true},
+  car:{name:"戦闘車", icon:"🏎️", cost:{gold:140}, hp:200, atk:17, range:110, spd:44, rate:0.7, r:19, bounty:30, vehicle:true},
+  tankM:{name:"中戦車", icon:"🚚", cost:{gold:240,steel:1}, hp:480, atk:36, range:130, spd:16, rate:1.4, r:24, bounty:48, vehicle:true},
+  tankL:{name:"戦車", icon:"💥", cost:{gold:340,steel:2}, hp:720, atk:55, range:140, spd:13, rate:1.6, r:27, bounty:66, vehicle:true},
+  engineer:{name:"工兵", icon:"🔧", cost:{gold:70}, hp:90, atk:6, range:130, spd:26, rate:1, r:15, bounty:14, engineer:26},
+  shield:{name:"盾持ち重装兵", icon:"🛡️", cost:{gold:90,steel:1}, hp:430, atk:9, range:48, spd:16, rate:0.9, r:19, bounty:20, armor:0.3},
+  mortar:{name:"迫撃砲兵", icon:"🎆", cost:{gold:130,powder:1}, hp:55, atk:34, range:230, spd:18, rate:2.8, r:15, bounty:26, aoe:62},
+  ninja:{name:"忍者・隠密兵", icon:"🥷", cost:{gold:85}, hp:80, atk:23, range:46, spd:58, rate:0.6, r:14, bounty:20, stealth:true},
+  flamer:{name:"火炎放射兵", icon:"🔥", cost:{gold:110,powder:1}, hp:90, atk:8, range:95, spd:24, rate:0.35, r:15, bounty:22, burn:3},
+  medic:{name:"衛生兵", icon:"💉", cost:{gold:80}, hp:70, atk:0, range:135, spd:26, rate:0.8, r:15, bounty:16, medic:34},
+  grenadier:{name:"擲弾兵", icon:"🧨", cost:{gold:95,powder:1}, hp:75, atk:26, range:130, spd:24, rate:1.6, r:15, bounty:20, aoe:55},
+  mg:{name:"機関銃兵", icon:"⚡", cost:{gold:120}, hp:85, atk:7, range:150, spd:22, rate:0.22, r:15, bounty:24},
+  recon:{name:"偵察兵", icon:"🔍", cost:{gold:60}, hp:65, atk:9, range:120, spd:48, rate:0.9, r:14, bounty:14, sight:true},
+  heavyCav:{name:"重騎兵", icon:"🐎", cost:{gold:170,steel:1}, hp:260, atk:30, range:52, spd:52, rate:0.95, r:19, bounty:34, charge:2.6},
+  rocket:{name:"自走ロケット砲", icon:"🚀", cost:{gold:260,fuel:1,powder:1}, hp:160, atk:40, range:300, spd:15, rate:3.0, r:22, bounty:52, aoe:80, vehicle:true},
+  dozer:{name:"装甲ブルドーザー", icon:"🚜", cost:{gold:220,steel:2}, hp:650, atk:18, range:55, spd:18, rate:1.0, r:24, bounty:44, push:46, vehicle:true},
+  apc:{name:"装甲輸送車", icon:"🚌", cost:{gold:180,fuel:1}, hp:380, atk:10, range:100, spd:34, rate:0.9, r:22, bounty:36, carry:3, vehicle:true},
+  aaTank:{name:"対空戦車", icon:"🌠", cost:{gold:200,steel:1,fuel:1}, hp:300, atk:30, range:220, spd:19, rate:0.8, r:22, bounty:42, aa:true, vehicle:true},
+  destroyer:{name:"駆逐戦車", icon:"☄️", cost:{gold:280,steel:2}, hp:420, atk:46, range:150, spd:17, rate:1.8, r:23, bounty:56, vehicle:true, antiArmor:2.1},
+  superTank:{name:"試作超重戦車", icon:"🦏", cost:{gold:600,steel:4,fuel:2,bp:1}, hp:2200, atk:110, range:160, spd:11, rate:2.0, r:33, bounty:150, aoe:52, vehicle:true},
+  drone:{name:"偵察ドローン", icon:"🛸", cost:{gold:90,fuel:1}, hp:45, atk:0, range:0, spd:55, rate:1, r:13, bounty:18, fly:true, sight:true, vehicle:true},
+  heli:{name:"攻撃ヘリ", icon:"🚁", cost:{gold:300,fuel:2}, hp:320, atk:16, range:140, spd:34, rate:0.5, r:20, bounty:60, fly:true, vehicle:true},
+  bomber:{name:"爆撃機", icon:"✈️", cost:{gold:350,fuel:2,powder:1}, hp:200, atk:70, range:0, spd:66, rate:2.2, r:20, bounty:70, fly:true, vehicle:true, bomber:true},
+  balloon:{name:"観測気球", icon:"🎈", cost:{gold:70}, hp:120, atk:0, range:0, spd:10, rate:1, r:16, bounty:14, fly:true, sight:true},
+  tank1:{name:"戦車1号", icon:"👑", cost:{gold:0}, hp:1100, atk:80, range:150, spd:15, rate:1.5, r:30, bounty:0, skillOnly:true, vehicle:true},
+  spy:{name:"スパイ", icon:"🕵️", cost:{gold:0}, hp:90, atk:0, range:0, spd:70, rate:1, r:14, bounty:15, skillOnly:true, spy:true},
+  decoy:{name:"囮部隊", icon:"🎭", cost:{gold:0}, hp:170, atk:0, range:0, spd:0, rate:1, r:16, bounty:0, skillOnly:true}
+};
+var UNIT_ORDER = ["soldier","hohei","itto","rifle","sniper","cavalry","engineer","shield","mortar","ninja",
+  "flamer","medic","grenadier","mg","recon","heavyCav","tankS","car","tankM","tankL",
+  "rocket","dozer","apc","aaTank","destroyer","superTank","drone","heli","bomber","balloon"];
+
+/* ---------------- BUILDS (turrets / traps / buildings) ---------------- */
 var BUILDS = {
+  /* traps */
   needle:{name:"針トラップ", icon:"📌", cost:{mud:2,straw:1}, hp:40, kind:"trap", dmg:70, hits:3, desc:"踏んだ敵に70ダメージ（3回）"},
   poison:{name:"毒トラップ", icon:"☠️", cost:{straw:2,wood:1}, hp:40, kind:"trap", dps:9, dur:6, desc:"踏んだ敵を毒に（6秒継続ダメ）"},
   iron:{name:"鉄トラップ", icon:"⛓️", cost:{iron:2,stone:1}, hp:60, kind:"trap", stun:2.6, desc:"踏んだ敵を2.6秒足止め"},
+  atMine:{name:"対戦車地雷", icon:"💥", cost:{iron:2,powder:1}, hp:40, kind:"trap", dmg:200, vehDmg:200, hits:1, desc:"車両に200ダメージの大爆発（1回）"},
+  claymore:{name:"クレイモア地雷", icon:"✴️", cost:{iron:1,powder:1}, hp:40, kind:"trap", dmg:90, aoe:75, hits:1, desc:"前方に90ダメージの爆風（1回）"},
+  makibishi:{name:"撒菱", icon:"✖️", cost:{mud:1,straw:1}, hp:40, kind:"trap", dmg:15, slow:3, hits:4, desc:"踏んだ敵を3秒スロー＋小ダメ（4回）"},
+  pitfall:{name:"落とし穴", icon:"🕳️", cost:{mud:3}, hp:40, kind:"trap", dmg:40, stun:3.5, hits:2, groundOnly:true, desc:"落下＋3.5秒足止め（地上のみ・2回）"},
+  elec:{name:"電撃トラップ", icon:"⚡", cost:{iron:2,steel:1}, hp:50, kind:"trap", dmg:30, stun:2.2, hits:2, desc:"感電で2.2秒停止＋30ダメ（2回）"},
+  /* turrets */
+  turret:{name:"タレット", icon:"🔆", cost:{gold:90}, hp:180, kind:"turret", atk:16, range:170, rate:0.9, desc:"基本の自動砲台"},
+  gatling:{name:"ガトリングタレット", icon:"⚙️", cost:{iron:3,steel:1}, hp:220, kind:"turret", atk:6, range:165, rate:0.25, desc:"超連射で近距離を制圧"},
+  firebottle:{name:"火炎瓶投擲機", icon:"🍾", cost:{wood:2,powder:1}, hp:150, kind:"turret", atk:12, range:150, rate:1.6, aoe:42, burn:3, desc:"火炎瓶で範囲＋炎上"},
+  railgun:{name:"レールガン砲台", icon:"🌩️", cost:{iron:4,steel:2,bp:1}, hp:200, kind:"turret", atk:120, range:380, rate:3.4, aoe:60, desc:"超射程の一撃＋周囲にも波及"},
+  aaGun:{name:"対空機関砲", icon:"📡", cost:{iron:3,steel:1}, hp:200, kind:"turret", atk:14, range:240, rate:0.4, aa:true, desc:"飛行ユニット専用の対空砲"},
+  catapult:{name:"投石機", icon:"🗿", cost:{wood:3,stone:2}, hp:160, kind:"turret", atk:45, range:260, rate:3.0, aoe:70, desc:"岩を放って範囲攻撃"},
+  renju:{name:"連弩", icon:"🏹", cost:{wood:3,iron:1}, hp:170, kind:"turret", atk:9, range:190, rate:0.5, desc:"矢を連射する中射程砲台"},
+  mortarSeat:{name:"迫撃砲座", icon:"🎆", cost:{stone:2,powder:1,iron:1}, hp:180, kind:"turret", atk:38, range:250, rate:2.8, aoe:65, desc:"曲射で範囲を叩く"},
+  laser:{name:"レーザー照準砲", icon:"🔦", cost:{steel:2,bp:1,iron:2}, hp:170, kind:"turret", atk:55, range:300, rate:1.8, sightAura:true, desc:"長射程レーザー＋味方の射程支援"},
+  /* buildings */
   watch:{name:"見晴台", icon:"🔭", cost:{wood:3,stone:1}, hp:160, kind:"build", desc:"周りの味方の射程+45%"},
   high:{name:"高台", icon:"⛰️", cost:{mud:2,stone:2}, hp:180, kind:"build", desc:"周りの味方の攻撃+30%"},
-  yagura:{name:"櫓", icon:"🏹", cost:{wood:4}, hp:200, kind:"build", atk:13, range:185, rate:1.1, desc:"自動で矢を撃つ簡易砲台"},
+  yagura:{name:"櫓", icon:"🗼", cost:{wood:4}, hp:200, kind:"build", atk:13, range:185, rate:1.1, desc:"自動で矢を撃つ簡易砲台"},
   fort:{name:"砦", icon:"🧱", cost:{stone:4,iron:1}, hp:560, kind:"build", blocker:true, desc:"敵の進軍を止める壁"},
-  nezumi:{name:"鼠返し", icon:"🌀", cost:{wood:2,iron:1}, hp:150, kind:"build", desc:"周りの敵を40%遅くする"}
+  nezumi:{name:"鼠返し", icon:"🌀", cost:{wood:2,iron:1}, hp:150, kind:"build", desc:"周りの敵を40%遅くする"},
+  sekisho:{name:"関所", icon:"🚪", cost:{stone:3,wood:2}, hp:400, kind:"build", blocker:true, slowAura:0.7, desc:"壁＋通行する敵を遅らせる門"},
+  hyoro:{name:"兵糧庫", icon:"🍙", cost:{wood:3,straw:2}, hp:170, kind:"build", goldInc:2.5, desc:"ゴールド産出+2.5/秒"},
+  shizai:{name:"資材集積所", icon:"📦", cost:{wood:2,mud:2}, hp:170, kind:"build", matMul:1.4, desc:"建材の産出+40%"},
+  noroshi:{name:"狼煙台", icon:"🚩", cost:{wood:2,stone:1}, hp:150, kind:"build", sightAura:true, desc:"味方の射程+30%・濃霧でも命中"},
+  mizubori:{name:"水堀", icon:"💧", cost:{mud:3}, hp:200, kind:"build", slowAura:0.55, slowR:95, desc:"近くの敵を大きく遅らせる堀"},
+  dobori:{name:"泥堀", icon:"🟫", cost:{mud:4}, hp:200, kind:"build", slowAura:0.45, slowR:95, zoneDps:3, desc:"敵を遅らせる＋じわじわダメ"},
+  sakamogi:{name:"逆茂木", icon:"🌵", cost:{wood:3}, hp:250, kind:"build", contactDps:12, desc:"近づいた敵に継続ダメージ"},
+  sandbag:{name:"土嚢バリケード", icon:"🟧", cost:{mud:2,straw:1}, hp:300, kind:"build", blocker:true, desc:"安くて硬いバリケード"},
+  wire:{name:"鉄条網", icon:"🕸️", cost:{iron:2}, hp:150, kind:"build", slowAura:0.5, slowR:70, zoneDps:5, desc:"敵を遅らせて傷つける"},
+  bunker:{name:"バンカー", icon:"🏰", cost:{stone:3,iron:2,steel:1}, hp:500, kind:"build", blocker:true, atk:14, range:160, rate:0.8, desc:"射撃できる要塞（壁兼砲台）"},
+  tenshu:{name:"天守閣", icon:"🏯", cost:{stone:4,wood:3,bp:1}, hp:350, kind:"build", castleBoost:400, desc:"城の最大HP+400＋城が少しずつ回復"},
+  gisou:{name:"偽装陣地", icon:"🎭", cost:{straw:2,wood:1}, hp:260, kind:"build", blocker:true, desc:"敵の攻撃を引きつける囮の陣地"},
+  kajiba:{name:"鍛冶場", icon:"🔨", cost:{iron:2,stone:2}, hp:180, kind:"build", atkAura:1.2, desc:"周りの味方の攻撃+20%"},
+  hokyu:{name:"補給基地", icon:"🏥", cost:{wood:3,straw:2}, hp:190, kind:"build", healAura:6, desc:"周りの味方を毎秒回復"},
+  radar:{name:"レーダー基地", icon:"🛰️", cost:{iron:2,steel:1}, hp:170, kind:"build", sightAura:true, reveal:true, desc:"射程支援＋隠密を見破る＋濃霧でも命中"}
 };
-var BUILD_ORDER = ["needle","poison","iron","watch","high","yagura","fort","nezumi"];
+var BUILD_ORDER = ["needle","poison","iron","atMine","claymore","makibishi","pitfall","elec",
+  "turret","gatling","firebottle","railgun","aaGun","catapult","renju","mortarSeat","laser",
+  "watch","high","yagura","fort","nezumi","sekisho","hyoro","shizai","noroshi","mizubori","dobori",
+  "sakamogi","sandbag","wire","bunker","tenshu","gisou","kajiba","hokyu","radar"];
 
+/* ---------------- SKILLS (existing 7, gold) ---------------- */
 var SKILLS = {
-  flame:{name:"火炎放射 4連射出", icon:"🔥", gold:120, cd:25, target:"none", desc:"自陣前方に4連の炎（各55ダメ・帯全体）"},
-  bomb:{name:"爆撃砲", icon:"💣", gold:150, cd:30, target:"none", desc:"敵の密集地に大爆発（130ダメ）"},
-  jets:{name:"戦闘機隊3列", icon:"✈️", gold:200, cd:42, target:"none", desc:"戦場を3回に分けて連続空爆（各90ダメ）"},
-  tank1s:{name:"戦車1号", icon:"👑", gold:250, cd:48, target:"none", desc:"最強の援軍戦車を召喚"},
-  haste:{name:"急がば回れ", icon:"🌀", gold:80, cd:30, target:"none", desc:"味方全体の速度+50%（8秒）＋敵を4秒スロー"},
-  dark:{name:"暗闇の果て", icon:"🌑", gold:130, cd:36, target:"none", desc:"敵全体を4秒間、暗闇で停止させる"},
-  spys:{name:"スパイ潜入", icon:"🕵️", gold:100, cd:30, target:"none", desc:"スパイが敵城に潜入し内側から削る（毎秒16）"}
+  flame:{name:"火炎放射 4連射出", icon:"🔥", cost:{gold:120}, cd:25, desc:"自陣前方に4連の炎（各55ダメ・帯全体）"},
+  bomb:{name:"爆撃砲", icon:"💣", cost:{gold:150}, cd:30, desc:"敵の密集地に大爆発（130ダメ）"},
+  jets:{name:"戦闘機隊3列", icon:"🛩️", cost:{gold:200}, cd:42, desc:"戦場を3回に分けて連続空爆（各90ダメ）"},
+  tank1s:{name:"戦車1号", icon:"👑", cost:{gold:250}, cd:48, desc:"最強の援軍戦車を召喚"},
+  haste:{name:"急がば回れ", icon:"🌀", cost:{gold:80}, cd:30, desc:"味方全体の速度+50%（8秒）＋敵を4秒スロー"},
+  dark:{name:"暗闇の果て", icon:"🌑", cost:{gold:130}, cd:36, desc:"敵全体を4秒間、暗闇で停止させる"},
+  spys:{name:"スパイ潜入", icon:"🕵️", cost:{gold:100}, cd:30, desc:"スパイが敵城に潜入し内側から削る（毎秒16）"}
 };
 var SKILL_ORDER = ["flame","bomb","jets","tank1s","haste","dark","spys"];
 
-var MATS = [ ["gold","🪙","ゴールド"], ["mud","🟤","泥"], ["straw","🌾","藁材"], ["wood","🪵","木材"], ["stone","🪨","石材"], ["iron","⛓️","鉄素材"] ];
-var MATNAME = {gold:"ゴールド", mud:"泥", straw:"藁材", wood:"木材", stone:"石材", iron:"鉄素材"};
-
-/* ---------------- STATE ---------------- */
-var G = null;         /* game state (authoritative) */
-var view = {          /* local view state */
-  mode:"title",       /* title | bot | host | guest */
-  mySide:0, camX:0, tab:"unit", sel:null, selKind:null,
-  diff:1, speed:1, over:false, snapUnits:[], snapBuilds:[], fx:[],
-  drag:null, lastSnap:0, guestRes:null, guestCd:{}, guestCastle:[1500,1500],
-  darkT:0
+/* ---------------- OPERATIONS 作戦 (ammo / merit) ---------------- */
+var OPS = {
+  haisui:{name:"背水の陣", icon:"🩸", cost:{merit:40}, cd:40, desc:"城HP50%以下の時、味方全体の攻撃+40%（15秒）"},
+  shodo:{name:"焦土作戦", icon:"🔥", cost:{ammo:2}, cd:35, desc:"中央地帯を炎上させる（敵に継続ダメ＋炎上）"},
+  hyoroK:{name:"兵糧攻め", icon:"📉", cost:{ammo:1,merit:20}, cd:40, desc:"敵の収入を20秒半減＋ゴールド50を奪う"},
+  toraana:{name:"虎穴に入らずんば", icon:"🐯", cost:{ammo:1}, cd:45, desc:"勝負！ 55%で戦車1号召喚、ハズレても兵士3人"},
+  muchu:{name:"霧中の奇襲", icon:"🌫️", cost:{ammo:2}, cd:40, desc:"敵全体を4秒混乱＋味方の速度+30%（8秒）"},
+  teppeki:{name:"鉄壁の布陣", icon:"🧱", cost:{ammo:2}, cd:45, desc:"建物・砲台を30%修理＋15秒ダメージ軽減"},
+  souin:{name:"総員突撃", icon:"🏃", cost:{merit:30}, cd:35, desc:"味方全体の速度+60%・攻撃+20%（10秒）"},
+  youdou:{name:"陽動作戦", icon:"🎭", cost:{ammo:1}, cd:30, desc:"敵陣前に囮部隊3体を出現させて攻撃を引きつける"},
+  itten:{name:"一点突破", icon:"📌", cost:{merit:25}, cd:35, desc:"一番強い味方の攻撃+100%（12秒）"},
+  tairo:{name:"退路遮断", icon:"🚧", cost:{ammo:2}, cd:40, desc:"敵全体を8秒大きくスロー＋2秒足止め"},
+  yakan:{name:"夜間強襲", icon:"🌙", cost:{ammo:1}, cd:35, desc:"敵全体を6秒、視界不良（射程ダウン）"},
+  enmaku:{name:"煙幕展開", icon:"💨", cost:{ammo:1}, cd:35, desc:"味方が10秒回避アップ（攻撃を受けにくい）"},
+  zogen:{name:"増援要請", icon:"📣", cost:{ammo:2}, cd:30, desc:"兵士3＋ライフル兵1が即座に到着"},
+  kinkyuu:{name:"緊急修理", icon:"🔧", cost:{ammo:1}, cd:30, desc:"城を200回復＋建物を少し修理"},
+  danyaku:{name:"弾薬補給", icon:"🧰", cost:{merit:15}, cd:20, desc:"弾薬箱+2＆スキルの待ち時間を短縮"},
+  senni:{name:"戦意高揚", icon:"📯", cost:{merit:30}, cd:35, desc:"味方全体の攻撃+25%（12秒）"},
+  seimitsu:{name:"精密狙撃", icon:"🎯", cost:{ammo:2}, cd:35, desc:"敵の一番強いユニットに300ダメージ"},
+  juutan:{name:"絨毯爆撃", icon:"💣", cost:{ammo:3}, cd:50, desc:"敵陣地帯に5連爆撃（各100ダメ）"},
+  emp:{name:"EMPパルス", icon:"⚡", cost:{ammo:2,merit:20}, cd:45, desc:"敵の車両・航空・砲台を6秒停止"},
+  ango:{name:"暗号解読", icon:"🔓", cost:{ammo:1}, cd:40, desc:"敵の弾薬と戦功を奪い、敵スキルの待ち時間を延ばす"},
+  deinuma:{name:"泥沼化", icon:"🟤", cost:{ammo:2}, cd:40, desc:"戦場を泥沼に：敵の速度-40%（12秒）"},
+  heitan:{name:"兵站破壊", icon:"💥", cost:{ammo:2,merit:30}, cd:50, desc:"敵の資源を3割破壊＋収入15秒半減"},
+  kesshi:{name:"決死の覚悟", icon:"☠️", cost:{merit:50}, cd:45, desc:"味方全体の攻撃+50%（15秒）"},
+  kakusei:{name:"リーガー覚醒", icon:"👑", cost:{merit:120}, cd:90, desc:"全軍攻撃+50%・速度+30%（15秒）＋戦車1号召喚"}
 };
-var CASTLE_HP = 1500;
+var OP_ORDER = ["haisui","shodo","hyoroK","toraana","muchu","teppeki","souin","youdou","itten","tairo",
+  "yakan","enmaku","zogen","kinkyuu","danyaku","senni","seimitsu","juutan","emp","ango","deinuma","heitan","kesshi","kakusei"];
+var ALL_SKILL_ORDER = SKILL_ORDER.concat(OP_ORDER);
+function skillDef(key){ return SKILLS[key] || OPS[key]; }
 
-function newSide(){ return { gold:130, mud:4, straw:4, wood:4, stone:3, iron:2, cds:{}, skillCds:{}, hasteT:0 }; }
-function newGame(){
+/* ---------------- RESOURCES / RANKS ---------------- */
+var MATS = [ ["gold","🪙","ゴールド"], ["mud","🟤","泥"], ["straw","🌾","藁材"], ["wood","🪵","木材"],
+  ["stone","🪨","石材"], ["iron","⛓️","鉄素材"], ["steel","🔩","錬鉄"], ["powder","🧨","火薬"],
+  ["fuel","⛽","燃料"], ["bp","📐","設計図"], ["ammo","🧰","弾薬箱"], ["merit","🎖️","戦功"] ];
+var MATNAME = {}; MATS.forEach(function(m){ MATNAME[m[0]] = m[2]; });
+var RANKS = [ [0,"二等兵"],[50,"一等兵"],[120,"上等兵"],[220,"兵長"],[350,"伍長"],[520,"軍曹"],[750,"曹長"],
+  [1050,"少尉"],[1400,"中尉"],[1850,"大尉"],[2400,"少佐"],[3100,"中佐"],[4000,"大佐"],[5200,"将軍"] ];
+function rankOf(merit){ var r = RANKS[0][1]; for(var i=0;i<RANKS.length;i++) if(merit>=RANKS[i][0]) r = RANKS[i][1]; return r; }
+
+var DEFAULT_DECK = {
+  units:["soldier","hohei","itto","rifle","sniper","ninja","medic","mg","tankM","tankL"],
+  builds:["needle","poison","iron","atMine","makibishi","turret","gatling","yagura","fort","sandbag","bunker","hyoro"],
+  skills:["flame","bomb","jets","tank1s","zogen","kinkyuu","juutan","senni"]
+};
+/* ---------------- STATE ---------------- */
+var G = null;
+var view = {
+  mode:"title", phase:"title", mySide:0, camX:0, tab:"unit", sel:null, selKind:null,
+  diff:1, speed:1, over:false, snapUnits:[], snapBuilds:[], fx:[],
+  drag:null, guestRes:null, guestCd:{}, guestCastle:[CASTLE_HP,CASTLE_HP], guestMax:[CASTLE_HP,CASTLE_HP],
+  guestMe:null, guestT:0, prepT:PREP_TIME, readyMe:false, readyFoe:false, weather:"day",
+  deck: JSON.parse(JSON.stringify(DEFAULT_DECK)), sessionMerit:0, battleMerit:0, darkT:0
+};
+function newSide(){
+  return { gold:200, mud:6, straw:6, wood:6, stone:5, iron:4, steel:3, powder:3, fuel:3, bp:2, ammo:3, merit:0,
+    cds:{}, skillCds:{}, hasteT:0, ecoGold:0, ecoMat:0, evo:{}, gate:0, cannon:0, squad:[],
+    buffAtk:1, buffAtkT:0, buffSpd:1, buffSpdT:0, evadeT:0, incomeCutT:0, shieldT:0,
+    kills:0, ammoT:0, ready:false };
+}
+function newGame(weather){
   return {
-    t:0, units:[], builds:[], projs:[], fx:[],
+    t:0, phase:"prep", prepT:PREP_TIME, weather:weather||"day",
+    units:[], builds:[], projs:[], fx:[],
     castle:[CASTLE_HP, CASTLE_HP],
     sides:[newSide(), newSide()],
     over:false, winner:-1, nextId:1,
-    flameQ:[], spyDmg:[0,0], darkT:0
+    flameQ:[], darkUntil:0, darkSide:-1, burnZones:[]
   };
 }
 function dirOf(side){ return side===0 ? 1 : -1; }
@@ -284,70 +450,172 @@ function buildAt(g, side, row, col){
   for(var i=0;i<g.builds.length;i++){ var b=g.builds[i]; if(b.side===side&&b.row===row&&b.col===col&&b.hp>0) return b; }
   return null;
 }
-
-/* ---------------- SIM ---------------- */
-function payCost(side, cost){
-  for(var k in cost){ if(side[k] < cost[k]) return false; }
-  for(var k2 in cost){ side[k2]-=cost[k2]; }
-  return true;
+function castleMax(g, side){
+  var m = CASTLE_HP + g.sides[side].gate*300;
+  for(var i=0;i<g.builds.length;i++){ var b=g.builds[i]; if(b.side===side&&b.hp>0&&BUILDS[b.key]&&BUILDS[b.key].castleBoost) m += BUILDS[b.key].castleBoost; }
+  return m;
 }
-function canAfford(side, cost){ for(var k in cost){ if(side[k] < cost[k]) return false; } return true; }
+function canAfford(s, cost){ for(var k in cost){ if((s[k]||0) < cost[k]) return false; } return true; }
+function payCost(s, cost){ for(var k in cost){ s[k]-=cost[k]; } }
+function lackName(s, cost){ for(var k in cost){ if((s[k]||0) < cost[k]) return MATNAME[k]; } return null; }
 
+/* ---------------- SIM: spawn / actions ---------------- */
 function spawnUnit(g, side, type, x, yn){
-  var d = UNITS[type];
+  var d = UNITS[type], s = g.sides[side];
+  var evoLv = s.evo[type]||0, mul = 1 + 0.25*evoLv;
   var u = { id:g.nextId++, type:type, side:side, x:(x!=null?x:homeX(side)),
     yn:(yn!=null?yn:(Math.random()*1.7-0.85)),
-    hp:d.hp, maxHp:d.hp, atkT:Math.random()*0.3, poisonT:0, poisonDps:0, stunT:0, slowT:0,
-    charged:false, spyT:0, dead:false };
+    hp:Math.round(d.hp*mul), maxHp:Math.round(d.hp*mul), atk:Math.round(d.atk*mul),
+    atkT:Math.random()*0.3, burnT:0, burnDps:0, poisonT:0, poisonDps:0, stunT:0, slowT:0,
+    confT:0, blindT:0, charged:false, spyT:0, bombT:1+Math.random(), dead:false };
   g.units.push(u); return u;
 }
 function deployUnit(g, side, type){
   var d = UNITS[type], s = g.sides[side];
-  if(d.fixed){ return false; }
-  if(s.gold < d.gold) return false;
+  if(g.phase!=="battle") return false;
+  if(!canAfford(s, d.cost)) return false;
   if((s.cds[type]||0) > g.t) return false;
-  s.gold -= d.gold; s.cds[type] = g.t + 0.7;
+  payCost(s, d.cost); s.cds[type] = g.t + 0.7;
   spawnUnit(g, side, type);
   return true;
 }
 function placeBuild(g, side, key, row, col){
   var d = BUILDS[key], s = g.sides[side];
+  if(!d) return false;
   if(buildAt(g, side, row, col)) return false;
   if(!canAfford(s, d.cost)) return false;
   payCost(s, d.cost);
   var r = cellRect(side, col);
   g.builds.push({ id:g.nextId++, key:key, side:side, row:row, col:col, yn:rowYn(row),
-    x:r.x + r.w/2, hp:d.hp, maxHp:d.hp, atkT:0, trapHits:(d.hits||0), armT:0 });
+    x:r.x + r.w/2, hp:d.hp, maxHp:d.hp, atkT:0, trapHits:(d.hits||0), armT:0, stunT:0 });
   return true;
 }
-function placeTurret(g, side, row, col){
-  var d = UNITS.turret, s = g.sides[side];
-  if(buildAt(g, side, row, col)) return false;
-  if(s.gold < d.gold) return false;
-  s.gold -= d.gold;
-  var r = cellRect(side, col);
-  g.builds.push({ id:g.nextId++, key:"turret", side:side, row:row, col:col, yn:rowYn(row),
-    x:r.x + r.w/2, hp:d.hp, maxHp:d.hp, atkT:0, trapHits:0, armT:0 });
+function hurt(g, u, dmg, bySide){
+  if(u.dead) return;
+  var d = UNITS[u.type];
+  if(d.armor) dmg *= (1-d.armor);
+  /* evasion from smoke screen op */
+  var us = g.sides[u.side];
+  if(bySide!=null && bySide!==u.side && us.evadeT > g.t && Math.random()<0.3){ return; }
+  u.hp -= dmg;
+  if(u.hp<=0 && !u.dead){
+    u.dead = true;
+    if(bySide!=null && bySide!==u.side){
+      var s = g.sides[bySide];
+      s.gold += d.bounty||0;
+      s.merit += Math.round((d.bounty||0)/3);
+      s.kills++;
+      if(s.kills % 8 === 0) s.bp += 1;
+      var mk = ["mud","straw","wood","stone","iron"][Math.floor(Math.random()*5)];
+      s[mk] += 1;
+      if(bySide===view.mySide && view.mode!=="guest") view.battleMerit += Math.round((d.bounty||0)/3);
+    }
+    if(d.carry){ for(var ci=0; ci<d.carry; ci++) spawnUnit(g, u.side, "soldier", u.x + (ci-1)*14, Math.max(-0.9, Math.min(0.9, u.yn + (ci-1)*0.25))); }
+    g.fx.push({k:"die", x:u.x, yn:u.yn, t:g.t, ttl:0.4, side:u.side});
+  }
+}
+function applyBurn(g, u, dur){
+  var W = WEATHERS[g.weather];
+  if(W.burnHalf) dur *= 0.5;
+  u.burnT = Math.max(u.burnT, dur); u.burnDps = 10;
+}
+function auraAt(g, side, x, yn, kind){
+  var m = 1;
+  for(var i=0;i<g.builds.length;i++){
+    var b = g.builds[i]; if(b.hp<=0) continue;
+    var bd = BUILDS[b.key]; if(!bd) continue;
+    var dx = b.x-x, dy = (b.yn-yn)*WY, dist = Math.sqrt(dx*dx+dy*dy);
+    if(kind==="range" && b.side===side){
+      if(b.key==="watch" && dist<240) m = Math.max(m, 1.45);
+      if(bd.sightAura && dist<270) m = Math.max(m, 1.3);
+    }
+    if(kind==="atk" && b.side===side){
+      if(b.key==="high" && dist<215) m = Math.max(m, 1.3);
+      if(bd.atkAura && dist<240) m = Math.max(m, bd.atkAura);
+    }
+    if(kind==="slow" && b.side!==side){
+      if(b.key==="nezumi" && dist<185) m = Math.min(m, 0.6);
+      if(bd.slowAura && dist < (bd.slowR||130)) m = Math.min(m, bd.slowAura);
+    }
+    if(kind==="sightCancel" && b.side===side && bd.sightAura && dist<270) return 0; /* fog-miss cancel */
+  }
+  /* recon-type units grant a sight aura */
+  if(kind==="range" || kind==="sightCancel"){
+    for(var j=0;j<g.units.length;j++){
+      var ru = g.units[j];
+      if(ru.side!==side || ru.dead || !UNITS[ru.type].sight) continue;
+      var dx2 = ru.x-x, dy2 = (ru.yn-yn)*WY, dist2 = Math.sqrt(dx2*dx2+dy2*dy2);
+      if(dist2 < 210){
+        if(kind==="range") m = Math.max(m, 1.25);
+        else return 0;
+      }
+    }
+  }
+  return m;
+}
+function canHit(attackerDef, targetDef){
+  if(targetDef.fly){
+    if(attackerDef.fly || attackerDef.aa) return true;
+    return false;
+  }
   return true;
 }
-function useSkill(g, side, key){
-  var d = SKILLS[key], s = g.sides[side];
-  if(s.gold < d.gold) return false;
-  if((s.skillCds[key]||0) > g.t) return false;
-  s.gold -= d.gold; s.skillCds[key] = g.t + d.cd;
+function nearestFoe(g, u, range){
+  var foe = 1-u.side, best=null, bd=1e9, dir = dirOf(u.side);
+  var radarReveal = false;
+  for(var ri=0;ri<g.builds.length;ri++){ var rb=g.builds[ri]; if(rb.side===u.side && rb.hp>0 && BUILDS[rb.key] && BUILDS[rb.key].reveal) radarReveal = true; }
+  for(var i=0;i<g.units.length;i++){
+    var e = g.units[i];
+    if(e.side!==foe || e.dead) continue;
+    if(!canHit(UNITS[u.type], UNITS[e.type])) continue;
+    var dx = (e.x - u.x)*dir;
+    if(dx < -12) continue;
+    var dy = (e.yn - u.yn)*WY;
+    var dist = Math.sqrt(Math.max(dx,0)*Math.max(dx,0) + dy*dy);
+    if(UNITS[e.type].stealth && dist > 80 && !radarReveal) continue;
+    if(dist <= range + e.r && dist < bd){ bd = dist; best = e; }
+  }
+  for(var j=0;j<g.builds.length;j++){
+    var b = g.builds[j];
+    if(b.side!==foe || b.hp<=0) continue;
+    var bld = BUILDS[b.key];
+    if(!(bld && bld.blocker) && !(bld && bld.kind==="turret")) continue;
+    if(UNITS[u.type].fly) continue;
+    var dx2 = (b.x - u.x)*dir;
+    if(dx2 < -12) continue;
+    var dy2 = (b.yn - u.yn)*WY;
+    var dist2 = Math.sqrt(Math.max(dx2,0)*Math.max(dx2,0) + dy2*dy2);
+    if(dist2 <= range + 24 && dist2 < bd){ bd = dist2; best = {build:b, x:b.x, yn:b.yn, r:22}; }
+  }
+  return best;
+}
+function fireProj(g, u, target, dmg){
+  var d = UNITS[u.type] || {};
+  if(target.build){ /* direct hit on a build (melee-range attackers) */
+    hurtBuild(g, target.build, dmg, u.side);
+    return;
+  }
+  g.projs.push({x:u.x, yn:u.yn, tx:target, side:u.side, dmg:dmg, spd:720, t:g.t,
+    aoe:d.aoe||0, burn:d.burn||0, push:d.push||0, antiArmor:d.antiArmor||0});
+}
+function hurtBuild(g, b, dmg, bySide){
+  var s = g.sides[b.side];
+  if(s.shieldT > g.t) dmg *= 0.5;
+  b.hp -= dmg;
+  if(b.hp<=0) g.fx.push({k:"boom", x:b.x, yn:b.yn, r:42, t:g.t, ttl:0.35});
+}
+function aoeDamage(g, side, cx, cyn, radius, dmg, burnDur){
   var foe = 1-side;
-  if(key==="flame"){ for(var i=0;i<4;i++) g.flameQ.push({t:g.t+0.35*i, side:side}); }
-  if(key==="bomb"){ bombAt(g, side, null, null, 130, 135); }
-  if(key==="jets"){ jetsStrike(g, side); }
-  if(key==="tank1s"){ spawnUnit(g, side, "tank1"); }
-  if(key==="haste"){ s.hasteT = g.t+8; g.units.forEach(function(u){ if(u.side===foe) u.slowT = Math.max(u.slowT, 4); }); }
-  if(key==="dark"){ g.darkUntil = g.t+4; g.darkSide = foe; g.fx.push({k:"dark", t:g.t, ttl:0.8}); }
-  if(key==="spys"){ var sp = spawnUnit(g, side, "spy", side===0? FIELD_R-70 : FIELD_L+70, 0); sp.spyT = 12; }
-  return true;
+  g.units.forEach(function(u){
+    if(u.side===foe && !u.dead && !UNITS[u.type].fly){
+      var dx = u.x-cx, dy = (u.yn-cyn)*WY;
+      if(Math.sqrt(dx*dx+dy*dy) <= radius){ hurt(g, u, dmg, side); if(burnDur) applyBurn(g, u, burnDur); }
+    }
+  });
 }
 function bombAt(g, side, cx, cyn, dmg, radius){
   var foe = 1-side, foes = [];
-  g.units.forEach(function(u){ if(u.side===foe && !u.dead) foes.push(u); });
+  g.units.forEach(function(u){ if(u.side===foe && !u.dead && !UNITS[u.type].fly) foes.push(u); });
   var x, yn;
   if(cx!=null){ x = cx; yn = cyn||0; }
   else if(foes.length){
@@ -356,18 +624,12 @@ function bombAt(g, side, cx, cyn, dmg, radius){
     x = mid.x; yn = mid.yn;
   }
   else { x = side===0 ? FIELD_L + (FIELD_R-FIELD_L)*0.6 : FIELD_R - (FIELD_R-FIELD_L)*0.6; yn = 0; }
-  g.units.forEach(function(u){
-    if(u.side===foe && !u.dead){
-      var dx = u.x-x, dy = (u.yn-yn)*WY;
-      if(Math.sqrt(dx*dx+dy*dy) <= radius) hurt(g, u, dmg, side);
-    }
-  });
+  aoeDamage(g, side, x, yn, radius, dmg, 0);
   g.fx.push({k:"boom", x:x, yn:yn, r:radius, t:g.t, ttl:0.45});
 }
 function jetsStrike(g, side){
-  /* 戦闘機隊3列: split the field into 3 strikes along the advance */
   var foe = 1-side, foes = [];
-  g.units.forEach(function(u){ if(u.side===foe && !u.dead) foes.push(u); });
+  g.units.forEach(function(u){ if(u.side===foe && !u.dead && !UNITS[u.type].fly) foes.push(u); });
   if(!foes.length){
     for(var i=0;i<3;i++){
       var x = side===0 ? FIELD_L + (FIELD_R-FIELD_L)*(0.35+0.2*i) : FIELD_R - (FIELD_R-FIELD_L)*(0.35+0.2*i);
@@ -384,163 +646,429 @@ function jetsStrike(g, side){
     bombAt(g, side, mid.x, mid.yn, 90, 115);
   });
 }
-function hurt(g, u, dmg, bySide){
-  if(u.dead) return;
-  u.hp -= dmg;
-  if(u.hp<=0 && !u.dead){
-    u.dead = true;
-    var d = UNITS[u.type];
-    if(bySide!=null && bySide!==u.side){
-      var s = g.sides[bySide];
-      s.gold += d.bounty||0;
-      var mk = ["mud","straw","wood","stone","iron"][Math.floor(Math.random()*5)];
-      s[mk] += 1;
+
+/* ---------------- SKILLS & OPERATIONS ---------------- */
+function useSkill(g, side, key){
+  var d = skillDef(key), s = g.sides[side];
+  if(!d || g.phase!=="battle") return false;
+  if(!canAfford(s, d.cost)) return false;
+  if((s.skillCds[key]||0) > g.t) return false;
+  payCost(s, d.cost); s.skillCds[key] = g.t + d.cd;
+  var foe = 1-side, i, u;
+  if(key==="flame"){ for(i=0;i<4;i++) g.flameQ.push({t:g.t+0.35*i, side:side}); }
+  if(key==="bomb"){ bombAt(g, side, null, null, 130, 135); }
+  if(key==="jets"){ jetsStrike(g, side); }
+  if(key==="tank1s"){ spawnUnit(g, side, "tank1"); }
+  if(key==="haste"){ s.hasteT = g.t+8; g.units.forEach(function(x){ if(x.side===foe) x.slowT = Math.max(x.slowT, 4); }); }
+  if(key==="dark"){ g.darkUntil = g.t+4; g.darkSide = foe; g.fx.push({k:"dark", t:g.t, ttl:0.8}); }
+  if(key==="spys"){ var sp = spawnUnit(g, side, "spy", side===0? FIELD_R-70 : FIELD_L+70, 0); sp.spyT = 12; }
+  /* ---- operations ---- */
+  if(key==="haisui"){
+    if(g.castle[side] > castleMax(g,side)*0.5) { /* still usable but weaker: half effect handled by refund rule */ }
+    s.buffAtk = 1.4; s.buffAtkT = g.t+15;
+  }
+  if(key==="shodo"){
+    var cx = (FIELD_L+FIELD_R)/2;
+    g.burnZones.push({x:cx, side:side, until:g.t+8});
+    g.fx.push({k:"flame", x:cx-150, side:side, t:g.t, ttl:0.8});
+  }
+  if(key==="hyoroK"){
+    var fs = g.sides[foe]; fs.incomeCutT = g.t+20;
+    var steal = Math.min(50, Math.floor(fs.gold)); fs.gold -= steal; s.gold += steal;
+  }
+  if(key==="toraana"){
+    if(Math.random()<0.55) spawnUnit(g, side, "tank1");
+    else for(i=0;i<3;i++) spawnUnit(g, side, "soldier");
+  }
+  if(key==="muchu"){
+    g.units.forEach(function(x){ if(x.side===foe) x.confT = Math.max(x.confT, 4); });
+    s.buffSpd = Math.max(s.buffSpd, 1.3); s.buffSpdT = g.t+8;
+  }
+  if(key==="teppeki"){
+    g.builds.forEach(function(b){ if(b.side===side) b.hp = Math.min(b.maxHp, b.hp + b.maxHp*0.3); });
+    s.shieldT = g.t+15;
+  }
+  if(key==="souin"){ s.buffAtk = Math.max(s.buffAtk,1.2); s.buffAtkT = g.t+10; s.buffSpd = Math.max(s.buffSpd,1.6); s.buffSpdT = g.t+10; }
+  if(key==="youdou"){
+    var fx2 = side===0 ? FIELD_R-320 : FIELD_L+320;
+    for(i=0;i<3;i++) spawnUnit(g, side, "decoy", fx2, -0.6+i*0.6);
+  }
+  if(key==="itten"){
+    var best=null;
+    g.units.forEach(function(x){ if(x.side===side && (!best || x.atk>best.atk)) best=x; });
+    if(best){ best.atk = Math.round(best.atk*2); best.buffIttenT = g.t+12; g.fx.push({k:"trap", x:best.x, yn:best.yn, t:g.t, ttl:0.5, c:"#ffd23e"}); }
+  }
+  if(key==="tairo"){ g.units.forEach(function(x){ if(x.side===foe){ x.slowT = Math.max(x.slowT, 8); x.stunT = Math.max(x.stunT, 2); } }); }
+  if(key==="yakan"){ g.units.forEach(function(x){ if(x.side===foe) x.blindT = Math.max(x.blindT, 6); }); }
+  if(key==="enmaku"){ s.evadeT = g.t+10; }
+  if(key==="zogen"){ for(i=0;i<3;i++) spawnUnit(g, side, "soldier"); spawnUnit(g, side, "rifle"); }
+  if(key==="kinkyuu"){
+    g.castle[side] = Math.min(castleMax(g,side), g.castle[side]+200);
+    g.builds.forEach(function(b){ if(b.side===side) b.hp = Math.min(b.maxHp, b.hp + b.maxHp*0.15); });
+  }
+  if(key==="danyaku"){ s.ammo += 2; for(var ck in s.skillCds){ if(s.skillCds[ck] > g.t) s.skillCds[ck] = Math.max(g.t, s.skillCds[ck]-10); } }
+  if(key==="senni"){ s.buffAtk = Math.max(s.buffAtk,1.25); s.buffAtkT = g.t+12; }
+  if(key==="seimitsu"){
+    var tgt=null;
+    g.units.forEach(function(x){ if(x.side===foe && (!tgt || x.maxHp>tgt.maxHp)) tgt=x; });
+    if(tgt){ hurt(g, tgt, 300, side); g.fx.push({k:"trap", x:tgt.x, yn:tgt.yn, t:g.t, ttl:0.5, c:"#ff4d4d"}); }
+  }
+  if(key==="juutan"){
+    for(i=0;i<5;i++){
+      var bx = side===0 ? FIELD_L + (FIELD_R-FIELD_L)*(0.45+0.12*i) : FIELD_R - (FIELD_R-FIELD_L)*(0.45+0.12*i);
+      bombAt(g, side, bx, (Math.random()*1.2-0.6), 100, 110);
     }
-    g.fx.push({k:"die", x:u.x, yn:u.yn, t:g.t, ttl:0.4, side:u.side});
   }
+  if(key==="emp"){
+    g.units.forEach(function(x){ if(x.side===foe && UNITS[x.type].vehicle) x.stunT = Math.max(x.stunT, 6); });
+    g.builds.forEach(function(b){ if(b.side===foe) b.stunT = Math.max(b.stunT||0, 6); });
+    g.fx.push({k:"dark", t:g.t, ttl:0.6});
+  }
+  if(key==="ango"){
+    var fs2 = g.sides[foe];
+    var ta = Math.min(2, Math.floor(fs2.ammo)); fs2.ammo -= ta; s.ammo += ta;
+    var tm = Math.min(20, Math.floor(fs2.merit)); fs2.merit -= tm; s.merit += tm;
+    for(var ck2 in fs2.skillCds){ if(fs2.skillCds[ck2] > g.t) fs2.skillCds[ck2] += 8; }
+  }
+  if(key==="deinuma"){ g.units.forEach(function(x){ if(x.side===foe) x.slowT = Math.max(x.slowT, 12); }); }
+  if(key==="heitan"){
+    var fs3 = g.sides[foe];
+    ["gold","mud","straw","wood","stone","iron"].forEach(function(k){ fs3[k] = Math.floor(fs3[k]*0.7); });
+    fs3.incomeCutT = g.t+15;
+  }
+  if(key==="kesshi"){ s.buffAtk = Math.max(s.buffAtk,1.5); s.buffAtkT = g.t+15; }
+  if(key==="kakusei"){
+    s.buffAtk = Math.max(s.buffAtk,1.5); s.buffAtkT = g.t+15;
+    s.buffSpd = Math.max(s.buffSpd,1.3); s.buffSpdT = g.t+15;
+    spawnUnit(g, side, "tank1");
+  }
+  return true;
 }
-function auraAt(g, side, x, yn, kind){
-  /* returns multiplier from builds near (x, yn) in the wide lane */
-  var m = 1;
-  for(var i=0;i<g.builds.length;i++){
-    var b = g.builds[i]; if(b.hp<=0) continue;
-    var dx = b.x-x, dy = (b.yn-yn)*WY, dist = Math.sqrt(dx*dx+dy*dy);
-    if(kind==="range" && b.key==="watch" && b.side===side && dist<240) m = Math.max(m, 1.45);
-    if(kind==="atk" && b.key==="high" && b.side===side && dist<215) m = Math.max(m, 1.3);
-    if(kind==="slow" && b.key==="nezumi" && b.side!==side && dist<185) m = Math.min(m, 0.6);
-  }
-  return m;
+
+/* ---------------- PREP ACTIONS ---------------- */
+function ecoCost(s, which){ return 60 * ((which==="gold" ? s.ecoGold : s.ecoMat) + 1); }
+function applyEco(g, side, which){
+  var s = g.sides[side];
+  if(g.phase!=="prep") return false;
+  var lv = which==="gold" ? s.ecoGold : s.ecoMat;
+  if(lv>=5) return false;
+  var c = ecoCost(s, which);
+  if(s.gold < c) return false;
+  s.gold -= c;
+  if(which==="gold") s.ecoGold++; else s.ecoMat++;
+  return true;
 }
-function nearestFoe(g, u, range){
-  var foe = 1-u.side, best=null, bd=1e9, dir = dirOf(u.side);
-  for(var i=0;i<g.units.length;i++){
-    var e = g.units[i];
-    if(e.side!==foe || e.dead) continue;
-    var dx = (e.x - u.x)*dir;
-    if(dx < -12) continue;
-    var dy = (e.yn - u.yn)*WY;
-    var dist = Math.sqrt(Math.max(dx,0)*Math.max(dx,0) + dy*dy);
-    if(dist <= range + e.r && dist < bd){ bd = dist; best = e; }
-  }
-  /* blocker builds */
-  for(var j=0;j<g.builds.length;j++){
-    var b = g.builds[j];
-    if(b.side!==foe || b.hp<=0) continue;
-    if(!(BUILDS[b.key] && BUILDS[b.key].blocker) && b.key!=="turret") continue;
-    var dx2 = (b.x - u.x)*dir;
-    if(dx2 < -12) continue;
-    var dy2 = (b.yn - u.yn)*WY;
-    var dist2 = Math.sqrt(Math.max(dx2,0)*Math.max(dx2,0) + dy2*dy2);
-    if(dist2 <= range + 24 && dist2 < bd){ bd = dist2; best = {build:b, x:b.x, yn:b.yn, r:22}; }
-  }
-  return best;
+var TRADES = {
+  bp:{name:"設計図を購入", icon:"📐", cost:{gold:80}, gain:{bp:1}, desc:"設計図+1"},
+  ammo:{name:"弾薬箱を購入", icon:"🧰", cost:{gold:40}, gain:{ammo:1}, desc:"弾薬箱+1"},
+  steel:{name:"錬鉄を購入", icon:"🔩", cost:{gold:50}, gain:{steel:2}, desc:"錬鉄+2"},
+  powder:{name:"火薬を購入", icon:"🧨", cost:{gold:50}, gain:{powder:2}, desc:"火薬+2"},
+  fuel:{name:"燃料を購入", icon:"⛽", cost:{gold:50}, gain:{fuel:2}, desc:"燃料+2"},
+  mats:{name:"建材セット", icon:"📦", cost:{gold:50}, gain:{mud:2,straw:2,wood:2,stone:2,iron:2}, desc:"建材5種+2"}
+};
+function applyTrade(g, side, key){
+  var s = g.sides[side], t = TRADES[key];
+  if(!t || g.phase!=="prep") return false;
+  if(!canAfford(s, t.cost)) return false;
+  payCost(s, t.cost);
+  for(var k in t.gain) s[k] += t.gain[k];
+  return true;
 }
+function evoCost(lv){ return lv===0 ? {bp:1, gold:40, iron:1} : lv===1 ? {bp:1, gold:80, steel:1} : {bp:2, gold:140, steel:2}; }
+function applyEvo(g, side, type){
+  var s = g.sides[side];
+  if(g.phase!=="prep") return false;
+  var lv = s.evo[type]||0;
+  if(lv>=3) return false;
+  var c = evoCost(lv);
+  if(!canAfford(s, c)) return false;
+  payCost(s, c); s.evo[type] = lv+1;
+  return true;
+}
+function applyCastleUp(g, side, which){
+  var s = g.sides[side];
+  if(g.phase!=="prep") return false;
+  if(which==="gate"){
+    if(s.gate>=3) return false;
+    var c1 = {stone:3, iron:2};
+    if(!canAfford(s, c1)) return false;
+    payCost(s, c1); s.gate++;
+    g.castle[side] = Math.min(castleMax(g,side), g.castle[side]+300);
+    return true;
+  }
+  if(which==="cannon"){
+    if(s.cannon>=3) return false;
+    var c2 = {gold:120, powder:1};
+    if(!canAfford(s, c2)) return false;
+    payCost(s, c2); s.cannon++;
+    return true;
+  }
+  return false;
+}
+function applySquad(g, side, type){
+  var s = g.sides[side], d = UNITS[type];
+  if(g.phase!=="prep") return false;
+  if(s.squad.length>=6) return false;
+  if(!canAfford(s, d.cost)) return false;
+  payCost(s, d.cost); s.squad.push(type);
+  return true;
+}
+function applySquadClear(g, side){
+  var s = g.sides[side];
+  if(g.phase!=="prep") return false;
+  s.squad.forEach(function(type){ var d = UNITS[type]; for(var k in d.cost) s[k] += d.cost[k]; });
+  s.squad = [];
+  return true;
+}
+function beginBattle(g){
+  g.phase = "battle"; g.t = 0;
+  for(var side=0; side<2; side++){
+    var s = g.sides[side];
+    s.squad.forEach(function(type, i){
+      spawnUnit(g, side, type, homeX(side) + dirOf(side)*((i%3)*30), -0.7 + Math.floor(i/3)*0.7 + (i%3)*0.15);
+    });
+    s.squad = [];
+  }
+  g.fx.push({k:"dark", t:0, ttl:0.5});
+}
+
+/* ---------------- SIM STEP ---------------- */
 function stepGame(g, dt){
   if(g.over) return;
+  var W = WEATHERS[g.weather];
+  if(g.phase==="prep"){
+    g.prepT -= dt;
+    if(g.prepT<=0 || (g.sides[0].ready && g.sides[1].ready)) beginBattle(g);
+    return;
+  }
   g.t += dt;
+  if(g.t >= BATTLE_TIME){
+    g.over = true;
+    var p0 = g.castle[0]/castleMax(g,0), p1 = g.castle[1]/castleMax(g,1);
+    g.winner = p0===p1 ? -1 : (p0>p1 ? 0 : 1);
+    return;
+  }
   /* income */
   for(var si=0; si<2; si++){
     var s = g.sides[si];
-    s.gold += dt*7;
-    s.mud += dt*0.34; s.straw += dt*0.34; s.wood += dt*0.30; s.stone += dt*0.24; s.iron += dt*0.17;
+    var cut = s.incomeCutT > g.t ? 0.5 : 1;
+    var goldInc = 7 * (1 + 0.35*s.ecoGold), matMul = (1 + 0.3*s.ecoMat);
+    var shizaiMul = 1, extraGold = 0;
+    for(var bi=0; bi<g.builds.length; bi++){
+      var bb = g.builds[bi]; if(bb.side!==si || bb.hp<=0) continue;
+      var bd2 = BUILDS[bb.key]; if(!bd2) continue;
+      if(bd2.matMul) shizaiMul = Math.max(shizaiMul, bd2.matMul);
+      if(bd2.goldInc) extraGold += bd2.goldInc;
+    }
+    s.gold += (goldInc + extraGold) * cut * dt;
+    s.mud += dt*0.34*matMul*shizaiMul*cut; s.straw += dt*0.34*matMul*shizaiMul*cut;
+    s.wood += dt*0.30*matMul*shizaiMul*cut; s.stone += dt*0.24*matMul*shizaiMul*cut;
+    s.iron += dt*0.17*matMul*shizaiMul*cut;
+    s.steel += dt*0.05*cut; s.powder += dt*0.05*cut; s.fuel += dt*0.05*cut;
+    s.ammoT += dt; if(s.ammoT >= 14){ s.ammoT -= 14; s.ammo += 1; }
+    /* tenshu castle regen */
+    var hasTenshu = false;
+    for(var ti2=0; ti2<g.builds.length; ti2++){ if(g.builds[ti2].side===si && g.builds[ti2].hp>0 && g.builds[ti2].key==="tenshu") hasTenshu = true; }
+    if(hasTenshu) g.castle[si] = Math.min(castleMax(g,si), g.castle[si] + 1*dt);
+    if(s.buffAtkT <= g.t) s.buffAtk = 1;
+    if(s.buffSpdT <= g.t) s.buffSpd = 1;
   }
-  /* flame queue: 4 waves sweeping the whole width of the band */
+  /* flame skill queue */
   for(var qi=g.flameQ.length-1; qi>=0; qi--){
     var q = g.flameQ[qi];
     if(g.t >= q.t){
       var foeS = 1-q.side, fx0 = q.side===0 ? FIELD_L+330 : FIELD_R-330;
       g.units.forEach(function(u){
-        if(u.side===foeS && !u.dead){
+        if(u.side===foeS && !u.dead && !UNITS[u.type].fly){
           var reach = q.side===0 ? (u.x < fx0+300) : (u.x > fx0-300);
-          if(reach) hurt(g, u, 55, q.side);
+          if(reach){ hurt(g, u, 55, q.side); applyBurn(g, u, 2); }
         }
       });
       g.fx.push({k:"flame", x:fx0, side:q.side, t:g.t, ttl:0.35});
       g.flameQ.splice(qi,1);
     }
   }
+  /* burn zones (焦土作戦) */
+  g.burnZones = g.burnZones.filter(function(z){ return z.until > g.t; });
+  g.burnZones.forEach(function(z){
+    g.units.forEach(function(u){
+      if(u.side!==z.side && !u.dead && !UNITS[u.type].fly && Math.abs(u.x - z.x) < 260){
+        u.hp -= 9*dt; if(u.hp<=0) hurt(g, u, 0, z.side); else applyBurn(g, u, 1.5);
+      }
+    });
+  });
   /* units */
   for(var i=0;i<g.units.length;i++){
     var u = g.units[i]; if(u.dead) continue;
     var d = UNITS[u.type], dir = dirOf(u.side), s2 = g.sides[u.side];
+    /* status ticks */
+    if(u.burnT>0){ u.burnT-=dt; u.hp -= 10*dt; if(u.hp<=0){ hurt(g,u,0,1-u.side); continue; } }
     if(u.poisonT>0){ u.poisonT-=dt; u.hp -= u.poisonDps*dt; if(u.hp<=0){ hurt(g,u,0,1-u.side); continue; } }
+    if(u.blindT>0) u.blindT-=dt;
+    if(u.buffIttenT && u.buffIttenT<=g.t){ u.atk = Math.max(1, Math.round(u.atk/2)); u.buffIttenT = 0; }
     var frozen = (g.darkUntil && g.darkUntil > g.t && u.side === g.darkSide);
     if(u.stunT>0){ u.stunT-=dt; continue; }
     if(frozen) continue;
     if(d.spy){
-      /* spy stays hidden by the foe castle and drains it from inside */
       u.spyT -= dt;
       g.castle[1-u.side] -= 16*dt;
       if(Math.random()<dt*2) g.fx.push({k:"spy", x:u.x, yn:u.yn, t:g.t, ttl:0.3});
       if(u.spyT<=0) u.dead = true;
       continue;
     }
-    var rangeMul = auraAt(g, u.side, u.x, u.yn, "range");
-    var atkMul = auraAt(g, u.side, u.x, u.yn, "atk");
+    if(d.decoyType || u.type==="decoy"){ continue; }
+    var confused = u.confT>0;
+    if(confused) u.confT-=dt;
+    var effDir = confused ? -dir : dir;
+    var rangeMul = auraAt(g, u.side, u.x, u.yn, "range") * W.range * (u.blindT>0 ? 0.45 : 1);
+    var atkMul = auraAt(g, u.side, u.x, u.yn, "atk") * (s2.buffAtkT > g.t ? s2.buffAtk : 1);
     var range = d.range * rangeMul;
-    var target = nearestFoe(g, u, range);
+    /* medic: heal the most wounded ally in range */
+    if(d.medic){
+      var patient=null, worst=1;
+      for(var mi=0; mi<g.units.length; mi++){
+        var mu = g.units[mi];
+        if(mu.side!==u.side || mu.dead || mu===u) continue;
+        var mdx = mu.x-u.x, mdy = (mu.yn-u.yn)*WY, md = Math.sqrt(mdx*mdx+mdy*mdy);
+        if(md <= range+mu.r && mu.hp/mu.maxHp < worst){ worst = mu.hp/mu.maxHp; patient = mu; }
+      }
+      if(patient && worst<1){
+        u.atkT -= dt;
+        if(u.atkT<=0){ u.atkT = d.rate; patient.hp = Math.min(patient.maxHp, patient.hp + d.medic); g.fx.push({k:"heal", x:patient.x, yn:patient.yn, t:g.t, ttl:0.3}); }
+      } else {
+        moveUnit(g, u, d, dir, W, dt);
+      }
+      continue;
+    }
+    /* engineer: repair builds / castle */
+    if(d.engineer){
+      var target=null, worstB=1;
+      for(var ei=0; ei<g.builds.length; ei++){
+        var eb = g.builds[ei];
+        if(eb.side!==u.side || eb.hp<=0) continue;
+        var edx = eb.x-u.x, edy = (eb.yn-u.yn)*WY, ed = Math.sqrt(edx*edx+edy*edy);
+        if(ed <= range+30 && eb.hp/eb.maxHp < worstB){ worstB = eb.hp/eb.maxHp; target = eb; }
+      }
+      if(target && worstB<1){
+        u.atkT -= dt;
+        if(u.atkT<=0){ u.atkT = d.rate; target.hp = Math.min(target.maxHp, target.hp + d.engineer); g.fx.push({k:"heal", x:target.x, yn:target.yn, t:g.t, ttl:0.3}); }
+      } else {
+        /* advance; repair castle when close */
+        var cdHome = Math.abs(u.x - homeX(u.side));
+        if(cdHome < 200 && g.castle[u.side] < castleMax(g,u.side)){
+          u.atkT -= dt;
+          if(u.atkT<=0){ u.atkT = d.rate; g.castle[u.side] = Math.min(castleMax(g,u.side), g.castle[u.side] + d.engineer*0.6); }
+        } else moveUnit(g, u, d, dir, W, dt);
+      }
+      continue;
+    }
+    /* bomber: flies to the foe castle, dropping bombs on ground troops below */
+    if(d.bomber){
+      u.x += dir * d.spd * W.flySpd * dt;
+      u.bombT -= dt;
+      if(u.bombT<=0){
+        u.bombT = d.rate;
+        aoeDamage(g, u.side, u.x, u.yn, 85, d.atk, 0);
+        g.fx.push({k:"boom", x:u.x, yn:u.yn, r:85, t:g.t, ttl:0.4});
+      }
+      var bCastleDist = (foeCastleX(u.side) - u.x) * dir;
+      if(bCastleDist <= 90){
+        u.atkT -= dt;
+        if(u.atkT<=0){ u.atkT = 1.2; g.castle[1-u.side] -= 40; g.fx.push({k:"hit", x:foeCastleX(u.side), yn:u.yn, t:g.t, ttl:0.25}); }
+      }
+      if(u.x < 30) u.x = 30; if(u.x > WORLD_W-30) u.x = WORLD_W-30;
+      continue;
+    }
+    /* find target: confused units attack allies */
+    var target;
+    if(confused){
+      target = null;
+      var cbd = 1e9;
+      for(var ci2=0; ci2<g.units.length; ci2++){
+        var cu = g.units[ci2];
+        if(cu.side!==u.side || cu.dead || cu===u) continue;
+        var cdx = Math.abs(cu.x-u.x), cdy = (cu.yn-u.yn)*WY, cdist = Math.sqrt(cdx*cdx+cdy*cdy);
+        if(cdist <= range + cu.r && cdist < cbd){ cbd = cdist; target = cu; }
+      }
+    } else {
+      target = nearestFoe(g, u, range);
+    }
     var castleDist = (foeCastleX(u.side) - u.x) * dir;
-    var canHitCastle = castleDist <= range + 60;
+    var canHitCastle = !confused && castleDist <= range + 60;
     if(target || canHitCastle){
       u.atkT -= dt;
       if(u.atkT<=0){
         u.atkT = d.rate;
-        var dmg = d.atk * atkMul;
+        var dmg = u.atk * atkMul;
         if(d.charge && !u.charged){ dmg *= d.charge; u.charged = true; }
-        if(target && target.build){ target.build.hp -= dmg; if(target.build.hp<=0) g.fx.push({k:"boom", x:target.build.x, yn:target.build.yn, r:40, t:g.t, ttl:0.35}); }
-        else if(target){ g.projs.push({x:u.x, yn:u.yn, tx:target, side:u.side, dmg:dmg, spd:720, t:g.t}); }
+        /* fog miss chance for ranged attacks */
+        var miss = false;
+        if(W.miss && d.range > 80 && auraAt(g, u.side, u.x, u.yn, "sightCancel") !== 0 && Math.random() < W.miss) miss = true;
+        if(miss){ g.fx.push({k:"miss", x:u.x + dir*40, yn:u.yn, t:g.t, ttl:0.35}); }
+        else if(target && target.build){ hurtBuild(g, target.build, dmg, u.side); }
+        else if(target){ fireProj(g, u, target, dmg); }
         else { g.castle[1-u.side] -= dmg; g.fx.push({k:"hit", x:foeCastleX(u.side), yn:u.yn, t:g.t, ttl:0.25}); }
       }
     } else {
-      var slowMul = auraAt(g, u.side, u.x, u.yn, "slow");
-      if(u.slowT>0){ u.slowT-=dt; slowMul = Math.min(slowMul, 0.6); }
-      var hasteMul = (s2.hasteT > g.t) ? 1.5 : 1;
-      u.x += dir * d.spd * slowMul * hasteMul * dt;
-      /* drift vertically toward the nearest foe ahead, so fights form */
-      var driftT = null, driftDx = 1e9;
-      for(var di=0; di<g.units.length; di++){
-        var eu = g.units[di];
-        if(eu.side===u.side || eu.dead) continue;
-        var edx = (eu.x - u.x)*dir;
-        if(edx > -20 && edx < 520 && edx < driftDx){ driftDx = edx; driftT = eu; }
-      }
-      if(driftT){
-        var dyy = driftT.yn - u.yn, stepY = 0.85*dt;
-        u.yn += Math.abs(dyy) <= stepY ? dyy : Math.sign(dyy)*stepY;
-        if(u.yn > 0.92) u.yn = 0.92; if(u.yn < -0.92) u.yn = -0.92;
-      }
-      /* traps */
-      for(var ti=0; ti<g.builds.length; ti++){
-        var b = g.builds[ti];
-        if(b.side===u.side || b.hp<=0) continue;
-        var bd2 = BUILDS[b.key]; if(!bd2 || bd2.kind!=="trap") continue;
-        if(Math.abs(b.x - u.x) < 30 && Math.abs(b.yn - u.yn)*WY < 72 && b.armT <= g.t){
-          if(b.key==="needle" && b.trapHits>0){ hurt(g,u,bd2.dmg,b.side); b.trapHits--; b.armT = g.t+0.5; g.fx.push({k:"trap", x:b.x, yn:b.yn, t:g.t, ttl:0.3, c:"#ffd23e"}); if(b.trapHits<=0) b.hp=0; }
-          if(b.key==="poison"){ u.poisonT = bd2.dur; u.poisonDps = bd2.dps; b.armT = g.t+1.2; g.fx.push({k:"trap", x:b.x, yn:b.yn, t:g.t, ttl:0.3, c:"#b45cff"}); }
-          if(b.key==="iron"){ u.stunT = Math.max(u.stunT, bd2.stun); b.armT = g.t+2; g.fx.push({k:"trap", x:b.x, yn:b.yn, t:g.t, ttl:0.3, c:"#cfd8e3"}); }
-        }
-      }
-      /* blocker build body-block */
-      for(var bi=0; bi<g.builds.length; bi++){
-        var bb = g.builds[bi];
-        if(bb.side===u.side || bb.hp<=0) continue;
-        if(!((BUILDS[bb.key]&&BUILDS[bb.key].blocker) || bb.key==="turret")) continue;
-        if(Math.abs(bb.x-u.x) < 32 && Math.abs(bb.yn-u.yn)*WY < 85) u.x = bb.x - dir*32;
-      }
+      moveUnit(g, u, d, effDir, W, dt, confused);
     }
     if(u.x < 30) u.x = 30; if(u.x > WORLD_W-30) u.x = WORLD_W-30;
   }
-  /* turrets & yagura fire */
+  /* castle cannons */
+  for(var csi=0; csi<2; csi++){
+    var cs = g.sides[csi];
+    if(cs.cannon<=0) continue;
+    cs.cannonT = (cs.cannonT||0) - dt;
+    if(cs.cannonT>0) continue;
+    var cTarget = null, cbd2 = 1e9, cxp = csi===0 ? FIELD_L+40 : FIELD_R-40;
+    for(var cui=0; cui<g.units.length; cui++){
+      var cuu = g.units[cui];
+      if(cuu.side===csi || cuu.dead || UNITS[cuu.type].fly) continue;
+      var cdist2 = Math.abs(cuu.x - cxp);
+      if(cdist2 < 330 && cdist2 < cbd2){ cbd2 = cdist2; cTarget = cuu; }
+    }
+    if(cTarget){ cs.cannonT = 1.2; g.projs.push({x:cxp, yn:0, tx:cTarget, side:csi, dmg:18*cs.cannon, spd:800, t:g.t, aoe:0, burn:0, push:0, antiArmor:0}); }
+  }
+  /* turrets & shooting builds */
   for(var fi=0; fi<g.builds.length; fi++){
     var fb = g.builds[fi]; if(fb.hp<=0) continue;
-    var fd = fb.key==="turret" ? UNITS.turret : (fb.key==="yagura" ? BUILDS.yagura : null);
-    if(!fd || !fd.atk) continue;
+    var fd = BUILDS[fb.key];
+    if(!fd) continue;
+    if(fb.stunT>0){ fb.stunT-=dt; continue; }
+    if(fd.healAura){
+      g.units.forEach(function(hu){ if(hu.side===fb.side && !hu.dead){ var hdx=hu.x-fb.x, hdy=(hu.yn-fb.yn)*WY; if(Math.sqrt(hdx*hdx+hdy*hdy)<160) hu.hp = Math.min(hu.maxHp, hu.hp + fd.healAura*dt); } });
+    }
+    if(fd.contactDps || fd.zoneDps){
+      var dps = fd.contactDps || fd.zoneDps, zr = fd.contactDps ? 60 : (fd.slowR||95);
+      g.units.forEach(function(zu){ if(zu.side!==fb.side && !zu.dead && !UNITS[zu.type].fly){ var zdx=zu.x-fb.x, zdy=(zu.yn-fb.yn)*WY; if(Math.sqrt(zdx*zdx+zdy*zdy)<zr) zu.hp -= dps*dt; if(zu.hp<=0) hurt(g, zu, 0, fb.side); } });
+    }
+    if(!fd.atk) continue;
     fb.atkT -= dt;
     if(fb.atkT>0) continue;
     var fakeU = {side:fb.side, x:fb.x, yn:fb.yn};
-    var tgt = nearestFoe(g, fakeU, fd.range * auraAt(g, fb.side, fb.x, fb.yn, "range"));
-    if(tgt && !tgt.build){ fb.atkT = fd.rate; g.projs.push({x:fb.x, yn:fb.yn, tx:tgt, side:fb.side, dmg:fd.atk * auraAt(g, fb.side, fb.x, fb.yn, "atk"), spd:760, t:g.t}); }
-    else if(tgt && tgt.build){ fb.atkT = fd.rate; tgt.build.hp -= fd.atk; }
+    var frange = fd.range * auraAt(g, fb.side, fb.x, fb.yn, "range") * W.range;
+    var tgt = null, tbd = 1e9, fdir = dirOf(fb.side);
+    for(var tui=0; tui<g.units.length; tui++){
+      var tu = g.units[tui];
+      if(tu.side===fb.side || tu.dead) continue;
+      var tDef = UNITS[tu.type];
+      if(tDef.fly && !fd.aa && fb.key!=="turret" && fb.key!=="gatling" && fb.key!=="renju" && fb.key!=="laser") continue;
+      if(!tDef.fly && fd.aa) continue;
+      var tdx = (tu.x - fb.x)*fdir; if(tdx < -12) continue;
+      var tdy = (tu.yn - fb.yn)*WY;
+      var tdist = Math.sqrt(Math.max(tdx,0)*Math.max(tdx,0) + tdy*tdy);
+      if(tDef.stealth && tdist > 80) continue;
+      if(tdist <= frange + tu.r && tdist < tbd){ tbd = tdist; tgt = tu; }
+    }
+    if(tgt){
+      fb.atkT = fd.rate;
+      var fdmg = fd.atk * auraAt(g, fb.side, fb.x, fb.yn, "atk");
+      if(W.miss && fd.range>80 && Math.random() < W.miss && auraAt(g, fb.side, fb.x, fb.yn, "sightCancel")!==0){
+        g.fx.push({k:"miss", x:fb.x + fdir*40, yn:fb.yn, t:g.t, ttl:0.35});
+      } else {
+        g.projs.push({x:fb.x, yn:fb.yn, tx:tgt, side:fb.side, dmg:fdmg, spd:760, t:g.t, aoe:fd.aoe||0, burn:fd.burn||0, push:0, antiArmor:0});
+      }
+    }
   }
   /* projectiles */
   for(var pi=g.projs.length-1; pi>=0; pi--){
@@ -549,7 +1077,19 @@ function stepGame(g, dt){
     var dx = p.tx.x - p.x, step = p.spd*dt;
     if(p.tx.yn!=null) p.yn += (p.tx.yn - p.yn) * Math.min(1, dt*7);
     if(Math.abs(dx) <= step+4){
-      if(p.tx.build) p.tx.build.hp -= p.dmg; else hurt(g, p.tx, p.dmg, p.side);
+      if(p.tx.build) hurtBuild(g, p.tx.build, p.dmg, p.side);
+      else {
+        var dmg2 = p.dmg;
+        if(p.antiArmor && UNITS[p.tx.type].vehicle) dmg2 *= p.antiArmor;
+        if(p.aoe){
+          aoeDamage(g, p.side, p.tx.x, p.tx.yn, p.aoe, dmg2, p.burn||0);
+          g.fx.push({k:"boom", x:p.tx.x, yn:p.tx.yn, r:p.aoe, t:g.t, ttl:0.35});
+        } else {
+          hurt(g, p.tx, dmg2, p.side);
+          if(p.burn) applyBurn(g, p.tx, p.burn);
+          if(p.push) p.tx.x -= dirOf(p.side)*p.push;
+        }
+      }
       g.projs.splice(pi,1);
     } else p.x += Math.sign(dx)*step;
   }
@@ -562,9 +1102,64 @@ function stepGame(g, dt){
     if(g.castle[0]<=0 && g.castle[1]<=0) g.winner = -1;
   }
 }
-
+function moveUnit(g, u, d, dir, W, dt, confused){
+  if(d.spd<=0) return;
+  var s2 = g.sides[u.side];
+  var slowMul = UNITS[u.type].fly ? 1 : auraAt(g, u.side, u.x, u.yn, "slow");
+  if(u.slowT>0){ u.slowT-=dt; slowMul = Math.min(slowMul, 0.55); }
+  var hasteMul = (s2.hasteT > g.t) ? 1.5 : 1;
+  var buffMul = (s2.buffSpdT > g.t) ? s2.buffSpd : 1;
+  var wMul = UNITS[u.type].fly ? W.flySpd : W.spd;
+  u.x += dir * d.spd * slowMul * hasteMul * buffMul * wMul * dt;
+  if(UNITS[u.type].fly) return;
+  /* drift vertically toward the nearest foe ahead */
+  var driftT = null, driftDx = 1e9;
+  for(var di=0; di<g.units.length; di++){
+    var eu = g.units[di];
+    if(eu.side===u.side || eu.dead || UNITS[eu.type].fly) continue;
+    var edx = (eu.x - u.x)*dirOf(u.side);
+    if(edx > -20 && edx < 520 && edx < driftDx){ driftDx = edx; driftT = eu; }
+  }
+  if(driftT){
+    var dyy = driftT.yn - u.yn, stepY = 0.85*dt;
+    u.yn += Math.abs(dyy) <= stepY ? dyy : Math.sign(dyy)*stepY;
+    if(u.yn > 0.92) u.yn = 0.92; if(u.yn < -0.92) u.yn = -0.92;
+  }
+  /* traps */
+  for(var ti=0; ti<g.builds.length; ti++){
+    var b = g.builds[ti];
+    if(b.side===u.side || b.hp<=0) continue;
+    var bd2 = BUILDS[b.key]; if(!bd2 || bd2.kind!=="trap") continue;
+    if(bd2.groundOnly && UNITS[u.type].fly) continue;
+    if(Math.abs(b.x - u.x) < 30 && Math.abs(b.yn - u.yn)*WY < 72 && b.armT <= g.t){
+      var triggered = false;
+      if(bd2.dmg){
+        var td = bd2.dmg;
+        if(bd2.vehDmg && UNITS[u.type].vehicle) td = bd2.vehDmg;
+        if(bd2.aoe){ aoeDamage(g, b.side, b.x, b.yn, bd2.aoe, td, 0); }
+        else hurt(g, u, td, b.side);
+        triggered = true;
+      }
+      if(bd2.dps){ u.poisonT = bd2.dur; u.poisonDps = bd2.dps; triggered = true; }
+      if(bd2.stun){ u.stunT = Math.max(u.stunT, bd2.stun); triggered = true; }
+      if(bd2.slow){ u.slowT = Math.max(u.slowT, bd2.slow); triggered = true; }
+      if(triggered){
+        b.trapHits--; b.armT = g.t + 0.9;
+        g.fx.push({k:"trap", x:b.x, yn:b.yn, t:g.t, ttl:0.3, c:"#ffd23e"});
+        if(b.trapHits<=0) b.hp = 0;
+      }
+    }
+  }
+  /* blocker body-block */
+  for(var bi=0; bi<g.builds.length; bi++){
+    var bb = g.builds[bi];
+    if(bb.side===u.side || bb.hp<=0) continue;
+    if(!(BUILDS[bb.key]&&BUILDS[bb.key].blocker)) continue;
+    if(Math.abs(bb.x-u.x) < 32 && Math.abs(bb.yn-u.yn)*WY < 85) u.x = bb.x - dirOf(u.side)*32;
+  }
+}
 /* ---------------- AUDIO (tiny synth) ---------------- */
-var AC = null, muted = false;
+var AC = null;
 function beep(f, dur, type, vol){
   try{
     if(!AC) AC = new (window.AudioContext||window.webkitAudioContext)();
@@ -589,88 +1184,96 @@ function fitCanvas(){
   VW = w; VH = h;
 }
 window.addEventListener("resize", fitCanvas);
-
 function bandH(){ return VH - TOP_PAD - 26; }
 function bandBot(){ return TOP_PAD + bandH(); }
 function ynToY(yn){ return TOP_PAD + bandH()/2 + yn*(bandH()/2 - 12); }
-function rowToY(row){ return ynToY(rowYn(row)); }
+function curWeather(){ return view.mode==="guest" ? view.weather : (G ? G.weather : "day"); }
+function curPhase(){ return view.mode==="guest" ? view.phase : (G ? G.phase : view.phase); }
 function draw(){
   ctx.clearRect(0,0,VW,VH);
-  var cam = view.camX;
-  /* sky */
+  var cam = view.camX, wth = WEATHERS[curWeather()] || WEATHERS.day, wkey = curWeather();
+  /* sky by weather */
   var sky = ctx.createLinearGradient(0,0,0,VH);
-  sky.addColorStop(0,"#2a3242"); sky.addColorStop(0.55,"#4a4038"); sky.addColorStop(0.72,"#6b4a2e"); sky.addColorStop(1,"#3a2f24");
+  if(wkey==="night"){ sky.addColorStop(0,"#0d1420"); sky.addColorStop(0.55,"#1c2434"); sky.addColorStop(0.72,"#2e2a24"); sky.addColorStop(1,"#241d16"); }
+  else if(wkey==="rain"){ sky.addColorStop(0,"#232c38"); sky.addColorStop(0.55,"#39434e"); sky.addColorStop(0.72,"#574a38"); sky.addColorStop(1,"#33291e"); }
+  else if(wkey==="fog"){ sky.addColorStop(0,"#3a4149"); sky.addColorStop(0.55,"#565a54"); sky.addColorStop(0.72,"#6b5f49"); sky.addColorStop(1,"#40382a"); }
+  else { sky.addColorStop(0,"#2a3242"); sky.addColorStop(0.55,"#4a4038"); sky.addColorStop(0.72,"#6b4a2e"); sky.addColorStop(1,"#3a2f24"); }
   ctx.fillStyle = sky; ctx.fillRect(0,0,VW,VH);
-  /* sun */
-  ctx.fillStyle = "rgba(255,166,66,.85)";
-  ctx.beginPath(); ctx.arc(VW*0.72 - cam*0.02, 44, 20, 0, 7); ctx.fill();
-  ctx.fillStyle = "rgba(255,166,66,.18)";
-  ctx.beginPath(); ctx.arc(VW*0.72 - cam*0.02, 44, 34, 0, 7); ctx.fill();
-  /* far mountains (parallax .25) */
+  if(wkey==="day" || wkey==="wind"){
+    ctx.fillStyle = "rgba(255,166,66,.85)";
+    ctx.beginPath(); ctx.arc(VW*0.72 - cam*0.02, 44, 20, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(255,166,66,.18)";
+    ctx.beginPath(); ctx.arc(VW*0.72 - cam*0.02, 44, 34, 0, 7); ctx.fill();
+  }
+  if(wkey==="night"){
+    ctx.fillStyle = "rgba(230,238,255,.9)";
+    ctx.beginPath(); ctx.arc(VW*0.7 - cam*0.02, 40, 14, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(13,20,32,.9)";
+    ctx.beginPath(); ctx.arc(VW*0.7 - cam*0.02 + 7, 36, 12, 0, 7); ctx.fill();
+  }
   ctx.fillStyle = "#232a38";
   ctx.beginPath(); ctx.moveTo(0,VH);
   for(var x=0;x<=VW;x+=40){ var wx = x + cam*0.25; var y = VH*0.52 - (Math.sin(wx*0.006)*26 + Math.sin(wx*0.017)*12 + 30); ctx.lineTo(x,y); }
   ctx.lineTo(VW,VH); ctx.fill();
-  /* mid ruins (parallax .55) */
   ctx.fillStyle = "#2f3542";
   for(var i=0;i<14;i++){
     var sx = ((i*337 - cam*0.55) % (WORLD_W+400) + WORLD_W+400) % (WORLD_W+400) - 200;
     var bh = 26 + (i*53)%40, bw = 34 + (i*29)%36;
     ctx.fillRect(sx, TOP_PAD + 6 - bh, bw, bh);
   }
-  /* ---- the one wide lane (band) ---- */
+  /* the one wide lane */
   var bt = TOP_PAD, bh2 = bandH(), gy = bt + bh2;
   var grd = ctx.createLinearGradient(0,bt,0,gy);
   grd.addColorStop(0,"#4c3d2a"); grd.addColorStop(0.5,"#5f4b31"); grd.addColorStop(1,"#40321f");
   ctx.fillStyle = grd; ctx.fillRect(0, bt, VW, bh2);
-  /* ground below the band */
   ctx.fillStyle = "#241d16"; ctx.fillRect(0, gy, VW, VH-gy);
-  /* subtle horizontal streaks */
   ctx.fillStyle = "rgba(0,0,0,.10)";
   for(var s2=1;s2<6;s2++){ ctx.fillRect(0, bt + bh2*s2/6, VW, 2); }
   ctx.fillStyle = "rgba(255,220,160,.05)";
   for(var s3=0;s3<6;s3++){ ctx.fillRect(0, bt + bh2*(s3+0.5)/6, VW, 3); }
-  /* center dashed line in world space */
   ctx.strokeStyle = "rgba(255,220,160,.20)"; ctx.setLineDash([18,24]); ctx.lineDashOffset = -cam;
   ctx.beginPath(); ctx.moveTo(0, bt+bh2/2); ctx.lineTo(VW, bt+bh2/2); ctx.stroke(); ctx.setLineDash([]);
-  /* steel rails top & bottom */
   ctx.fillStyle = "#171c24"; ctx.fillRect(0, bt-4, VW, 4); ctx.fillRect(0, gy, VW, 4);
   ctx.fillStyle = "rgba(255,170,60,.35)"; ctx.fillRect(0, bt-1, VW, 1); ctx.fillRect(0, gy+2, VW, 1);
+  /* burn zones */
+  if(G && view.mode!=="guest"){
+    G.burnZones.forEach(function(z){
+      var zx = z.x - cam;
+      ctx.fillStyle = "rgba(255,90,20,.28)"; ctx.fillRect(zx-260, bt+3, 520, bh2-6);
+      ctx.fillStyle = "rgba(255,190,70,.35)"; ctx.fillRect(zx-260, bt+bh2*0.3, 520, bh2*0.4);
+    });
+  }
   /* build cells highlight when placing */
-  var placing = view.sel && (view.selKind==="build" || view.sel==="turret");
-  if(placing && (G || view.mode==="guest")){
+  var placing = view.sel && view.selKind==="build";
+  if(placing){
     var rowH = bh2/ROWS;
+    var bl0 = (view.mode==="guest") ? view.snapBuilds : (G ? G.builds : []);
     for(var l2=0;l2<ROWS;l2++) for(var c=0;c<CELLS;c++){
       var r = cellRect(view.mySide, c);
       var sx2 = r.x - cam; if(sx2+r.w<0 || sx2>VW) continue;
       var occ = false;
-      var bl = (view.mode==="guest") ? view.snapBuilds : (G ? G.builds : []);
-      for(var bi2=0;bi2<bl.length;bi2++){ if(bl[bi2].side===view.mySide && bl[bi2].row===l2 && bl[bi2].col===c && bl[bi2].hp>0){ occ = true; break; } }
+      for(var bi2=0;bi2<bl0.length;bi2++){ if(bl0[bi2].side===view.mySide && bl0[bi2].row===l2 && bl0[bi2].col===c && bl0[bi2].hp>0){ occ = true; break; } }
       ctx.fillStyle = occ ? "rgba(255,60,60,.20)" : "rgba(80,255,140,.16)";
       ctx.fillRect(sx2+2, bt + l2*rowH + 3, r.w-4, rowH-6);
       ctx.strokeStyle = occ ? "rgba(255,80,80,.6)" : "rgba(120,255,170,.55)";
       ctx.strokeRect(sx2+2, bt + l2*rowH + 3, r.w-4, rowH-6);
     }
   }
-  /* castles */
   drawCastle(0 - cam, 0); drawCastle(WORLD_W - CASTLE_W - cam, 1);
-  /* builds */
   var builds = (view.mode==="guest") ? view.snapBuilds : (G ? G.builds : []);
-  builds.forEach(function(b){ drawBuild(b, cam); });
-  /* units */
+  var phase = curPhase();
+  builds.forEach(function(b){ if(phase==="prep" && b.side!==view.mySide) return; drawBuild(b, cam); });
   var units = (view.mode==="guest") ? view.snapUnits : (G ? G.units : []);
   units.slice().sort(function(a,b){return a.yn-b.yn || a.x-b.x;}).forEach(function(u){ drawUnit(u, cam); });
-  /* projectiles (local sim only) */
   if(G && view.mode!=="guest"){
     ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2;
     G.projs.forEach(function(p){
       var sxp = p.x - cam; if(sxp<-20||sxp>VW+20) return;
-      var py = ynToY(p.yn);
+      var py = ynToY(p.yn) - (p.tx && UNITS[p.tx.type] && UNITS[p.tx.type].fly ? 26 : 0);
       ctx.beginPath(); ctx.moveTo(sxp - dirOf(p.side)*10, py); ctx.lineTo(sxp, py); ctx.stroke();
     });
     ctx.lineWidth = 1;
   }
-  /* fx */
   var fx = (view.mode==="guest") ? view.fx : (G ? G.fx : []);
   var now = (view.mode==="guest") ? performance.now()/1000 : (G?G.t:0);
   fx.forEach(function(f){
@@ -700,14 +1303,49 @@ function draw(){
     } else if(f.k==="spy"){
       ctx.font = "13px sans-serif"; ctx.globalAlpha = 0.9;
       ctx.fillText("🗡️", sxf-6, y-14);
+    } else if(f.k==="heal"){
+      ctx.font = "13px sans-serif"; ctx.globalAlpha = k;
+      ctx.fillText("✚", sxf-5, y-16); ctx.globalAlpha = 1;
+    } else if(f.k==="miss"){
+      ctx.font = "bold 11px sans-serif"; ctx.fillStyle = "rgba(200,220,255,"+k+")";
+      ctx.fillText("MISS", sxf-12, y-12);
     }
   });
-  /* darkness overlay */
+  /* weather overlays */
+  if(wkey==="night"){ ctx.fillStyle = "rgba(8,12,30,.30)"; ctx.fillRect(0,0,VW,VH); }
+  if(wkey==="fog"){ ctx.fillStyle = "rgba(210,215,220,.34)"; ctx.fillRect(0,0,VW,VH); }
+  if(wkey==="rain"){
+    ctx.strokeStyle = "rgba(170,200,255,.4)"; ctx.lineWidth = 1;
+    var rt = performance.now()/1000;
+    ctx.beginPath();
+    for(var ri2=0; ri2<40; ri2++){
+      var rx = ((ri2*97 + rt*420) % (VW+60)) - 30, ry = ((ri2*61 + rt*640) % VH);
+      ctx.moveTo(rx, ry); ctx.lineTo(rx-4, ry+13);
+    }
+    ctx.stroke();
+  }
+  if(wkey==="wind"){
+    ctx.strokeStyle = "rgba(220,235,255,.35)";
+    var wt = performance.now()/1000;
+    ctx.beginPath();
+    for(var wi=0; wi<7; wi++){
+      var wxp = ((wi*211 + wt*260) % (VW+160)) - 80, wyp = 40 + (wi*53)%(VH-80);
+      ctx.moveTo(wxp, wyp); ctx.lineTo(wxp+52, wyp);
+    }
+    ctx.stroke();
+  }
   var darkOn = (view.mode==="guest") ? (view.darkT > performance.now()/1000) : (G && G.darkUntil && G.darkUntil > G.t);
   if(darkOn){ ctx.fillStyle = "rgba(4,2,12,.45)"; ctx.fillRect(0,0,VW,VH); }
-  /* scroll hint edges */
   if(cam > 4){ ctx.fillStyle="rgba(255,170,60,.5)"; ctx.font="bold 18px sans-serif"; ctx.fillText("◀", 6, VH/2); }
   if(cam < WORLD_W - VW - 4){ ctx.fillStyle="rgba(255,170,60,.5)"; ctx.font="bold 18px sans-serif"; ctx.fillText("▶", VW-24, VH/2); }
+}
+function castleHpOf(side){
+  if(view.mode==="guest") return view.guestCastle[side];
+  return G ? G.castle[side] : CASTLE_HP;
+}
+function castleMaxOf(side){
+  if(view.mode==="guest") return view.guestMax[side] || CASTLE_HP;
+  return G ? castleMax(G, side) : CASTLE_HP;
 }
 function drawCastle(sx, side){
   if(sx > VW+10 || sx+CASTLE_W < -10) return;
@@ -719,27 +1357,30 @@ function drawCastle(sx, side){
   ctx.fillStyle = "#20262f";
   for(var i=0;i<3;i++){ ctx.fillRect(sx+10+i*16, top-6, 9, 10); ctx.fillRect(sx+CASTLE_W-42+i*16, top-6, 9, 10); }
   ctx.fillStyle = "#14181f";
-  ctx.fillRect(sx+CASTLE_W/2-15, bot-64, 30, 64); /* gate */
+  ctx.fillRect(sx+CASTLE_W/2-15, bot-64, 30, 64);
   ctx.fillStyle = side===0 ? "#39c2ff" : "#ff4d4d";
-  ctx.beginPath(); /* flag */
+  ctx.beginPath();
   var fx = sx + CASTLE_W/2;
   ctx.moveTo(fx, top-22); ctx.lineTo(fx+22, top-14); ctx.lineTo(fx, top-6); ctx.fill();
   ctx.fillStyle = "#14181f"; ctx.fillRect(fx-1, top-22, 3, 30);
   ctx.font = "22px sans-serif"; ctx.fillText("🏯", fx-12, top+44);
-  /* hp */
-  var hp = (view.mode==="guest") ? view.guestCastle[side] : (G ? G.castle[side] : CASTLE_HP);
-  var pct = Math.max(0, hp/CASTLE_HP);
+  var cannon = view.mode==="guest" ? (view.guestMe && side===view.mySide ? view.guestMe.cannon : 0) : (G ? G.sides[side].cannon : 0);
+  if(cannon>0){ ctx.font = "15px sans-serif"; ctx.fillText("🔫", fx-8, top+70); }
+  var hp = castleHpOf(side), mx = castleMaxOf(side);
+  var pct = Math.max(0, hp/mx);
   ctx.fillStyle = "#0b0e13"; ctx.fillRect(sx+14, 6, CASTLE_W-28, 9);
   ctx.fillStyle = side===0 ? "#51e07a" : "#ff7a4d"; ctx.fillRect(sx+15, 7, (CASTLE_W-30)*pct, 7);
 }
 function drawBuild(b, cam){
   var sx = b.x - cam; if(sx<-50||sx>VW+50) return;
-  var y = ynToY(b.yn||0), d = BUILDS[b.key] || UNITS.turret;
-  var isTrap = d && d.kind==="trap";
+  var y = ynToY(b.yn||0), d = BUILDS[b.key];
+  if(!d) return;
+  var isTrap = d.kind==="trap";
   ctx.font = isTrap ? "17px sans-serif" : "24px sans-serif";
   ctx.globalAlpha = isTrap ? 0.85 : 1;
   ctx.fillText(d.icon, sx-12, y + (isTrap?6:9));
   ctx.globalAlpha = 1;
+  if(b.stunT>0){ ctx.font="11px sans-serif"; ctx.fillText("💫", sx+8, y-12); }
   if(!isTrap){
     ctx.fillStyle = b.side===0 ? "rgba(57,194,255,.9)" : "rgba(255,77,77,.9)";
     ctx.fillRect(sx-14, y+13, 28, 3);
@@ -748,39 +1389,58 @@ function drawBuild(b, cam){
     ctx.fillStyle = pct>0.35 ? "#51e07a" : "#ff5f4d"; ctx.fillRect(sx-14, y-23, 28*pct, 3);
   }
 }
+function stFlags(u){
+  if(u.st != null) return u.st;
+  var f = 0;
+  if(u.burnT>0) f |= 1; if(u.poisonT>0) f |= 2; if(u.stunT>0) f |= 4;
+  if(u.confT>0) f |= 8; if(u.blindT>0) f |= 16; if(u.slowT>0) f |= 32;
+  return f;
+}
 function drawUnit(u, cam){
   var d = UNITS[u.type]; if(!d) return;
   var sx = u.x - cam; if(sx<-50||sx>VW+50) return;
   var y = ynToY(u.yn||0);
+  var flyOff = d.fly ? 26 : 0;
   var bob = Math.sin((u.x)*0.09 + u.id) * 2;
-  /* shadow */
   ctx.fillStyle = "rgba(0,0,0,.35)";
   ctx.beginPath(); ctx.ellipse(sx, y+16, d.r, 5, 0, 0, 7); ctx.fill();
-  /* team ring */
   ctx.strokeStyle = u.side===0 ? "#39c2ff" : "#ff4d4d"; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.ellipse(sx, y+15, d.r+2, 6, 0, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
   ctx.font = (d.r>=24 ? "30px" : d.r>=18 ? "25px" : "21px") + " sans-serif";
   ctx.save();
-  if(u.side===1){ ctx.translate(sx,0); ctx.scale(-1,1); ctx.fillText(d.icon, -d.r, y+8+bob); }
-  else ctx.fillText(d.icon, sx-d.r, y+8+bob);
+  if(u.side===1){ ctx.translate(sx,0); ctx.scale(-1,1); ctx.fillText(d.icon, -d.r, y+8+bob-flyOff); }
+  else ctx.fillText(d.icon, sx-d.r, y+8+bob-flyOff);
   ctx.restore();
-  if(u.poisonT>0){ ctx.font="11px sans-serif"; ctx.fillText("☠️", sx+6, y-14); }
-  if(u.stunT>0){ ctx.font="11px sans-serif"; ctx.fillText("💫", sx-14, y-14); }
-  /* hp bar */
+  var f = stFlags(u), ix = sx+8;
+  ctx.font = "11px sans-serif";
+  if(f&1){ ctx.fillText("🔥", ix, y-14-flyOff); ix += 12; }
+  if(f&2){ ctx.fillText("☠️", ix, y-14-flyOff); ix += 12; }
+  if(f&4){ ctx.fillText("💫", ix, y-14-flyOff); ix += 12; }
+  if(f&8){ ctx.fillText("🌀", ix, y-14-flyOff); ix += 12; }
+  if(f&16){ ctx.fillText("🌑", ix, y-14-flyOff); ix += 12; }
+  if(f&32){ ctx.fillText("🐌", ix, y-14-flyOff); ix += 12; }
   var pct = Math.max(0, u.hp/u.maxHp);
-  ctx.fillStyle = "#0b0e13"; ctx.fillRect(sx-16, y-d.r-13, 32, 5);
-  ctx.fillStyle = pct>0.35 ? "#51e07a" : "#ff5f4d"; ctx.fillRect(sx-15, y-d.r-12, 30*pct, 3);
+  ctx.fillStyle = "#0b0e13"; ctx.fillRect(sx-16, y-d.r-13-flyOff, 32, 5);
+  ctx.fillStyle = pct>0.35 ? "#51e07a" : "#ff5f4d"; ctx.fillRect(sx-15, y-d.r-12-flyOff, 30*pct, 3);
 }
 
-/* ---------------- UI: resources / deck ---------------- */
+/* ---------------- UI helpers ---------------- */
 var $ = function(id){ return document.getElementById(id); };
+function mySideObj(){
+  if(view.mode==="guest") return view.guestMe;
+  return G ? G.sides[view.mySide] : null;
+}
 function myRes(){
-  if(view.mode==="guest") return view.guestRes || {gold:0,mud:0,straw:0,wood:0,stone:0,iron:0};
-  return G ? G.sides[view.mySide] : {gold:0,mud:0,straw:0,wood:0,stone:0,iron:0};
+  if(view.mode==="guest") return view.guestRes || newSide();
+  return G ? G.sides[view.mySide] : newSide();
 }
 function myCds(){
   if(view.mode==="guest") return view.guestCd;
   return G ? G.sides[view.mySide].skillCds : {};
+}
+function nowT(){
+  if(view.mode==="guest") return view.guestT||0;
+  return G ? G.t : 0;
 }
 function costText(cost){
   var parts = [];
@@ -788,60 +1448,96 @@ function costText(cost){
   return parts.join(" ");
 }
 function refreshTop(){
-  var mine, foe;
-  if(view.mode==="guest"){ mine = view.guestCastle[view.mySide]; foe = view.guestCastle[1-view.mySide]; }
-  else if(G){ mine = G.castle[view.mySide]; foe = G.castle[1-view.mySide]; }
-  else { mine = foe = CASTLE_HP; }
-  $("myHpBar").style.width = Math.max(0,mine/CASTLE_HP*100)+"%";
-  $("foeHpBar").style.width = Math.max(0,foe/CASTLE_HP*100)+"%";
-  $("myHpNum").textContent = Math.max(0,Math.ceil(mine))+" / "+CASTLE_HP;
-  $("foeHpNum").textContent = Math.max(0,Math.ceil(foe))+" / "+CASTLE_HP;
+  var mine = castleHpOf(view.mySide), foe = castleHpOf(1-view.mySide);
+  var mMax = castleMaxOf(view.mySide), fMax = castleMaxOf(1-view.mySide);
+  $("myHpBar").style.width = Math.max(0,mine/mMax*100)+"%";
+  $("foeHpBar").style.width = Math.max(0,foe/fMax*100)+"%";
+  $("myHpNum").textContent = Math.max(0,Math.ceil(mine))+" / "+mMax;
+  $("foeHpNum").textContent = Math.max(0,Math.ceil(foe))+" / "+fMax;
   var r = myRes(), html = "";
   MATS.forEach(function(m){
-    html += '<div class="res'+(m[0]==="gold"?" gold":"")+'">'+m[1]+" "+Math.floor(r[m[0]])+"<small>"+m[2]+"</small></div>";
+    html += '<div class="res'+(m[0]==="gold"?" gold":m[0]==="merit"?" merit":"")+'">'+m[1]+" "+Math.floor(r[m[0]]||0)+"<small>"+m[2]+"</small></div>";
   });
   $("resbar").innerHTML = html;
+  /* phase bar */
+  var phase = curPhase(), wth = WEATHERS[curWeather()] || WEATHERS.day;
+  $("weatherChip").textContent = wth.icon+" "+wth.name;
+  var totalMerit = view.sessionMerit + (view.mode==="guest" ? 0 : view.battleMerit);
+  $("rankChip").textContent = "🎖️ "+rankOf(totalMerit)+"（戦功"+totalMerit+"）";
+  var pc = $("phaseChip");
+  if(view.mode==="title" || phase==="title"){ pc.textContent = "🕊️ 待機中"; }
+  else if(phase==="prep"){
+    var pt = view.mode==="guest" ? view.prepT : (G ? G.prepT : PREP_TIME);
+    pc.textContent = "🛠️ 準備フェーズ 残り"+Math.max(0,Math.ceil(pt))+"秒";
+  } else if(phase==="battle"){
+    var bt2 = BATTLE_TIME - nowT();
+    pc.textContent = "⚔️ 戦闘フェーズ 残り"+Math.max(0, Math.floor(bt2/60))+":"+("0"+Math.max(0,Math.floor(bt2%60))).slice(-2);
+  } else pc.textContent = "🏁 決着";
+  var rb = $("readyBtn");
+  if(phase==="prep" && view.mode!=="title"){
+    rb.classList.remove("hidden");
+    var meReady = view.mode==="guest" ? view.readyMe : (G ? G.sides[view.mySide].ready : false);
+    rb.disabled = !!meReady;
+    rb.textContent = meReady ? "✅ 準備完了ずみ（相手を待っています）" : "✅ 準備完了（開戦！）";
+  } else rb.classList.add("hidden");
+}
+
+/* ---------------- TABS & DECK ---------------- */
+var BATTLE_TABS = [ ["unit","⚔️ ユニット"], ["build","🔨 砲台・設置"], ["skill","💥 スキル・作戦"] ];
+var PREP_TABS = [ ["build","🔨 配置"], ["eco","💰 経済・購入"], ["evo","⬆️ 進化"], ["castle","🏯 城・初期部隊"] ];
+function renderTabs(){
+  var tabs = curPhase()==="prep" ? PREP_TABS : BATTLE_TABS;
+  if(!tabs.some(function(t){ return t[0]===view.tab; })) view.tab = tabs[0][0];
+  var el = $("tabs"); el.innerHTML = "";
+  tabs.forEach(function(t){
+    var b = document.createElement("button");
+    b.textContent = t[1]; if(view.tab===t[0]) b.className = "on";
+    b.addEventListener("click", function(){ view.tab = t[0]; view.sel=null; view.selKind=null; renderTabs(); updateHint(); renderDeck(); });
+    el.appendChild(b);
+  });
 }
 function cardState(kind, key){
-  /* returns {off, why, cd} for the local player */
   var r = myRes();
   if(kind==="unit"){
-    var d = UNITS[key];
-    if(d.gold > r.gold) return {off:true, why:"ゴールド不足"};
+    var d = UNITS[key], lack = lackName(r, d.cost);
+    if(lack) return {off:true, why:lack+"不足"};
     return {off:false};
   }
   if(kind==="build"){
-    var b = BUILDS[key];
-    for(var k in b.cost) if(r[k] < b.cost[k]) return {off:true, why:MATNAME[k]+"不足"};
+    var b = BUILDS[key], lack2 = lackName(r, b.cost);
+    if(lack2) return {off:true, why:lack2+"不足"};
     return {off:false};
   }
   if(kind==="skill"){
-    var s = SKILLS[key], cds = myCds();
+    var s = skillDef(key), cds = myCds();
     var remain = (cds[key]||0) - nowT();
     if(remain > 0) return {off:true, cd:Math.ceil(remain), why:""};
-    if(s.gold > r.gold) return {off:true, why:"ゴールド不足"};
+    var lack3 = lackName(r, s.cost);
+    if(lack3) return {off:true, why:lack3+"不足"};
     return {off:false};
   }
   return {off:false};
 }
-function nowT(){
-  if(view.mode==="guest") return view.guestT||0;
-  return G ? G.t : 0;
+function makeCard(kind, key, d, costStr, extra){
+  var btn = document.createElement("button");
+  btn.className = "card"; btn.dataset.kind = kind; btn.dataset.key = key;
+  btn.innerHTML = (extra&&extra.lv ? '<span class="lv">'+extra.lv+'</span>' : '') +
+    (extra&&extra.cnt ? '<span class="cnt">'+extra.cnt+'</span>' : '') +
+    '<span class="ic">'+d.icon+'</span><span class="cn">'+d.name+'</span><span class="cost">'+costStr+'</span>';
+  return btn;
 }
 function renderDeck(){
   var deck = $("deck"); deck.innerHTML = "";
-  var list = view.tab==="unit" ? UNIT_ORDER.map(function(k){return ["unit",k];})
-    : view.tab==="build" ? BUILD_ORDER.map(function(k){return ["build",k];})
-    : SKILL_ORDER.map(function(k){return ["skill",k];});
-  if(view.tab==="unit") list.push(["turret","turret"]);
+  var phase = curPhase();
+  if(phase==="prep"){ renderPrepDeck(deck); return; }
+  var list = view.tab==="unit" ? view.deck.units.map(function(k){return ["unit",k];})
+    : view.tab==="build" ? view.deck.builds.map(function(k){return ["build",k];})
+    : view.deck.skills.map(function(k){return ["skill",k];});
   list.forEach(function(pair){
     var kind = pair[0], key = pair[1];
-    var d = (kind==="unit"||kind==="turret") ? UNITS[key] : kind==="build" ? BUILDS[key] : SKILLS[key];
-    var btn = document.createElement("button");
-    btn.className = "card"; btn.dataset.kind = kind; btn.dataset.key = key;
-    var cost = (kind==="unit"||kind==="turret") ? "🪙"+d.gold : kind==="build" ? costText(d.cost) : "🪙"+d.gold+" ⏳"+d.cd+"s";
-    btn.innerHTML = '<span class="ic">'+d.icon+'</span><span class="cn">'+d.name+'</span><span class="cost">'+cost+'</span>';
-    var st = cardState(kind==="turret"?"unit":kind, key);
+    var d = kind==="unit" ? UNITS[key] : kind==="build" ? BUILDS[key] : skillDef(key);
+    var btn = makeCard(kind, key, d, costText(d.cost) + (kind==="skill" ? " ⏳"+d.cd+"s" : ""));
+    var st = cardState(kind, key);
     if(st.off) btn.classList.add("off");
     if(st.why){ var w = document.createElement("span"); w.className="why"; w.textContent = st.why; btn.appendChild(w); }
     if(st.cd){ var c = document.createElement("span"); c.className="cd"; c.textContent = st.cd; btn.appendChild(c); }
@@ -850,29 +1546,104 @@ function renderDeck(){
     deck.appendChild(btn);
   });
 }
+function renderPrepDeck(deck){
+  var me = mySideObj() || newSide(), r = myRes();
+  if(view.tab==="build"){
+    view.deck.builds.forEach(function(key){
+      var d = BUILDS[key];
+      var btn = makeCard("build", key, d, costText(d.cost));
+      var st = cardState("build", key);
+      if(st.off) btn.classList.add("off");
+      if(st.why){ var w = document.createElement("span"); w.className="why"; w.textContent = st.why; btn.appendChild(w); }
+      if(view.sel===key && view.selKind==="build") btn.classList.add("sel");
+      btn.addEventListener("click", function(){ selectCard("build", key); });
+      deck.appendChild(btn);
+    });
+    return;
+  }
+  if(view.tab==="eco"){
+    [["gold","💰 ゴールド効率","産出+35%/Lv"],["mat","🧱 資材効率","産出+30%/Lv"]].forEach(function(e){
+      var lv = e[0]==="gold" ? (me.ecoGold||0) : (me.ecoMat||0);
+      var dummy = {name:e[1], icon:e[0]==="gold"?"💰":"🧱"};
+      var fakeSide = {ecoGold:me.ecoGold||0, ecoMat:me.ecoMat||0};
+      var cost = lv>=5 ? null : ecoCost(fakeSide, e[0]);
+      var btn = makeCard("eco", e[0], dummy, lv>=5 ? "MAX" : "🪙"+cost, {lv:"Lv"+lv});
+      if(lv>=5 || r.gold < cost) btn.classList.add("off");
+      btn.addEventListener("click", function(){ doEco(e[0]); });
+      deck.appendChild(btn);
+    });
+    Object.keys(TRADES).forEach(function(key){
+      var t = TRADES[key];
+      var btn = makeCard("trade", key, t, costText(t.cost)+" → "+t.desc);
+      if(!canAfford(r, t.cost)) btn.classList.add("off");
+      btn.addEventListener("click", function(){ doTrade(key); });
+      deck.appendChild(btn);
+    });
+    return;
+  }
+  if(view.tab==="evo"){
+    view.deck.units.forEach(function(key){
+      var d = UNITS[key], lv = (me.evo && me.evo[key]) || 0;
+      var stars = ""; for(var i=0;i<lv;i++) stars += "★";
+      var btn = makeCard("evo", key, d, lv>=3 ? "進化MAX" : costText(evoCost(lv)), {lv:stars || "未進化"});
+      if(lv>=3 || !canAfford(r, evoCost(lv))) btn.classList.add("off");
+      btn.addEventListener("click", function(){ doEvo(key); });
+      deck.appendChild(btn);
+    });
+    return;
+  }
+  if(view.tab==="castle"){
+    var g1 = {name:"城門強化", icon:"🚪"};
+    var btn1 = makeCard("castleup", "gate", g1, (me.gate||0)>=3 ? "MAX" : costText({stone:3,iron:2})+" 城HP+300", {lv:"Lv"+(me.gate||0)});
+    if((me.gate||0)>=3 || !canAfford(r, {stone:3,iron:2})) btn1.classList.add("off");
+    btn1.addEventListener("click", function(){ doCastleUp("gate"); });
+    deck.appendChild(btn1);
+    var g2 = {name:"城防衛砲", icon:"🔫"};
+    var btn2 = makeCard("castleup", "cannon", g2, (me.cannon||0)>=3 ? "MAX" : costText({gold:120,powder:1})+" 自動で迎撃", {lv:"Lv"+(me.cannon||0)});
+    if((me.cannon||0)>=3 || !canAfford(r, {gold:120,powder:1})) btn2.classList.add("off");
+    btn2.addEventListener("click", function(){ doCastleUp("cannon"); });
+    deck.appendChild(btn2);
+    var clr = {name:"部隊を解散", icon:"↩️"};
+    var btnC = makeCard("squadclear", "clear", clr, "初期部隊を全解散（返金）", {cnt:(me.squad||[]).length+""});
+    btnC.addEventListener("click", function(){ doSquadClear(); });
+    deck.appendChild(btnC);
+    view.deck.units.forEach(function(key){
+      var d = UNITS[key];
+      var cnt = (me.squad||[]).filter(function(x){return x===key;}).length;
+      var btn = makeCard("squad", key, d, costText(d.cost), {cnt: cnt ? "×"+cnt : ""});
+      if(!canAfford(r, d.cost) || (me.squad||[]).length>=6) btn.classList.add("off");
+      btn.addEventListener("click", function(){ doSquad(key); });
+      deck.appendChild(btn);
+    });
+    return;
+  }
+}
 function selectCard(kind, key){
+  if(curPhase()!=="prep" && kind==="unit"){ doDeploy(key); return; }
+  if(curPhase()!=="prep" && kind==="skill" && view.sel===key && view.selKind==="skill"){
+    doSkill(key); view.sel=null; view.selKind=null; updateHint(); renderDeck(); return;
+  }
   if(view.sel===key && view.selKind===kind){ view.sel=null; view.selKind=null; }
   else { view.sel = key; view.selKind = kind; beep(660, .05, "square", .03); }
   updateHint(); renderDeck();
 }
 function updateHint(){
-  var h = $("hintBar");
-  if(!view.sel){ h.innerHTML = "ユニットはタップで即出撃！ 建物・トラップは選んでから自陣のマスをタップ（ドラッグでスクロール）"; return; }
+  var h = $("hintBar"), phase = curPhase();
+  if(phase==="prep"){
+    if(view.tab==="build") h.innerHTML = view.sel ? "<b>"+BUILDS[view.sel].name+"</b>："+BUILDS[view.sel].desc+"／設置したい自陣のマスをタップ！" : "配置タブ：砲台・トラップ・建物を選んで、自陣のマスをタップで設置。経済・進化・城の強化も忘れずに！";
+    else if(view.tab==="eco") h.innerHTML = "経済タブ：効率アップは戦闘中の収入がずっと増える。設計図・弾薬・錬鉄などの購入もここ。";
+    else if(view.tab==="evo") h.innerHTML = "進化タブ：ユニットをタップで進化（最大★3、HP・攻撃+25%/段階）。設計図が必要。";
+    else h.innerHTML = "城・部隊タブ：城門強化と防衛砲で城を固め、初期部隊（最大6体）を選ぶと開戦と同時に出撃する。";
+    return;
+  }
+  if(!view.sel){ h.innerHTML = "ユニットはタップで即出撃！ 砲台・設置物は選んでから自陣のマスをタップ（ドラッグでスクロール）"; return; }
   var kind = view.selKind, key = view.sel;
-  if(kind==="turret") h.innerHTML = "<b>タレット</b>：設置したい自陣のマスをタップ！";
-  else if(kind==="build") h.innerHTML = "<b>"+BUILDS[key].name+"</b>："+BUILDS[key].desc+"／設置したいマスをタップ！";
+  if(kind==="build") h.innerHTML = "<b>"+BUILDS[key].name+"</b>："+BUILDS[key].desc+"／設置したいマスをタップ！";
   else if(kind==="skill"){
-    var s = SKILLS[key];
+    var s = skillDef(key);
     h.innerHTML = "<b>"+s.name+"</b>："+s.desc+"／もう一度カードをタップで発動！";
   }
 }
-document.querySelectorAll("#tabs button").forEach(function(b){
-  b.addEventListener("click", function(){
-    document.querySelectorAll("#tabs button").forEach(function(x){x.classList.remove("on");});
-    b.classList.add("on"); view.tab = b.dataset.tab; view.sel=null; view.selKind=null;
-    updateHint(); renderDeck();
-  });
-});
 
 /* ---------------- INPUT on canvas ---------------- */
 function canvasPos(e){
@@ -893,9 +1664,7 @@ cv.addEventListener("pointermove", function(e){
   if(view.drag){
     var dx = p.x - view.drag.x;
     if(Math.abs(dx) > 9) view.drag.moved = true;
-    if(view.drag.moved){
-      view.camX = clampCam(view.drag.cam - dx);
-    }
+    if(view.drag.moved) view.camX = clampCam(view.drag.cam - dx);
   }
 });
 cv.addEventListener("pointerup", function(e){
@@ -908,82 +1677,130 @@ cv.addEventListener("pointerup", function(e){
 function clampCam(x){ return Math.max(0, Math.min(WORLD_W - VW, x)); }
 function handleTap(wx, sy){
   if(view.over) return;
-  if(!view.sel) return; /* units deploy from the card itself; nothing to place */
-  var kind = view.selKind, key = view.sel;
-  if(kind!=="turret" && kind!=="build") return;
+  if(!view.sel || view.selKind!=="build") return;
   var row = rowFromY(sy);
   if(row<0){ toast("帯の中をタップしてね"); return; }
   var col = cellAt(view.mySide, wx);
   if(col<0){ toast("自陣のマスをタップしてね"); return; }
-  doPlace(key, row, col);
+  doPlace(view.sel, row, col);
 }
-/* unit cards deploy instantly on tap; skill cards fire on second tap */
-var origSelect = selectCard;
-selectCard = function(kind, key){
-  if(kind==="unit"){ doDeploy(key); return; }
-  if(kind==="skill" && view.sel===key && view.selKind==="skill"){
-    doSkill(key); view.sel=null; view.selKind=null; updateHint(); renderDeck(); return;
-  }
-  origSelect(kind, key);
-};
 
 /* ---------------- ACTIONS (local or net) ---------------- */
 function doDeploy(key){
   if(view.mode==="guest"){ sendCmd({kind:"deploy", key:key}); return; }
   if(!G) return;
   if(deployUnit(G, view.mySide, key)){ beep(440,.06,"square",.04); stageMsg(UNITS[key].name+" 出撃！"); }
-  else toast("ゴールドが足りない！");
+  else toast("資源が足りない！");
 }
 function doPlace(key, row, col){
   if(view.mode==="guest"){ sendCmd({kind:"place", key:key, row:row, col:col}); return; }
-  var ok = key==="turret" ? placeTurret(G, view.mySide, row, col) : placeBuild(G, view.mySide, key, row, col);
-  if(ok){ beep(520,.06,"square",.04); stageMsg((key==="turret"?"タレット":BUILDS[key].name)+" 設置！"); }
+  if(placeBuild(G, view.mySide, key, row, col)){ beep(520,.06,"square",.04); stageMsg(BUILDS[key].name+" 設置！"); }
   else toast("設置できない（資源不足か、すでに何かある）");
 }
 function doSkill(key){
-  if(view.mode==="guest"){ sendCmd({kind:"skill", key:key}); view.guestCd[key] = (view.guestT||0) + SKILLS[key].cd; return; }
-  if(useSkill(G, view.mySide, key)){ beep(220,.15,"sawtooth",.06); stageMsg("スキル！ "+SKILLS[key].name); }
-  else toast("使えない（ゴールド不足かクールダウン中）");
+  if(view.mode==="guest"){ sendCmd({kind:"skill", key:key}); view.guestCd[key] = (view.guestT||0) + skillDef(key).cd; return; }
+  if(useSkill(G, view.mySide, key)){ beep(220,.15,"sawtooth",.06); stageMsg("発動！ "+skillDef(key).name); }
+  else toast("使えない（資源不足かクールダウン中）");
   renderDeck();
 }
-
-/* ---------------- BOT AI ---------------- */
-var bot = { next: 2.5, buildNext: 6 };
-var DIFF = [
-  {interval:3.4, goldMul:0.85, skillP:0.25, smart:0.3},
-  {interval:2.4, goldMul:1.0, skillP:0.5, smart:0.6},
-  {interval:1.6, goldMul:1.18, skillP:0.8, smart:0.9}
-];
-function botThink(dt){
-  var d = DIFF[view.diff], side = 1, s = G.sides[side];
-  bot.next -= dt; bot.buildNext -= dt;
-  if(bot.next <= 0){
-    bot.next = d.interval * (0.7 + Math.random()*0.7);
-    var pool = ["soldier","hohei","itto","rifle","soldier","hohei"];
-    if(s.gold>150) pool.push("cavalry","tankS","car");
-    if(s.gold>260) pool.push("tankM","sniper");
-    if(s.gold>360) pool.push("tankL");
-    var key = pool[Math.floor(Math.random()*pool.length)];
-    if(UNITS[key].gold <= s.gold) deployUnit(G, side, key);
-    /* skills */
-    if(Math.random() < d.skillP){
-      var sk = SKILL_ORDER[Math.floor(Math.random()*SKILL_ORDER.length)];
-      useSkill(G, side, sk);
-    }
-  }
-  if(bot.buildNext <= 0){
-    bot.buildNext = 7 + Math.random()*6;
-    var row2 = Math.floor(Math.random()*ROWS), col = Math.floor(Math.random()*CELLS);
-    if(!buildAt(G, side, row2, col)){
-      var bk = ["needle","poison","iron","fort","yagura","watch","high","nezumi"][Math.floor(Math.random()*8)];
-      placeBuild(G, side, bk, row2, col);
-    }
-    if(Math.random()<0.4){
-      var r3 = Math.floor(Math.random()*ROWS), c3 = Math.floor(Math.random()*CELLS);
-      if(!buildAt(G, side, r3, c3)) placeTurret(G, side, r3, c3);
-    }
-  }
+function doEco(which){
+  if(view.mode==="guest"){ sendCmd({kind:"eco", which:which}); return; }
+  if(applyEco(G, view.mySide, which)){ beep(700,.07,"square",.04); stageMsg(which==="gold" ? "ゴールド効率UP！" : "資材効率UP！"); }
+  else toast("ゴールドが足りない！");
+  renderDeck(); refreshTop();
 }
+function doTrade(key){
+  if(view.mode==="guest"){ sendCmd({kind:"trade", key:key}); return; }
+  if(applyTrade(G, view.mySide, key)){ beep(700,.07,"square",.04); stageMsg(TRADES[key].name+"！"); }
+  else toast("ゴールドが足りない！");
+  renderDeck(); refreshTop();
+}
+function doEvo(key){
+  if(view.mode==="guest"){ sendCmd({kind:"evo", key:key}); return; }
+  if(applyEvo(G, view.mySide, key)){ beep(880,.09,"square",.05); stageMsg(UNITS[key].name+" 進化！ ★"+G.sides[view.mySide].evo[key]); }
+  else toast("資源が足りない！");
+  renderDeck(); refreshTop();
+}
+function doCastleUp(which){
+  if(view.mode==="guest"){ sendCmd({kind:"castleup", which:which}); return; }
+  if(applyCastleUp(G, view.mySide, which)){ beep(560,.08,"square",.05); stageMsg(which==="gate" ? "城門強化！" : "城防衛砲 設置！"); }
+  else toast("資源が足りない！");
+  renderDeck(); refreshTop();
+}
+function doSquad(key){
+  if(view.mode==="guest"){ sendCmd({kind:"squad", key:key}); return; }
+  if(applySquad(G, view.mySide, key)){ beep(500,.06,"square",.04); stageMsg(UNITS[key].name+" を初期部隊に追加"); }
+  else toast("追加できない（資源不足か上限6体）");
+  renderDeck(); refreshTop();
+}
+function doSquadClear(){
+  if(view.mode==="guest"){ sendCmd({kind:"squadclear"}); return; }
+  applySquadClear(G, view.mySide);
+  renderDeck(); refreshTop();
+}
+$("readyBtn").addEventListener("click", function(){
+  if(view.mode==="guest"){ sendCmd({kind:"ready"}); view.readyMe = true; refreshTop(); return; }
+  if(G && G.phase==="prep"){
+    G.sides[view.mySide].ready = true;
+    if(view.mode==="bot") G.sides[1].ready = true;
+    stageMsg("準備完了！ 開戦を待っています…");
+    refreshTop();
+  }
+});
+/* ---------------- DECK BUILDER SCREEN ---------------- */
+function renderDeckBuilder(){
+  function fill(elId, keys, deckArr, lim, cntId, defOf, costOf){
+    var el = $(elId); el.innerHTML = "";
+    keys.forEach(function(key){
+      var d = defOf(key), on = deckArr.indexOf(key)>=0;
+      var b = document.createElement("button");
+      b.className = "pick" + (on ? " on" : (!on && deckArr.length>=lim ? " full" : ""));
+      b.innerHTML = '<span class="ic">'+d.icon+'</span><span class="cn">'+d.name+'</span><span class="cost">'+costOf(d)+'</span>';
+      b.addEventListener("click", function(){
+        var i = deckArr.indexOf(key);
+        if(i>=0) deckArr.splice(i,1);
+        else if(deckArr.length < lim) deckArr.push(key);
+        else { toast("枠がいっぱい！ 先に何か外してね"); return; }
+        beep(600,.04,"square",.03);
+        renderDeckBuilder();
+      });
+      el.appendChild(b);
+    });
+    $(cntId).textContent = deckArr.length+" / "+lim+"枠";
+  }
+  fill("pickUnits", UNIT_ORDER, view.deck.units, DECK_LIM.unit, "deckCntU",
+    function(k){ return UNITS[k]; }, function(d){ return costText(d.cost); });
+  fill("pickBuilds", BUILD_ORDER, view.deck.builds, DECK_LIM.build, "deckCntB",
+    function(k){ return BUILDS[k]; }, function(d){ return costText(d.cost); });
+  fill("pickSkills", ALL_SKILL_ORDER, view.deck.skills, DECK_LIM.skill, "deckCntS",
+    function(k){ return skillDef(k); }, function(d){ return costText(d.cost); });
+}
+function openDeck(mode){
+  view.mode = mode;
+  $("titleScr").classList.add("hidden");
+  $("resultScr").classList.add("hidden");
+  $("deckScr").classList.remove("hidden");
+  renderDeckBuilder();
+}
+$("deckReset").addEventListener("click", function(){
+  view.deck = JSON.parse(JSON.stringify(DEFAULT_DECK));
+  renderDeckBuilder();
+});
+$("deckBack").addEventListener("click", function(){
+  $("deckScr").classList.add("hidden");
+  if(view.mode==="host" || view.mode==="guest"){ /* stay in wait flow */ $("titleScr").classList.remove("hidden"); }
+  else $("titleScr").classList.remove("hidden");
+  view.mode = "title";
+});
+$("deckGo").addEventListener("click", function(){
+  if(!view.deck.units.length || !view.deck.builds.length || !view.deck.skills.length){
+    toast("ユニット・設置・スキルをそれぞれ1つ以上選んでね"); return;
+  }
+  $("deckScr").classList.add("hidden");
+  if(view.mode==="bot"){ startPrep("bot"); }
+  else if(view.mode==="host"){ startPrep("host"); netSend({t:"prepStart", v:NETVER, weather:G.weather}); }
+  else if(view.mode==="guest"){ startPrepView(); sendCmd({kind:"deckReady"}); }
+});
 
 /* ---------------- FLOW ---------------- */
 var stageTimer = null;
@@ -996,43 +1813,71 @@ function toast(txt){
   var el = $("toast"); el.textContent = txt; el.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1800);
 }
-function startBattle(mode){
-  G = newGame();
-  view.over = false; view.sel = null; view.selKind = null;
-  view.mySide = mode==="guest" ? 1 : 0;
-  view.camX = view.mySide===0 ? 0 : WORLD_W; /* clamp later */
+function startPrep(mode){
+  var weather = WEATHER_KEYS[Math.floor(Math.random()*WEATHER_KEYS.length)];
+  G = newGame(weather);
+  view.inGame = true;
+  view.phase = "prep"; view.prepT = PREP_TIME; view.readyMe = false; view.readyFoe = false;
+  view.over = false; view.sel = null; view.selKind = null; view.battleMerit = 0;
+  view.mySide = 0; view.tab = "build";
   view.guestCd = {}; view.snapUnits = []; view.snapBuilds = []; view.fx = [];
-  bot.next = 3; bot.buildNext = 8;
+  bot.next = 3; bot.buildNext = 8; bot.prepped = false;
+  if(mode==="bot") botPrep();
   $("titleScr").classList.add("hidden");
   $("resultScr").classList.add("hidden");
   $("quitBtn").classList.remove("hidden");
-  view.camX = clampCam(view.mySide===0 ? 0 : WORLD_W);
-  stageMsg(mode==="bot" ? "バトル開始！ 敵の城をぶっ壊せ！" : "オンライン対戦開始！");
+  view.camX = clampCam(0);
+  renderTabs();
+  stageMsg("準備フェーズ！ 天候は「"+WEATHERS[weather].name+"」。60秒で軍備を整えよう");
   refreshTop(); renderDeck(); updateHint();
 }
+function startPrepView(){
+  view.inGame = true;
+  /* guest: local prep view; the authoritative G lives on the host */
+  view.phase = "prep"; view.prepT = PREP_TIME; view.readyMe = false; view.readyFoe = false;
+  view.over = false; view.sel = null; view.selKind = null; view.battleMerit = 0;
+  view.mySide = 1; view.tab = "build";
+  view.guestCd = {}; view.snapUnits = []; view.snapBuilds = []; view.fx = [];
+  view.guestRes = newSide(); view.guestMe = newSide(); view._meritBase = null;
+  view.guestCastle = [CASTLE_HP, CASTLE_HP]; view.guestMax = [CASTLE_HP, CASTLE_HP];
+  $("titleScr").classList.add("hidden");
+  $("resultScr").classList.add("hidden");
+  $("quitBtn").classList.remove("hidden");
+  view.camX = clampCam(WORLD_W);
+  renderTabs();
+  stageMsg("準備フェーズ！ 60秒で軍備を整えよう");
+  refreshTop(); renderDeck(); updateHint();
+}
+function onPhaseBattle(){
+  view.phase = "battle"; view.tab = "unit"; view.sel = null; view.selKind = null;
+  renderTabs(); renderDeck(); updateHint();
+  stageMsg("⚔️ 開戦！ 敵の城をぶっ壊せ！");
+  beep(180,.3,"sawtooth",.07);
+}
 function endBattle(winnerSide){
-  if(view.over) return; view.over = true;
+  if(view.over) return; view.over = true; view.phase = "over";
   var win = winnerSide === view.mySide;
+  view.sessionMerit += view.battleMerit;
   $("resultTitle").textContent = winnerSide<0 ? "引き分け" : win ? "🏆 勝利！" : "💥 敗北…";
   $("resultTitle").style.color = win ? "var(--gold)" : "var(--red)";
-  $("resultSub").textContent = win ? "敵の城をぶっ壊した！ ナイス采配！" : "城が落とされた… 建物の配置とスキルの使いどころを見直そう。";
+  $("resultSub").textContent = win ? "敵の城をぶっ壊した！ ナイス采配！" : "城が落とされた… 準備フェーズの編成と配置を見直そう。";
+  $("resultRank").textContent = "🎖️ 現在の階級： "+rankOf(view.sessionMerit)+"（累計戦功 "+view.sessionMerit+"）";
   $("resultScr").classList.remove("hidden");
   beep(win?880:160, .4, "triangle", .07);
   if(view.mode==="host") netSend({t:"over", winner:winnerSide});
 }
-$("quitBtn").addEventListener("click", function(){
-  cleanupNet(); view.mode="title"; view.over=true; G=null;
+function backToTitle(){
+  cleanupNet(); view.mode="title"; view.phase="title"; view.over=true; view.inGame=false; G=null;
   $("titleScr").classList.remove("hidden"); $("resultScr").classList.add("hidden");
+  $("deckScr").classList.add("hidden");
   $("quitBtn").classList.add("hidden"); $("waitBox").classList.add("hidden");
-});
-$("backTitle").addEventListener("click", function(){
-  cleanupNet(); view.mode="title"; G=null;
-  $("titleScr").classList.remove("hidden"); $("resultScr").classList.add("hidden");
-  $("quitBtn").classList.add("hidden"); $("waitBox").classList.add("hidden");
-});
+  renderTabs(); refreshTop();
+}
+$("quitBtn").addEventListener("click", backToTitle);
+$("backTitle").addEventListener("click", backToTitle);
 $("againBtn").addEventListener("click", function(){
-  if(view.mode==="bot"){ view.mode="bot"; startBattle("bot"); }
-  else if(view.mode==="host"){ startBattle("host"); netSend({t:"start", v:NETVER}); }
+  if(view.mode==="bot"){ openDeck("bot"); }
+  else if(view.mode==="host"){ openDeck("host"); }
   else toast("ホストが「もう一回」を押すと再戦できるよ");
 });
 $("speedBtn").addEventListener("click", function(){
@@ -1042,48 +1887,103 @@ $("speedBtn").addEventListener("click", function(){
 $("camL").addEventListener("click", function(){ view.camX = clampCam(view.camX - VW*0.7); });
 $("camR").addEventListener("click", function(){ view.camX = clampCam(view.camX + VW*0.7); });
 $("camHome").addEventListener("click", function(){ view.camX = clampCam(view.mySide===0 ? 0 : WORLD_W); });
-
-/* title buttons */
 document.querySelectorAll("#diffRow button").forEach(function(b){
   b.addEventListener("click", function(){
     document.querySelectorAll("#diffRow button").forEach(function(x){x.classList.remove("on");});
     b.classList.add("on"); view.diff = parseInt(b.dataset.d,10);
   });
 });
-$("mBot").addEventListener("click", function(){ view.mode="bot"; startBattle("bot"); });
+$("mBot").addEventListener("click", function(){ openDeck("bot"); });
 $("mHow").addEventListener("click", function(){ $("howBox").classList.toggle("hidden"); });
+
+/* ---------------- BOT AI ---------------- */
+var bot = { next: 2.5, buildNext: 6, prepped:false };
+var DIFF = [
+  {interval:3.4, skillP:0.25, prep:0.45},
+  {interval:2.4, skillP:0.5, prep:0.75},
+  {interval:1.6, skillP:0.8, prep:1.1}
+];
+function botPrep(){
+  var side = 1, s = G.sides[side], d = DIFF[view.diff];
+  var rounds = Math.round(3 + d.prep*4);
+  for(var i=0;i<rounds;i++){
+    var pick = Math.random();
+    if(pick < 0.3){
+      var row = Math.floor(Math.random()*ROWS), col = Math.floor(Math.random()*CELLS);
+      var bk = BUILD_ORDER[Math.floor(Math.random()*BUILD_ORDER.length)];
+      placeBuild(G, side, bk, row, col);
+    } else if(pick < 0.45){ applyEco(G, side, Math.random()<0.5 ? "gold" : "mat"); }
+    else if(pick < 0.6){ applyEvo(G, side, UNIT_ORDER[Math.floor(Math.random()*UNIT_ORDER.length)]); }
+    else if(pick < 0.72){ applyCastleUp(G, side, Math.random()<0.5 ? "gate" : "cannon"); }
+    else if(pick < 0.85){ applyTrade(G, side, ["bp","ammo","steel","powder","fuel","mats"][Math.floor(Math.random()*6)]); }
+    else { applySquad(G, side, UNIT_ORDER[Math.floor(Math.random()*UNIT_ORDER.length)]); }
+  }
+  s.ready = true; bot.prepped = true;
+}
+function botThink(dt){
+  var d = DIFF[view.diff], side = 1, s = G.sides[side];
+  bot.next -= dt; bot.buildNext -= dt;
+  if(bot.next <= 0){
+    bot.next = d.interval * (0.7 + Math.random()*0.7);
+    var pool = ["soldier","hohei","itto","rifle","soldier","hohei","engineer","medic","ninja"];
+    if(s.gold>150) pool.push("cavalry","tankS","car","mg","shield");
+    if(s.gold>280) pool.push("tankM","sniper","grenadier","mortar","heavyCav");
+    if(s.gold>420) pool.push("tankL","rocket","heli","destroyer");
+    if(s.gold>700) pool.push("superTank");
+    var key = pool[Math.floor(Math.random()*pool.length)];
+    if(canAfford(s, UNITS[key].cost)) deployUnit(G, side, key);
+    if(Math.random() < d.skillP){
+      var all = SKILL_ORDER.concat(["zogen","kinkyuu","senni","juutan","tairo","seimitsu","souin","heitan","emp"]);
+      var sk = all[Math.floor(Math.random()*all.length)];
+      useSkill(G, side, sk);
+    }
+  }
+  if(bot.buildNext <= 0){
+    bot.buildNext = 7 + Math.random()*6;
+    var row2 = Math.floor(Math.random()*ROWS), col = Math.floor(Math.random()*CELLS);
+    if(!buildAt(G, side, row2, col)){
+      var bk = BUILD_ORDER[Math.floor(Math.random()*BUILD_ORDER.length)];
+      placeBuild(G, side, bk, row2, col);
+    }
+  }
+}
 
 /* ---------------- MAIN LOOP ---------------- */
 var lastTs = 0, uiTick = 0;
 function loop(ts){
   requestAnimationFrame(loop);
   var dt = Math.min(0.05, (ts - lastTs)/1000 || 0); lastTs = ts;
-  if(G && !view.over && (view.mode==="bot" || view.mode==="host")){
+  if(G && view.inGame && !view.over && (view.mode==="bot" || view.mode==="host")){
+    var wasPrep = G.phase==="prep";
     var steps = view.speed;
     for(var i=0;i<steps;i++) stepGame(G, dt);
-    if(view.mode==="bot") botThink(dt*steps);
+    if(G.phase==="battle" && view.mode==="bot") botThink(dt*steps);
     if(view.mode==="host") hostTick(dt);
+    if(wasPrep && G.phase==="battle") onPhaseBattle();
     if(G.over) endBattle(G.winner);
   }
   if(view.mode==="guest"){
-    /* expire guest fx */
     var now = performance.now()/1000;
     view.fx = view.fx.filter(function(f){ return now - f.rt < f.ttl; });
+    if(view.phase==="prep") view.prepT = Math.max(0, view.prepT - dt);
   }
   draw();
   uiTick += dt;
   if(uiTick > 0.25){
     uiTick = 0; refreshTop();
-    /* re-render deck only when something visible changed (avoid eating taps) */
-    var r = myRes(), cds = myCds(), sig = view.tab+"|"+view.sel+"|"+
-      Math.floor(r.gold)+","+Math.floor(r.mud)+","+Math.floor(r.straw)+","+Math.floor(r.wood)+","+Math.floor(r.stone)+","+Math.floor(r.iron);
-    SKILL_ORDER.forEach(function(k){ sig += "|"+Math.max(0, Math.ceil((cds[k]||0)-nowT())); });
-    if(sig !== view._deckSig){ view._deckSig = sig; renderDeck(); }
+    var r = myRes(), cds = myCds(), me = mySideObj() || {};
+    var sig = curPhase()+"|"+view.tab+"|"+view.sel+"|"+
+      MATS.map(function(m){ return Math.floor(r[m[0]]||0); }).join(",")+
+      "|eco"+(me.ecoGold||0)+","+(me.ecoMat||0)+"|gate"+(me.gate||0)+","+(me.cannon||0)+"|sq"+((me.squad||[]).length)+
+      "|evo"+JSON.stringify(me.evo||{});
+    view.deck.skills.concat(view.deck.units).forEach(function(k){ sig += "|"+k+":"+Math.max(0, Math.ceil((cds[k]||0)-nowT())); });
+    if(sig !== view._deckSig){ view._deckSig = sig; renderTabs(); renderDeck(); }
   }
 }
 fitCanvas();
-G = newGame(); /* title backdrop shows a fresh field + starting resources */
-refreshTop(); renderDeck();
+G = newGame("day"); G.phase = "battle"; /* title backdrop */
+view.phase = "title";
+renderTabs(); refreshTop(); renderDeck(); updateHint();
 requestAnimationFrame(loop);
 
 /* ============================================================
@@ -1137,39 +2037,62 @@ function setupConn(c){
     });
   }
 }
+function hostApplyCmd(d){
+  var side = 1;
+  if(!G) return;
+  if(d.kind==="deploy") deployUnit(G, side, d.key);
+  if(d.kind==="place") placeBuild(G, side, d.key, d.row, d.col);
+  if(d.kind==="skill") useSkill(G, side, d.key);
+  if(d.kind==="eco") applyEco(G, side, d.which);
+  if(d.kind==="trade") applyTrade(G, side, d.key);
+  if(d.kind==="evo") applyEvo(G, side, d.key);
+  if(d.kind==="castleup") applyCastleUp(G, side, d.which);
+  if(d.kind==="squad") applySquad(G, side, d.key);
+  if(d.kind==="squadclear") applySquadClear(G, side);
+  if(d.kind==="ready"){ G.sides[side].ready = true; view.readyFoe = true; }
+  if(d.kind==="deckReady"){ /* guest finished deck; nothing needed on host */ }
+}
 function onNetData(d){
   if(!d || !d.t) return;
   if(d.seq != null){
-    if(seenSeq[d.seq]) return; /* duplicate drop */
+    if(seenSeq[d.seq]) return;
     seenSeq[d.seq] = 1;
   }
   if(d.t==="hello"){
     nlog("相手のバージョン: "+d.v);
     if(d.v !== NETVER){ toast("バージョンが違うよ！ 両方とも最新版を開いてね"); nlog("⚠ バージョン不一致"); }
     netSend({t:"helloAck", v:NETVER});
-    if(isHost){ startBattle("host"); netSend({t:"start", v:NETVER}); }
+    if(isHost){ openDeck("host"); }
   }
   if(d.t==="helloAck"){ nlog("相手がバージョン確認OK"); }
-  if(d.t==="start"){
-    if(!isHost){ view.mode="guest"; startBattle("guest"); }
+  if(d.t==="prepStart" && !isHost){
+    view.weather = d.weather || "day";
+    openDeck("guest");
   }
-  if(d.t==="cmd" && isHost && G){
-    var side = 1;
-    if(d.kind==="deploy") deployUnit(G, side, d.key);
-    if(d.kind==="place"){ if(d.key==="turret") placeTurret(G, side, d.row, d.col); else placeBuild(G, side, d.key, d.row, d.col); }
-    if(d.kind==="skill") useSkill(G, side, d.key);
-  }
+  if(d.t==="cmd" && isHost){ hostApplyCmd(d); }
   if(d.t==="snap" && !isHost){
     view.guestCastle = d.castle;
+    view.guestMax = d.cmax;
     view.guestRes = d.res;
+    view.guestMe = d.me;
+    if(view._meritBase == null) view._meritBase = d.res.merit || 0;
+    view.battleMerit = Math.max(0, (d.res.merit || 0) - view._meritBase);
     view.guestT = d.t2;
+    if(d.phase) {
+      if(view.phase==="prep" && d.phase==="battle") onPhaseBattle();
+      view.phase = d.phase;
+    }
+    if(d.prepT != null) view.prepT = d.prepT;
+    view.readyMe = !!d.readyMe; view.readyFoe = !!d.readyFoe;
     view.snapUnits = d.units.map(function(a){
-      return {id:a[0], type:a[1], side:a[2], x:a[3], yn:a[4]/100, hp:a[5], maxHp:a[6], poisonT:a[7]||0, stunT:a[8]||0, r:UNITS[a[1]].r};
+      return {id:a[0], type:a[1], side:a[2], x:a[3], yn:a[4]/100, hp:a[5], maxHp:a[6], st:a[7]||0, r:UNITS[a[1]].r};
     });
     view.snapBuilds = d.builds.map(function(a){
-      return {key:a[0], side:a[1], row:a[2], col:a[3], x:a[4], hp:a[5], maxHp:a[6], yn:rowYn(a[2])};
+      return {key:a[0], side:a[1], row:a[2], col:a[3], x:a[4], hp:a[5], maxHp:a[6], yn:rowYn(a[2]), stunT:a[7]||0};
     });
     if(d.dark) view.darkT = performance.now()/1000 + 0.4;
+    view.guestCd = d.cds || {};
+    renderTabs();
   }
   if(d.t==="fx" && !isHost){
     d.f.rt = performance.now()/1000;
@@ -1179,21 +2102,31 @@ function onNetData(d){
   if(d.t==="over" && !isHost){ endBattle(d.winner); }
   if(d.t==="ping"){ netSend({t:"pong"}); }
 }
-var snapAcc = 0, fxSentIdx = 0;
+var snapAcc = 0;
+function resObj(s){
+  var o = {};
+  MATS.forEach(function(m){ o[m[0]] = Math.floor(s[m[0]]||0); });
+  return o;
+}
 function hostTick(dt){
   snapAcc += dt;
-  /* stream new fx to guest (each fx object is sent once) */
   if(G){
     for(var i=0;i<G.fx.length;i++){ if(!G.fx[i]._sent){ G.fx[i]._sent = 1; netSend({t:"fx", f:G.fx[i]}); } }
   }
   if(snapAcc >= 0.12){
     snapAcc = 0;
     if(!G) return;
-    netSend({ t:"snap", castle:G.castle, t2:G.t,
-      res: (function(s){ return {gold:Math.floor(s.gold),mud:Math.floor(s.mud),straw:Math.floor(s.straw),wood:Math.floor(s.wood),stone:Math.floor(s.stone),iron:Math.floor(s.iron)}; })(G.sides[1]),
+    var gs = G.sides[1];
+    var buildsOut = G.builds;
+    if(G.phase==="prep") buildsOut = G.builds.filter(function(b){ return b.side===1; });
+    netSend({ t:"snap", castle:G.castle, cmax:[castleMax(G,0), castleMax(G,1)], t2:G.t,
+      phase:G.phase, prepT:Math.max(0, Math.ceil(G.prepT)), readyMe:gs.ready, readyFoe:G.sides[0].ready,
+      res: resObj(gs),
+      me: { ecoGold:gs.ecoGold, ecoMat:gs.ecoMat, evo:gs.evo, gate:gs.gate, cannon:gs.cannon, squad:gs.squad },
+      cds: gs.skillCds,
       dark: !!(G.darkUntil && G.darkUntil > G.t && G.darkSide===1),
-      units: G.units.map(function(u){ return [u.id, u.type, u.side, Math.round(u.x), Math.round(u.yn*100), Math.round(u.hp), u.maxHp, u.poisonT>0?1:0, u.stunT>0?1:0]; }),
-      builds: G.builds.map(function(b){ return [b.key, b.side, b.row, b.col, Math.round(b.x), Math.round(b.hp), b.maxHp]; })
+      units: G.units.map(function(u){ return [u.id, u.type, u.side, Math.round(u.x), Math.round(u.yn*100), Math.round(u.hp), u.maxHp, stFlags(u)]; }),
+      builds: buildsOut.map(function(b){ return [b.key, b.side, b.row, b.col, Math.round(b.x), Math.round(b.hp), b.maxHp, b.stunT>0?1:0]; })
     });
   }
 }
@@ -1243,7 +2176,6 @@ $("resendBtn").addEventListener("click", function(){
 $("cancelNet").addEventListener("click", function(){
   cleanupNet(); view.mode="title"; $("waitBox").classList.add("hidden");
 });
-
 </script>
 </body>
 </html>
