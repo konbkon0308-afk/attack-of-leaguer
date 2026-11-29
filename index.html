@@ -7,6 +7,9 @@
 <link rel="icon" href="data:," />
 <title>ATTACK of LEAGUER</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
 <style>
 :root{
   --bg:#101318; --panel:#1b212b; --panel2:#232c39; --steel:#2e3949; --line:#3d4a5e;
@@ -16,7 +19,7 @@
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
   overscroll-behavior:none;}
 button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 #app{max-width:1100px;margin:0 auto;padding:0 6px calc(6px + env(safe-area-inset-bottom));}
@@ -24,7 +27,7 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 #topbar{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch;margin:6px 0 4px;}
 .castle-chip{flex:1 1 150px;background:linear-gradient(180deg,#262f3f,#1a212d);border:1px solid var(--line);
   border-radius:8px;padding:4px 8px;min-width:140px;}
-.castle-chip .nm{font-size:.72rem;font-weight:800;letter-spacing:.04em;display:flex;justify-content:space-between;}
+.castle-chip .nm{font-size:.72rem;font-weight:900;letter-spacing:.06em;display:flex;justify-content:space-between;}
 .castle-chip.mine .nm{color:var(--blue);} .castle-chip.foe .nm{color:var(--red);}
 .hpbar{height:10px;background:#0b0e13;border-radius:5px;overflow:hidden;margin-top:3px;border:1px solid #000;}
 .hpbar>i{display:block;height:100%;background:linear-gradient(90deg,#37d67a,#a6f26d);transition:width .25s;}
@@ -43,15 +46,15 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 .pchip.phase{border-color:var(--orange);color:var(--orange2);}
 .pchip.rank{color:var(--gold);}
 #readyBtn{flex:1;background:linear-gradient(180deg,#ffa53a,#f07f0e);color:#1c1206;border:none;border-radius:8px;
-  font-weight:900;font-size:1rem;padding:6px 10px;box-shadow:0 3px 0 #8a4d05;}
+  font-family:"Black Ops One","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:.05em;font-size:1.05rem;padding:6px 10px;box-shadow:0 3px 0 #8a4d05;}
 #readyBtn:disabled{background:var(--steel);color:var(--dim);box-shadow:none;}
 #readyBtn:active{transform:translateY(2px);}
 /* ---------- battlefield ---------- */
 #stageWrap{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;
   background:#0b0e13;box-shadow:0 6px 24px rgba(0,0,0,.55), inset 0 0 0 1px #000;}
 #cv{display:block;width:100%;touch-action:none;}
-#stageMsg{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(10,12,16,.82);
-  border:1px solid var(--orange);color:var(--orange2);font-weight:800;font-size:.8rem;
+#stageMsg{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:rgba(10,12,16,.85);
+  border:1px solid var(--orange);color:var(--orange2);font-weight:900;letter-spacing:.03em;font-size:.82rem;
   padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;}
 #camBtns{position:absolute;right:6px;bottom:6px;display:flex;gap:6px;}
 #camBtns button{background:rgba(20,26,36,.85);color:var(--ink);border:1px solid var(--line);
@@ -66,9 +69,12 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 #deck{display:flex;gap:6px;overflow-x:auto;padding:8px 6px;background:var(--panel2);
   border:1px solid var(--line);border-radius:0 0 10px 10px;scrollbar-width:thin;}
 .card{flex:0 0 auto;width:88px;background:linear-gradient(180deg,#2b3547,#1c232f);border:2px solid var(--line);
-  border-radius:10px;padding:5px 4px 4px;text-align:center;color:var(--ink);position:relative;min-height:6.2rem;}
+  border-radius:10px;padding:5px 4px 4px;text-align:center;color:var(--ink);position:relative;min-height:6.2rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+.card::before{content:"";position:absolute;top:0;left:10px;right:10px;height:3px;border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);opacity:.5;}
 .card .ic{font-size:1.5rem;line-height:1.15;display:block;}
-.card .cn{font-size:.66rem;font-weight:800;line-height:1.15;display:block;min-height:1.7em;}
+.card .cn{font-size:.66rem;font-weight:900;line-height:1.15;display:block;min-height:1.7em;}
 .card .cost{font-size:.6rem;color:var(--gold);font-weight:700;line-height:1.3;display:block;}
 .card .cost .m{color:#cfe3ff;}
 .card .lv{position:absolute;top:2px;left:4px;font-size:.62rem;color:var(--gold);font-weight:900;}
@@ -85,21 +91,51 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
 /* ---------- overlays / screens ---------- */
 .screen{position:fixed;inset:0;background:rgba(6,8,11,.9);z-index:40;display:flex;align-items:flex-start;
   justify-content:center;overflow-y:auto;padding:14px 10px calc(14px + env(safe-area-inset-bottom));}
-.panel{width:100%;max-width:560px;background:linear-gradient(180deg,#232c3b,#161c26);border:2px solid var(--line);
-  border-radius:14px;padding:18px 16px;box-shadow:0 14px 44px rgba(0,0,0,.6);}
+.panel{width:100%;max-width:560px;position:relative;border:2px solid var(--line);
+  border-radius:14px;padding:18px 16px;box-shadow:0 14px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07);
+  background:
+    radial-gradient(circle at 13px 15px, #55637a 2.2px, #10151d 3.2px, transparent 4px),
+    radial-gradient(circle at calc(100% - 13px) 15px, #55637a 2.2px, #10151d 3.2px, transparent 4px),
+    radial-gradient(circle at 13px calc(100% - 13px), #55637a 2.2px, #10151d 3.2px, transparent 4px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #55637a 2.2px, #10151d 3.2px, transparent 4px),
+    linear-gradient(180deg,#26303f,#141a24);}
+.panel::before{content:"";position:absolute;top:0;left:16px;right:16px;height:5px;border-radius:0 0 3px 3px;
+  background:repeating-linear-gradient(45deg, rgba(255,140,26,.9) 0 10px, rgba(10,12,16,.95) 10px 20px);}
 .panel.wide{max-width:760px;}
-.logo{text-align:center;margin:2px 0 2px;}
-.logo .en{font-size:clamp(1.9rem,8.5vw,3.1rem);font-weight:900;letter-spacing:.02em;line-height:1.02;
-  color:#f5f8fc;text-shadow:0 2px 0 #7a4a12,0 4px 0 #54330a,0 7px 18px rgba(0,0,0,.7);}
-.logo .en span{color:var(--orange);}
-.logo .sub{color:var(--dim);font-weight:800;font-size:.82rem;margin-top:6px;letter-spacing:.14em;}
-#verBanner{margin:12px auto 4px;max-width:340px;text-align:center;font-weight:900;font-size:1.5rem;color:#14100a;
-  background:repeating-linear-gradient(45deg,var(--orange) 0 18px,#f5a623 18px 36px);
-  border:3px solid #0c0e12;border-radius:10px;padding:8px 6px;letter-spacing:.22em;
-  box-shadow:0 4px 0 #000,0 8px 22px rgba(255,140,26,.35);}
+/* ---------- title screen atmosphere ---------- */
+#titleScr{background:
+  radial-gradient(130% 55% at 50% 112%, rgba(255,110,20,.34), rgba(255,110,20,0) 62%),
+  radial-gradient(70% 34% at 18% 104%, rgba(255,70,10,.20), rgba(255,70,10,0) 70%),
+  radial-gradient(70% 34% at 84% 106%, rgba(255,150,40,.16), rgba(255,150,40,0) 70%),
+  linear-gradient(180deg,#05070b 0%,#0a0e15 55%,#171009 100%);}
+#titleScr::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px);}
+#titleScr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(95% 75% at 50% 42%, transparent 52%, rgba(0,0,0,.62) 100%);}
+#titleScr .panel{position:relative;z-index:1;}
+.logo{text-align:center;margin:2px 0 2px;position:relative;padding-top:4px;}
+.logo::before{content:"";display:block;height:9px;max-width:430px;margin:0 auto 12px;border-radius:2px;
+  background:repeating-linear-gradient(45deg,#0b0d11 0 14px,var(--orange) 14px 28px);
+  box-shadow:0 2px 0 #000, 0 0 14px rgba(255,140,26,.35);}
+.logo .en{font-family:"Black Ops One","Noto Sans JP",sans-serif;font-size:clamp(2.3rem,10vw,3.9rem);font-weight:400;letter-spacing:.03em;line-height:1.04;
+  background:linear-gradient(180deg,#ffffff 0%,#ccd9e8 36%,#75869c 54%,#dde8f4 70%,#8799ae 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.9)) drop-shadow(0 7px 16px rgba(0,0,0,.65));}
+.logo .en span{background:linear-gradient(180deg,#ffe259 0%,#ffb347 42%,#ff8c1a 62%,#c85a00 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.logo .sub{color:var(--orange2);font-weight:900;font-size:.86rem;margin-top:8px;letter-spacing:.3em;
+  text-shadow:0 1px 0 #000, 0 0 12px rgba(255,140,26,.35);}
+#verBanner{margin:14px auto 4px;max-width:360px;text-align:center;font-weight:900;font-size:1.55rem;color:#ffb347;
+  background:
+    repeating-linear-gradient(45deg,var(--orange) 0 16px,#0c0e12 16px 32px) left center/26px 100% no-repeat,
+    repeating-linear-gradient(-45deg,var(--orange) 0 16px,#0c0e12 16px 32px) right center/26px 100% no-repeat,
+    linear-gradient(180deg,#2b3547,#171e29);
+  border:3px solid #0c0e12;border-radius:10px;padding:8px 34px;letter-spacing:.22em;
+  text-shadow:0 2px 0 #000, 0 0 14px rgba(255,140,26,.45);
+  box-shadow:0 4px 0 #000,0 8px 22px rgba(255,140,26,.3), inset 0 1px 0 rgba(255,255,255,.12);}
 .modeBtn{display:block;width:100%;text-align:left;background:var(--panel2);border:2px solid var(--line);
   border-radius:12px;color:var(--ink);padding:12px 14px;margin-top:10px;}
-.modeBtn b{font-size:1.05rem;display:block;}
+.modeBtn b{font-size:1.08rem;display:block;font-weight:900;letter-spacing:.03em;}
 .modeBtn small{color:var(--dim);font-weight:700;}
 .modeBtn:active{border-color:var(--orange);}
 .diffRow{display:flex;gap:6px;margin-top:8px;}
@@ -107,18 +143,19 @@ button{font-family:inherit; cursor:pointer; min-height:2.25rem;}
   border-radius:10px;font-weight:800;padding:8px 2px;min-height:2.8rem;}
 .diffRow button.on{border-color:var(--orange);color:var(--orange2);background:#2c2417;}
 input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-radius:10px;color:var(--ink);
-  font-size:1.5rem;font-weight:900;letter-spacing:.4em;text-align:center;padding:8px;text-transform:uppercase;}
+  font-family:"Black Ops One","Noto Sans JP",sans-serif;font-size:1.6rem;letter-spacing:.4em;text-align:center;padding:8px;text-transform:uppercase;}
 .bigBtn{display:block;width:100%;background:linear-gradient(180deg,#ffa53a,#f07f0e);color:#1c1206;border:none;
-  border-radius:12px;font-weight:900;font-size:1.05rem;padding:12px;margin-top:10px;box-shadow:0 4px 0 #8a4d05;}
+  border-radius:12px;font-family:"Black Ops One","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:.04em;font-size:1.08rem;padding:12px;margin-top:10px;box-shadow:0 4px 0 #8a4d05;}
 .bigBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a4d05;}
 .ghostBtn{display:block;width:100%;background:var(--panel);color:var(--ink);border:2px solid var(--line);
   border-radius:12px;font-weight:800;padding:10px;margin-top:8px;}
-#roomCode{font-size:2.2rem;font-weight:900;letter-spacing:.35em;text-align:center;color:var(--gold);margin:8px 0;}
+#roomCode{font-family:"Black Ops One","Noto Sans JP",sans-serif;font-size:2.4rem;font-weight:400;letter-spacing:.35em;text-align:center;color:var(--gold);margin:8px 0;text-shadow:0 2px 0 #000,0 0 18px rgba(255,210,62,.4);}
 #netLog{background:#0b0e13;border:1px solid var(--line);border-radius:8px;font-size:.66rem;color:var(--dim);
   height:86px;overflow-y:auto;padding:6px 8px;margin-top:8px;font-family:ui-monospace,monospace;white-space:pre-wrap;}
 .howto{font-size:.82rem;line-height:1.65;color:#d7e0ec;}
 .howto b{color:var(--orange2);}
-#resultTitle{font-size:2.4rem;font-weight:900;text-align:center;letter-spacing:.06em;}
+#resultTitle{font-family:"Black Ops One","Noto Sans JP",sans-serif;font-size:2.9rem;font-weight:400;text-align:center;letter-spacing:.06em;
+  text-shadow:0 3px 0 #000,0 0 26px rgba(255,140,26,.45);}
 .hidden{display:none !important;}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(30px);background:#222b38;
   border:1px solid var(--orange);color:var(--ink);font-weight:800;font-size:.85rem;padding:9px 16px;border-radius:999px;
@@ -128,7 +165,8 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
   border-radius:8px;font-weight:800;padding:3px 10px;}
 /* ---------- deck builder ---------- */
 .deckSec{margin-top:12px;}
-.deckSec h3{margin:0 0 6px;font-size:.92rem;color:var(--orange2);display:flex;justify-content:space-between;align-items:baseline;}
+.deckSec h3{margin:0 0 6px;font-size:.98rem;font-weight:900;letter-spacing:.05em;color:var(--orange2);display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:2px solid var(--line);padding-bottom:4px;}
 .deckSec h3 small{color:var(--dim);font-weight:700;}
 .pickGrid{display:flex;flex-wrap:wrap;gap:5px;}
 .pick{flex:0 0 auto;width:76px;background:var(--panel);border:2px solid var(--line);border-radius:9px;color:var(--ink);
@@ -186,7 +224,7 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
   <div class="panel">
     <div class="logo"><div class="en">ATTACK <span>of</span> LEAGUER</div>
       <div class="sub">タップだけ！ 戦争型タワーディフェンス</div></div>
-    <div id="verBanner">バージョン 4</div>
+    <div id="verBanner">バージョン 5</div>
     <button class="modeBtn" id="mBot"><b>🤖 vs BOT 戦</b><small>コンピュータと対戦。難易度を選んで出撃！</small></button>
     <div class="diffRow" id="diffRow">
       <button data-d="0">🌱 よわい</button><button data-d="1" class="on">⚔️ ふつう</button><button data-d="2">🔥 つよい</button>
@@ -224,7 +262,7 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 <!-- DECK BUILDER -->
 <div class="screen hidden" id="deckScr">
   <div class="panel wide">
-    <div style="font-size:1.3rem;font-weight:900;text-align:center">🃏 デッキ編成</div>
+    <div style="font-size:1.35rem;font-weight:900;text-align:center;letter-spacing:.08em">🃏 デッキ編成</div>
     <p style="text-align:center;color:var(--dim);font-weight:700;font-size:.8rem;margin:6px 0 0">試合に持ち込む兵器を選ぼう。タップで入れる／外す、説明も下に出るよ。</p>
     <div id="deckDetail"><div class="ddEmpty">カードをタップすると、ここに説明とステータスが出るよ</div></div>
     <div class="deckSec"><h3>⚔️ ユニット <small id="deckCntU"></small></h3><div class="pickGrid" id="pickUnits"></div></div>
@@ -252,12 +290,12 @@ input.codeIn{width:100%;background:#0d1117;border:2px solid var(--line);border-r
 <script>
 "use strict";
 /* ============================================================
-   ATTACK of LEAGUER  version 4
+   ATTACK of LEAGUER  version 5
    War format: Deck -> Preparation phase (60s) -> Battle phase.
    One wide lane. Host-authoritative sim shared by BOT & online.
    ============================================================ */
-var VERSION = "4";
-var NETVER = "aol-v4";
+var VERSION = "5";
+var NETVER = "aol-v5";
 
 /* ---------------- WORLD ---------------- */
 var WORLD_W = 2600, CASTLE_W = 170;
@@ -1350,7 +1388,7 @@ function draw(){
   if(wkey==="night"){ sky.addColorStop(0,"#0d1420"); sky.addColorStop(0.55,"#1c2434"); sky.addColorStop(0.72,"#2e2a24"); sky.addColorStop(1,"#241d16"); }
   else if(wkey==="rain"){ sky.addColorStop(0,"#232c38"); sky.addColorStop(0.55,"#39434e"); sky.addColorStop(0.72,"#574a38"); sky.addColorStop(1,"#33291e"); }
   else if(wkey==="fog"){ sky.addColorStop(0,"#3a4149"); sky.addColorStop(0.55,"#565a54"); sky.addColorStop(0.72,"#6b5f49"); sky.addColorStop(1,"#40382a"); }
-  else { sky.addColorStop(0,"#2a3242"); sky.addColorStop(0.55,"#4a4038"); sky.addColorStop(0.72,"#6b4a2e"); sky.addColorStop(1,"#3a2f24"); }
+  else { sky.addColorStop(0,"#1f2739"); sky.addColorStop(0.42,"#463631"); sky.addColorStop(0.66,"#8a5426"); sky.addColorStop(0.8,"#6e4525"); sky.addColorStop(1,"#372a1f"); }
   ctx.fillStyle = sky; ctx.fillRect(0,0,VW,VH);
   if(wkey==="day" || wkey==="wind"){
     ctx.fillStyle = "rgba(255,166,66,.85)";
@@ -1363,7 +1401,27 @@ function draw(){
     ctx.beginPath(); ctx.arc(VW*0.7 - cam*0.02, 40, 14, 0, 7); ctx.fill();
     ctx.fillStyle = "rgba(13,20,32,.9)";
     ctx.beginPath(); ctx.arc(VW*0.7 - cam*0.02 + 7, 36, 12, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(200,220,255,.75)";
+    for(var st=0; st<46; st++){ var stx=(st*97.3)%VW, sty=(st*57.7)%(VH*0.38); ctx.fillRect(stx, sty, 1.6, 1.6); }
   }
+  /* distant fires glowing on the horizon */
+  var hg = ctx.createRadialGradient(VW*0.3, VH*0.68, 10, VW*0.3, VH*0.68, VW*0.55);
+  hg.addColorStop(0, wkey==="night" ? "rgba(255,110,25,.26)" : "rgba(255,120,30,.18)"); hg.addColorStop(1, "rgba(255,120,30,0)");
+  ctx.fillStyle = hg; ctx.fillRect(0,0,VW,VH);
+  var hg2 = ctx.createRadialGradient(VW*0.85, VH*0.68, 10, VW*0.85, VH*0.68, VW*0.4);
+  hg2.addColorStop(0, "rgba(255,90,20,.13)"); hg2.addColorStop(1, "rgba(255,90,20,0)");
+  ctx.fillStyle = hg2; ctx.fillRect(0,0,VW,VH);
+  /* smoke plumes rising behind the skyline */
+  var smT = performance.now()/1000;
+  for(var sm=0; sm<5; sm++){
+    var smx = ((sm*613 - cam*0.35) % (WORLD_W+600) + WORLD_W+600) % (WORLD_W+600) - 300;
+    for(var p2=0; p2<4; p2++){
+      ctx.globalAlpha = 0.15 - p2*0.03;
+      ctx.fillStyle = "#14171d";
+      ctx.beginPath(); ctx.arc(smx + Math.sin(smT*0.5 + p2*1.3 + sm)*6 + p2*8, VH*0.52 - 64 - p2*19, 15 + p2*11, 0, 7); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
   ctx.fillStyle = "#232a38";
   ctx.beginPath(); ctx.moveTo(0,VH);
   for(var x=0;x<=VW;x+=40){ var wx = x + cam*0.25; var y = VH*0.52 - (Math.sin(wx*0.006)*26 + Math.sin(wx*0.017)*12 + 30); ctx.lineTo(x,y); }
@@ -1374,11 +1432,32 @@ function draw(){
     var bh = 26 + (i*53)%40, bw = 34 + (i*29)%36;
     ctx.fillRect(sx, TOP_PAD + 6 - bh, bw, bh);
   }
+  /* wrecked vehicles & broken watchtowers silhouetted at the lane's edge */
+  ctx.fillStyle = "#1b212c";
+  for(var wk=0; wk<6; wk++){
+    var wx2 = ((wk*457 - cam*0.55) % (WORLD_W+400) + WORLD_W+400) % (WORLD_W+400) - 200;
+    ctx.fillRect(wx2, TOP_PAD - 2, 48, 8);
+    ctx.fillRect(wx2 + 7, TOP_PAD - 11, 9, 11);
+    ctx.fillRect(wx2 + 30, TOP_PAD - 6, 15, 5);
+    ctx.fillRect(wx2 + 60, TOP_PAD - 16, 5, 22);
+    ctx.fillRect(wx2 + 54, TOP_PAD - 16, 17, 4);
+  }
   /* the one wide lane */
   var bt = TOP_PAD, bh2 = bandH(), gy = bt + bh2;
   var grd = ctx.createLinearGradient(0,bt,0,gy);
   grd.addColorStop(0,"#4c3d2a"); grd.addColorStop(0.5,"#5f4b31"); grd.addColorStop(1,"#40321f");
   ctx.fillStyle = grd; ctx.fillRect(0, bt, VW, bh2);
+  /* churned-earth texture scrolling with the world */
+  ctx.fillStyle = "rgba(0,0,0,.20)";
+  for(var g2=0; g2<30; g2++){
+    var gx = ((g2*173 - cam) % (VW+40) + VW+40) % (VW+40) - 20;
+    ctx.fillRect(gx, bt + 4 + (g2*89) % Math.max(10, bh2-10), 8, 2);
+  }
+  ctx.fillStyle = "rgba(255,225,170,.07)";
+  for(var g3=0; g3<18; g3++){
+    var gx3 = ((g3*271 - cam) % (VW+40) + VW+40) % (VW+40) - 20;
+    ctx.fillRect(gx3, bt + 6 + (g3*67) % Math.max(10, bh2-12), 5, 2);
+  }
   ctx.fillStyle = "#241d16"; ctx.fillRect(0, gy, VW, VH-gy);
   ctx.fillStyle = "rgba(0,0,0,.10)";
   for(var s2=1;s2<6;s2++){ ctx.fillRect(0, bt + bh2*s2/6, VW, 2); }
@@ -1489,6 +1568,17 @@ function draw(){
   }
   var darkOn = (view.mode==="guest") ? (view.darkT > performance.now()/1000) : (G && G.darkUntil && G.darkUntil > G.t);
   if(darkOn){ ctx.fillStyle = "rgba(4,2,12,.45)"; ctx.fillRect(0,0,VW,VH); }
+  /* low smoke drifting across the lane */
+  var skT = performance.now()/1000;
+  ctx.fillStyle = "rgba(190,195,200,.055)";
+  for(var sk=0; sk<4; sk++){
+    var skx = ((sk*389 + skT*22 - cam*0.8) % (VW+320) + VW+320) % (VW+320) - 160;
+    ctx.beginPath(); ctx.ellipse(skx, bt + bh2*(0.22 + 0.19*sk), 95, 15, 0, 0, 7); ctx.fill();
+  }
+  /* cinematic vignette */
+  var vg = ctx.createRadialGradient(VW/2, VH/2, VH*0.42, VW/2, VH/2, VH*0.98);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.40)");
+  ctx.fillStyle = vg; ctx.fillRect(0,0,VW,VH);
   if(cam > 4){ ctx.fillStyle="rgba(255,170,60,.5)"; ctx.font="bold 18px sans-serif"; ctx.fillText("◀", 6, VH/2); }
   if(cam < WORLD_W - VW - 4){ ctx.fillStyle="rgba(255,170,60,.5)"; ctx.font="bold 18px sans-serif"; ctx.fillText("▶", VW-24, VH/2); }
 }
